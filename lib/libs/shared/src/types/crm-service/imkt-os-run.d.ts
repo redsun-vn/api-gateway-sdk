@@ -81,6 +81,10 @@ export declare namespace IMktOsRun {
         has_social_posts?: boolean;
         social_posts_editor_id?: number | null;
         journey_social_posts_enabled?: boolean;
+        marketing_campaign_id: number | null;
+        marketing_campaign_name: string | null;
+        campaign_block: 'paused' | 'ended' | null;
+        budget_cap: number | null;
     }
     interface ISocialPostSlot {
         seq?: number & tags.Type<'uint32'>;
