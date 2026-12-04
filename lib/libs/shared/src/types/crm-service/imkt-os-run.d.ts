@@ -174,6 +174,7 @@ export declare namespace IMktOsRun {
         status?: CampaignStatus;
         ui_stage?: UiStage;
         author_id?: PositiveInt;
+        marketing_campaign_id?: PositiveInt;
         target?: IMktOsAudience.Target;
         sort?: JourneySort;
         page?: PositiveInt;
@@ -320,6 +321,10 @@ export declare namespace IMktOsRun {
         can_pause: boolean;
         can_resume: boolean;
         can_stop: boolean;
+        marketing_campaign_id: number | null;
+        marketing_campaign_name: string | null;
+        campaign_block: 'paused' | 'ended' | null;
+        budget_cap: number | null;
         has_social_posts?: boolean;
         journey_social_posts_enabled?: boolean;
         social_post_approval_blocked?: boolean;

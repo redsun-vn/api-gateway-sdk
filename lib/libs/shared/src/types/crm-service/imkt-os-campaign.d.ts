@@ -62,6 +62,7 @@ export declare namespace IMktOsCampaign {
     };
     interface ICreateRequest {
         name: string & tags.MinLength<1> & tags.MaxLength<255>;
+        code?: string & tags.MinLength<1> & tags.MaxLength<200> & tags.Pattern<'^\\S+$'>;
         kind_code: string & tags.MinLength<1> & tags.MaxLength<64>;
         owner_id: PositiveInt;
         start_date?: CalendarDay;
@@ -184,7 +185,7 @@ export declare namespace IMktOsCampaign {
         amount: string;
     }
     interface IResultsQuery {
-        campaign_ids: string & tags.MinLength<1> & tags.MaxLength<2400>;
+        campaign_ids?: string & tags.MaxLength<2400>;
         from: Instant;
         to?: Instant;
         include_unattached?: boolean;
@@ -202,10 +203,10 @@ export declare namespace IMktOsCampaign {
         campaign_id: Id | null;
         leads: number | null;
         leads_by_source: ISourceCount[] | null;
-        returning_customers: number;
+        returning_customers: number | null;
         opportunities: number | null;
-        won: number;
-        won_value: number;
+        won: number | null;
+        won_value: number | null;
         orders: number;
         order_revenue: number;
         revenue: number;
@@ -227,13 +228,14 @@ export declare namespace IMktOsCampaign {
     interface ICodeMetrics {
         id: Id;
         code: string;
+        name: string | null;
         code_type: 'utm' | 'ad_campaign';
         ad_platform: AdPlatform | null;
         is_root: boolean;
         leads: number | null;
         opportunities: number | null;
-        won: number;
-        won_value: number;
+        won: number | null;
+        won_value: number | null;
         ad_spend: ICurrencyAmount[] | null;
     }
     interface IJourneyMetrics {
@@ -342,7 +344,7 @@ export declare namespace IMktOsCampaign {
     }
     interface ILinkStats {
         clicks: number;
-        leads: number;
+        leads: number | null;
         orders: number;
         revenue: number;
     }
