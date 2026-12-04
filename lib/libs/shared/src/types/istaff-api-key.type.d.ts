@@ -3,7 +3,7 @@ export declare namespace IStaffApiKey {
     interface ICreateBody {
         name: string;
         expires_in_days?: number | null;
-        scopes?: Array<'crm.read' | 'social.read' | 'social.write'> & tags.MinItems<1> & tags.UniqueItems;
+        scopes?: Array<'crm.read' | 'social.read' | 'social.write' | 'document.read'> & tags.MinItems<1> & tags.UniqueItems;
     }
     interface IListItem {
         id: number | string;

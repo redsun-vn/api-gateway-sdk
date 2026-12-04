@@ -6,3 +6,4 @@ export * from './system-pricebook.type';
 export * from './hr-report';
 export * from './ibosvideo-plans';
 export * from './iconsumer-checkout';
+export * from './icustom-data';

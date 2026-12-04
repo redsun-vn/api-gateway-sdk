@@ -132,6 +132,10 @@ export declare namespace IMktOsToday {
         submitted_by_name: string | null;
         submitted_at: string | null;
         reapproval: boolean;
+        marketing_campaign_id?: number | null;
+        marketing_campaign_name?: string | null;
+        budget_cap?: number | null;
+        blocked_by_campaign?: boolean;
     }
     interface ITodoDraft {
         kind: 'draft';
@@ -164,8 +168,39 @@ export declare namespace IMktOsToday {
         assignee_id: number | null;
         assignee_name: string | null;
     }
+    interface IDailyCampaigns {
+        leads: {
+            today: number;
+            yesterday: number;
+        };
+        lead_errors_today: number;
+        my_tasks: {
+            open: number;
+            items: Array<{
+                task_id: string;
+                subject: string;
+                due_at: string | null;
+                campaign_id: string;
+                campaign_name: string | null;
+            }>;
+        };
+        team_tasks: Array<{
+            assignee_id: string;
+            assignee_name: string | null;
+            open: number;
+            overdue: number;
+        }> | null;
+        paused_campaigns: Array<{
+            id: string;
+            name: string;
+            paused_at: string | null;
+        }>;
+        detected_codes_unclaimed: number;
+        campaign_counts: Record<string, number>;
+    }
     interface IDaily {
         date: string;
+        campaigns?: IDailyCampaigns | null;
         package: {
             status: 'active' | 'trial' | 'expired' | 'none' | null;
             ends_at: string | null;

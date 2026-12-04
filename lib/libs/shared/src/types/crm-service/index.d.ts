@@ -39,3 +39,4 @@ export * from './istringee-webhook';
 export * from './imkt-os-results';
 export * from './imkt-os-today';
 export * from './imkt-os-reports';
+export * from './imkt-os-campaign';
