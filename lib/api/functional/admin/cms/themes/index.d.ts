@@ -7,6 +7,7 @@ export * as download_counts from "./download_counts";
 export * as $return from "./$return";
 export * as draft from "./draft";
 export * as discard from "./discard";
+export * as return_note from "./return_note";
 export * as pricing from "./pricing";
 export * as duplicate_for_shop from "./duplicate_for_shop";
 export declare function approve(connection: IConnection, body: approve.Input): Promise<approve.Output>;

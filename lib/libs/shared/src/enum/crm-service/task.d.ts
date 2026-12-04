@@ -13,5 +13,6 @@ export declare enum CrmTaskRelatedToType {
     LEAD = "lead",
     OPPORTUNITY = "opportunity",
     PARTNER = "partner",
-    SALE_ORDER = "sale_order"
+    SALE_ORDER = "sale_order",
+    CAMPAIGN = "campaign"
 }

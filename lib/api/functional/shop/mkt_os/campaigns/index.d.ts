@@ -1,12 +1,43 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
+import type { IMktOsCampaign } from "../../../../../libs/shared/src/types/crm-service/imkt-os-campaign";
 import type { IMktOsResults } from "../../../../../libs/shared/src/types/crm-service/imkt-os-results";
 import type { IMktOsRun } from "../../../../../libs/shared/src/types/crm-service/imkt-os-run";
 import type { IMktOsToday } from "../../../../../libs/shared/src/types/crm-service/imkt-os-today";
+export * as code from "./code";
+export * as codes from "./codes";
+export * as ad_campaigns from "./ad_campaigns";
+export * as children from "./children";
+export * as journeys from "./journeys";
+export * as tasks from "./tasks";
+export * as activity_log from "./activity_log";
+export * as lead_log from "./lead_log";
+export * as activity_metrics from "./activity_metrics";
+export * as webhook from "./webhook";
+export * as utm_links from "./utm_links";
 export * as links from "./links";
 export * as social_posts from "./social_posts";
 export * as social_post_results from "./social_post_results";
 export * as participants from "./participants";
+export declare function create(connection: IConnection, body: create.Input): Promise<create.Output>;
+export declare namespace create {
+    type Input = Resolved<IMktOsCampaign.ICreateRequest>;
+    type Output = Primitive<IResponse<IMktOsCampaign.ICreateResponse>>;
+    const METADATA: {
+        readonly method: "POST";
+        readonly path: "/shop/mkt-os/campaigns";
+        readonly request: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 201;
+    };
+    const path: () => string;
+}
 export declare function list(connection: IConnection, query: list.Query): Promise<list.Output>;
 export declare namespace list {
     type Query = Resolved<IMktOsRun.IJourneyListQuery>;

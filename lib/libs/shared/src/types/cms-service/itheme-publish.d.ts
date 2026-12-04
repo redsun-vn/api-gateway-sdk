@@ -10,6 +10,9 @@ export declare namespace IThemePublish {
     interface IReturnReq extends IApproveReq {
         reason: string & tags.MinLength<1> & tags.MaxLength<2000>;
     }
+    interface IReturnNoteReq {
+        note: string & tags.MinLength<1> & tags.MaxLength<2000>;
+    }
     interface IPricingReq {
         mode: 'free' | 'paid';
         listPrice?: number & tags.Type<'uint32'> & tags.Maximum<99999999>;
@@ -45,7 +48,7 @@ export declare namespace IThemePublish {
         pricebookCode: string | null;
     }
     type IDownloadCounts = Record<string, number>;
-    type LogAction = 'submit' | 'update_note' | 'approve' | 'return' | 'price' | 'publish' | 'stop' | 'discard';
+    type LogAction = 'submit' | 'update_note' | 'approve' | 'return' | 'edit_return_note' | 'price' | 'publish' | 'stop' | 'discard';
     interface IPriceSnapshot {
         mode: 'free' | 'paid';
         listPrice: number;
@@ -64,6 +67,7 @@ export declare namespace IThemePublish {
         actorId: number | string;
         actorName: string;
         note: string | null;
+        previousNote: string | null;
         priceSnapshot: IPriceSnapshot | null;
         createdAt: string;
     }

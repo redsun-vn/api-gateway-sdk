@@ -15,14 +15,22 @@ export declare namespace IMktOsAudience {
         all?: IFilterNode[];
         any?: IFilterNode[];
     }
+    interface IUsage {
+        run_id: number | string;
+        run_name: string | null;
+        run_status: string | null;
+        marketing_campaign_id: number | string | null;
+        marketing_campaign_name: string | null;
+    }
     type ListStatus = 'in_use' | 'unused' | 'archived';
     type ListSort = 'recent_use' | 'newest' | 'most_people' | 'name';
-    type Origin = 'user' | 'suggestion';
+    type Origin = 'user' | 'suggestion' | 'campaign_leads';
     interface IListQuery {
         q?: string;
         target?: Target;
         status?: ListStatus;
         origin?: Origin;
+        marketing_campaign_id?: string & tags.Pattern<'^([1-9][0-9]{0,15}|none)$'>;
         sort?: ListSort;
         page?: PositiveInt;
         page_size?: PositiveInt;
@@ -37,6 +45,7 @@ export declare namespace IMktOsAudience {
         last_counted_at: string | null;
         last_used_at: string | null;
         journeys_in_use: number;
+        usages?: IUsage[];
         created_by: number | null;
         created_at: string;
         updated_at: string;

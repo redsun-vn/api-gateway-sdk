@@ -11,7 +11,7 @@ export declare namespace IMktOsRun {
     type ArtifactType = 'SignalDigest' | 'CampaignBrief' | 'CampaignPlan' | 'EmailContent' | 'GuardReport';
     type CampaignStatus = 'draft' | 'awaiting_approval' | 'active' | 'paused' | 'completed' | 'stopped';
     type BudgetScope = 'shop_month' | 'run';
-    type PauseReason = 'manual' | 'content_changed' | 'unsubscribe_rate' | 'send_failure_rate' | 'approver_inactive' | 'budget' | 'package_expired' | 'crm_package_expired';
+    type PauseReason = 'manual' | 'content_changed' | 'unsubscribe_rate' | 'send_failure_rate' | 'approver_inactive' | 'budget' | 'package_expired' | 'crm_package_expired' | 'campaign';
     type GoalMetric = 'lead_replied' | 'lead_to_opportunity' | 'opportunity_stage_changed' | 'opportunity_won' | 'customer_new_order' | 'revenue';
     type Channel = 'email' | 'sms' | 'zalo_oa' | 'zns' | 'sales_task' | 'crm_label';
     interface IHolder {
@@ -113,7 +113,10 @@ export declare namespace IMktOsRun {
         text_version: string;
     }
     interface ICreateRequest {
-        audience_id: PositiveInt;
+        audience_id?: PositiveInt;
+        audience_mode?: 'existing' | 'campaign_new_leads';
+        name?: string & tags.MinLength<1> & tags.MaxLength<255>;
+        marketing_campaign_id?: PositiveInt;
         social_posts?: ISocialPostSlot[] & tags.MaxItems<5>;
     }
     interface IRunSaved {
@@ -192,6 +195,11 @@ export declare namespace IMktOsRun {
         ui_stage: UiStage;
         holder: IHolder;
         steps_mini: IStageMini[];
+        marketing_campaign_id?: number | null;
+        marketing_campaign_name?: string | null;
+        budget_cap?: number | null;
+        blocked_by_campaign?: boolean;
+        campaign_block?: 'paused' | 'ended' | null;
         pause_reason: PauseReason | null;
         budget_scope?: BudgetScope | null;
         paused_by: number | null;

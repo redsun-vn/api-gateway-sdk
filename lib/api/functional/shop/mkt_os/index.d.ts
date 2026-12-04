@@ -1,10 +1,12 @@
 import type { IConnection, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../libs/shared/src/types/common.type";
 import type { IMktOsToday } from "../../../../libs/shared/src/types/crm-service/imkt-os-today";
+export * as campaigns from "./campaigns";
+export * as marketing_campaigns from "./marketing_campaigns";
+export * as campaign_kinds from "./campaign_kinds";
 export * as market from "./market";
 export * as audiences from "./audiences";
 export * as brand_profile from "./brand_profile";
-export * as campaigns from "./campaigns";
 export * as runs from "./runs";
 export * as email from "./email";
 export * as email_layouts from "./email_layouts";

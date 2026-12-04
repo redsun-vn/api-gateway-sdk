@@ -1,6 +1,7 @@
 import { BaseResponse } from './common.type';
 import { IShop } from './ishop';
 export declare namespace IApiKey {
+    type Scope = 'all' | 'lead_ingest';
     interface ICreate {
         name: string;
     }
@@ -13,7 +14,16 @@ export declare namespace IApiKey {
         apiKey: string;
         name: string;
         active: boolean;
+        scope?: Scope;
         shop?: IShop.IShopResponse;
+    }
+    interface ILeadIngestListItem {
+        id: string;
+        name: string;
+        masked_key: string;
+        active: boolean;
+        scope: 'lead_ingest';
+        createdAt: string;
     }
     interface IAdminCreate {
         name: string;

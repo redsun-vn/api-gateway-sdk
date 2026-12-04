@@ -17,7 +17,8 @@ export declare enum AiAgentPermission {
     LOYALTY_REPORT = "ai_agent-loyalty_report",
     HR_REPORT = "ai_agent-hr_report",
     SALARY_REPORT = "ai_agent-salary_report",
-    FNB_REPORT = "ai_agent-fnb_report"
+    FNB_REPORT = "ai_agent-fnb_report",
+    DOCUMENT = "ai_agent-document"
 }
 export declare enum AiBrandVoicePermission {
     VIEW = "ai_brandvoice-view",
