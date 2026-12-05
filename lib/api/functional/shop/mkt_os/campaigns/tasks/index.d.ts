@@ -37,3 +37,37 @@ export declare namespace createTask {
     };
     const path: (id: number) => string;
 }
+export declare function updateTask(connection: IConnection, id: number, taskId: number, body: updateTask.Input): Promise<updateTask.Output>;
+export declare namespace updateTask {
+    type Input = Resolved<IMktOsCampaign.ITaskUpdateRequest>;
+    type Output = Primitive<IResponse<IMktOsCampaign.ITask>>;
+    const METADATA: {
+        readonly method: "PATCH";
+        readonly path: "/shop/mkt-os/campaigns/:id/tasks/:taskId";
+        readonly request: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (id: number, taskId: number) => string;
+}
+export declare function deleteTask(connection: IConnection, id: number, taskId: number): Promise<deleteTask.Output>;
+export declare namespace deleteTask {
+    type Output = Primitive<IResponse<IMktOsCampaign.ITaskDeleted>>;
+    const METADATA: {
+        readonly method: "DELETE";
+        readonly path: "/shop/mkt-os/campaigns/:id/tasks/:taskId";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (id: number, taskId: number) => string;
+}

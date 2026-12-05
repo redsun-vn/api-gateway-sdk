@@ -276,6 +276,16 @@ export declare namespace IMktOsCampaign {
         status: TaskStatus;
         completion_notes?: string & tags.MaxLength<2000>;
     }
+    interface ITaskUpdateRequest {
+        subject?: string & tags.MinLength<1> & tags.MaxLength<255>;
+        description?: (string & tags.MaxLength<5000>) | null;
+        priority?: 'low' | 'medium' | 'high';
+        assignee_id?: PositiveInt;
+        due_at?: Instant;
+    }
+    interface ITaskDeleted {
+        id: Id;
+    }
     interface ITask {
         id: Id;
         subject: string;

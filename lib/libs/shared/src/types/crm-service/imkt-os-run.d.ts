@@ -178,7 +178,7 @@ export declare namespace IMktOsRun {
         status?: CampaignStatus;
         ui_stage?: UiStage;
         author_id?: PositiveInt;
-        marketing_campaign_id?: PositiveInt;
+        marketing_campaign_id?: string & tags.Pattern<'^([1-9][0-9]{0,15}|none)$'>;
         target?: IMktOsAudience.Target;
         sort?: JourneySort;
         page?: PositiveInt;
