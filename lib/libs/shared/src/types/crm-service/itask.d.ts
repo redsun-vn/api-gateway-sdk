@@ -3,6 +3,14 @@ import { BaseResponse } from '../common.type';
 import { CrmTaskPriority, CrmTaskStatus, CrmTaskRelatedToType } from '../../enum/crm-service/task';
 import { CrmActivityOutcome, CrmActivityCreateType } from '../../enum/crm-service/activity';
 export declare namespace ICrmTask {
+    type ICampaignAccessScope = 'all' | Array<number | string>;
+    interface ICampaignAccess {
+        permissions: {
+            journey_read: boolean;
+            journey_update: boolean;
+        };
+        scope: ICampaignAccessScope;
+    }
     type Id = number | string;
     type IsoDate = Date | string;
     interface ITaskListQuery {
@@ -23,6 +31,7 @@ export declare namespace ICrmTask {
         viewer_staff_id: number | string;
         timezone: string;
         scoped_assignee_ids?: (number | string)[];
+        campaign_access?: ICampaignAccess;
     }
     interface ICountsResponse {
         mine: number;
@@ -57,6 +66,8 @@ export declare namespace ICrmTask {
         reminder_at?: string | null;
         completed_at?: string | null;
         created_by_id?: number | string | null;
+        assignee_name?: string | null;
+        created_by_name?: string | null;
         description_format?: 'plain' | 'html';
         parent_task_id?: number | string | null;
         parent_subject?: string | null;

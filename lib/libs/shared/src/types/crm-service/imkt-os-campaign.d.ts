@@ -333,6 +333,7 @@ export declare namespace IMktOsCampaign {
         id: Id;
         subject: string;
         assignee_id: Id;
+        assignee_name?: string | null;
         status: TaskStatus;
         due_at: string;
     }
@@ -344,16 +345,22 @@ export declare namespace IMktOsCampaign {
         size_bytes: number | null;
         host: string | null;
         uploaded_by_id: Id;
+        uploaded_by_name?: string | null;
         comment_id: Id | null;
         created_at: string;
     }
     interface ITaskAccess {
+        can_read_comments: boolean;
         can_edit: boolean;
         can_comment: boolean;
         can_change_status: boolean;
         can_add_subtask: boolean;
     }
     interface ITaskDetail extends ITask {
+        assignee_name?: string | null;
+        created_by_name?: string | null;
+        updated_by_name?: string | null;
+        campaign_name?: string | null;
         parent: {
             id: Id;
             subject: string;
@@ -378,6 +385,7 @@ export declare namespace IMktOsCampaign {
         id: Id;
         deleted: false;
         author_id: Id;
+        author_name?: string | null;
         body_html: string;
         mentioned_staff_ids: number[];
         created_at: string;
@@ -392,6 +400,7 @@ export declare namespace IMktOsCampaign {
     type IComment = ILiveComment | IDeletedComment;
     interface ICommentList {
         items: IComment[];
+        truncated?: true;
     }
     interface ICommentWriteResult {
         comment: ILiveComment;
