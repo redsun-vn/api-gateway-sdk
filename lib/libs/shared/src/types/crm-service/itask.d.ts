@@ -57,6 +57,9 @@ export declare namespace ICrmTask {
         reminder_at?: string | null;
         completed_at?: string | null;
         created_by_id?: number | string | null;
+        description_format?: 'plain' | 'html';
+        parent_task_id?: number | string | null;
+        parent_subject?: string | null;
         source?: 'manual' | 'workflow_rule' | 'ai' | 'marketing';
         activity_id?: number | string;
     }

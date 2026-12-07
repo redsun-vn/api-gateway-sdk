@@ -262,10 +262,28 @@ export declare namespace IMktOsCampaign {
         page?: PositiveInt;
         limit?: PositiveInt & tags.Maximum<100>;
     }
+    type DescriptionFormat = 'plain' | 'html';
+    type AttachmentKind = 'file' | 'link';
+    interface ISubtaskRequest {
+        subject: string & tags.MinLength<1> & tags.MaxLength<255>;
+        assignee_id: PositiveInt;
+        due_at: Instant;
+        description?: string & tags.MaxLength<2000>;
+        idempotency_key?: string & tags.MinLength<8> & tags.MaxLength<64>;
+    }
+    interface IAttachmentRequest {
+        kind: AttachmentKind;
+        file_id?: string & tags.MaxLength<40>;
+        url?: string & tags.MaxLength<2048>;
+        title?: string & tags.MaxLength<255>;
+    }
     interface ITaskCreateRequest {
         assignee_id: PositiveInt;
         subject: string & tags.MinLength<1> & tags.MaxLength<255>;
-        description?: string & tags.MaxLength<5000>;
+        description?: string & tags.MaxLength<50000>;
+        description_format?: DescriptionFormat;
+        subtasks?: Array<ISubtaskRequest> & tags.MaxItems<20>;
+        attachments?: Array<IAttachmentRequest>;
         priority?: 'low' | 'medium' | 'high';
         due_at: Instant;
         related_activity_type?: ActivityKind;
@@ -275,13 +293,16 @@ export declare namespace IMktOsCampaign {
     interface ITaskStatusRequest {
         status: TaskStatus;
         completion_notes?: string & tags.MaxLength<2000>;
+        cancel_open_subtasks?: boolean;
     }
     interface ITaskUpdateRequest {
         subject?: string & tags.MinLength<1> & tags.MaxLength<255>;
-        description?: (string & tags.MaxLength<5000>) | null;
+        description?: (string & tags.MaxLength<50000>) | null;
+        description_format?: DescriptionFormat;
         priority?: 'low' | 'medium' | 'high';
         assignee_id?: PositiveInt;
         due_at?: Instant;
+        expected_updated_at?: Instant;
     }
     interface ITaskDeleted {
         id: Id;
@@ -299,6 +320,91 @@ export declare namespace IMktOsCampaign {
         related_activity_id: Id | null;
         related_activity_label: string | null;
         created_at: string;
+        description_format: DescriptionFormat;
+        parent_task_id: Id | null;
+        subtask_total: number;
+        subtask_done: number;
+        comment_count: number;
+        created_by_id: Id | null;
+        updated_at: string;
+        updated_by_id: Id | null;
+    }
+    interface ISubtaskSummary {
+        id: Id;
+        subject: string;
+        assignee_id: Id;
+        status: TaskStatus;
+        due_at: string;
+    }
+    interface IAttachmentItem {
+        id: string;
+        kind: AttachmentKind;
+        title: string;
+        mime: string | null;
+        size_bytes: number | null;
+        host: string | null;
+        uploaded_by_id: Id;
+        comment_id: Id | null;
+        created_at: string;
+    }
+    interface ITaskAccess {
+        can_edit: boolean;
+        can_comment: boolean;
+        can_change_status: boolean;
+        can_add_subtask: boolean;
+    }
+    interface ITaskDetail extends ITask {
+        parent: {
+            id: Id;
+            subject: string;
+        } | null;
+        subtasks: ISubtaskSummary[];
+        attachments: IAttachmentItem[];
+        access: ITaskAccess;
+    }
+    interface IAttachmentAccess {
+        url: string;
+        title: string;
+        mime: string | null;
+        kind: AttachmentKind;
+    }
+    interface ICommentWriteRequest {
+        body_html: string & tags.MinLength<1> & tags.MaxLength<50000>;
+    }
+    interface ICommentCreateRequest extends ICommentWriteRequest {
+        attachments?: Array<IAttachmentRequest>;
+    }
+    interface ILiveComment {
+        id: Id;
+        deleted: false;
+        author_id: Id;
+        body_html: string;
+        mentioned_staff_ids: number[];
+        created_at: string;
+        edited_at: string | null;
+        attachments: IAttachmentItem[];
+    }
+    interface IDeletedComment {
+        id: Id;
+        deleted: true;
+        created_at: string;
+    }
+    type IComment = ILiveComment | IDeletedComment;
+    interface ICommentList {
+        items: IComment[];
+    }
+    interface ICommentWriteResult {
+        comment: ILiveComment;
+        mention_without_access: Array<{
+            id: Id;
+            name: string;
+        }>;
+    }
+    interface ICommentDeleted {
+        id: Id;
+    }
+    interface IAttachmentDeleted {
+        id: string;
     }
     interface ITaskListResponse {
         items: ITask[];
