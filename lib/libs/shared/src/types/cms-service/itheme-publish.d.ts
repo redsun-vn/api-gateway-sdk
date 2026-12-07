@@ -67,7 +67,7 @@ export declare namespace IThemePublish {
         actorId: number | string;
         actorName: string;
         note: string | null;
-        previousNote: string | null;
+        previousNote?: string | null;
         priceSnapshot: IPriceSnapshot | null;
         createdAt: string;
     }
