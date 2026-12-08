@@ -386,6 +386,11 @@ export declare namespace IMktOsCampaign {
         lead_id: number | null;
         lead_name: string | null;
         lead_phone: string | null;
+        utm_source?: string | null;
+        utm_medium?: string | null;
+        utm_campaign?: string | null;
+        utm_content?: string | null;
+        utm_term?: string | null;
     }
     interface ILeadLogResponse {
         items: ILeadLogEntry[];

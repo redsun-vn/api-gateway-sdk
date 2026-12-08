@@ -17,6 +17,7 @@ export declare namespace IMarketingCampaign {
         limit?: number;
         status?: Status;
         search?: string;
+        roots_only?: boolean;
     }
     interface IListQuery extends IListQueryRequest {
         shop_id: number | string;
