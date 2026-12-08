@@ -4,6 +4,7 @@ export * from './ipipeline';
 export * from './iadmin';
 export * from './iactivity';
 export * from './itask';
+export * from './itask-collab';
 export * from './ionboarding';
 export * from './iscoring-rule';
 export * from './ibant';
