@@ -452,6 +452,8 @@ export declare namespace IMktOsResults {
         campaign_status: string;
         target?: string | null;
         via_lead_id?: number | null;
+        marketing_campaign_id?: number | null;
+        marketing_campaign_name?: string | null;
         state: string;
         exit_reason: string | null;
         enrolled_at: string | null;
@@ -566,9 +568,20 @@ export declare namespace IMktOsResults {
         };
         created_at: string | null;
     }
+    export interface IMarketingCampaignTouch {
+        id: number;
+        root_id: number;
+        name: string;
+        code: string;
+        at: string | null;
+    }
     export interface IRecordMarketing {
         type: 'lead' | 'customer';
         record: IMarketingLead | IMarketingCustomer;
+        campaigns?: {
+            first: IMarketingCampaignTouch | null;
+            last: IMarketingCampaignTouch | null;
+        };
         journeys: IMarketingJourney[];
         signals: IMarketingSignal[];
         tasks?: IMarketingTask[];

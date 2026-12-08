@@ -55,7 +55,14 @@ export declare namespace ICrmLead {
         };
         hint: string;
     }
+    interface ICampaignRef {
+        id: number;
+        root_id: number;
+        name: string;
+        code: string;
+    }
     interface ICrmLeadResponse extends BaseResponse {
+        campaign?: ICampaignRef | null;
         shop_id: number | string;
         branch_id?: number | string | null;
         source: CrmLeadSource;
