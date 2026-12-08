@@ -1,4 +1,5 @@
 import { tags } from 'typia';
+import { ITaskCollab } from './itask-collab';
 type PositiveInt = number & tags.Type<'uint32'> & tags.Minimum<1>;
 type Id = number | string;
 type CalendarDay = string & tags.Pattern<'^\\d{4}-\\d{2}-\\d{2}$'>;
@@ -262,21 +263,22 @@ export declare namespace IMktOsCampaign {
         page?: PositiveInt;
         limit?: PositiveInt & tags.Maximum<100>;
     }
-    type DescriptionFormat = 'plain' | 'html';
-    type AttachmentKind = 'file' | 'link';
-    interface ISubtaskRequest {
-        subject: string & tags.MinLength<1> & tags.MaxLength<255>;
-        assignee_id: PositiveInt;
-        due_at: Instant;
-        description?: string & tags.MaxLength<2000>;
-        idempotency_key?: string & tags.MinLength<8> & tags.MaxLength<64>;
-    }
-    interface IAttachmentRequest {
-        kind: AttachmentKind;
-        file_id?: string & tags.MaxLength<40>;
-        url?: string & tags.MaxLength<2048>;
-        title?: string & tags.MaxLength<255>;
-    }
+    type DescriptionFormat = ITaskCollab.DescriptionFormat;
+    type AttachmentKind = ITaskCollab.AttachmentKind;
+    type ISubtaskRequest = ITaskCollab.ISubtaskRequest;
+    type IAttachmentRequest = ITaskCollab.IAttachmentRequest;
+    type ISubtaskSummary = ITaskCollab.ISubtaskSummary;
+    type IAttachmentItem = ITaskCollab.IAttachmentItem;
+    type IAttachmentAccess = ITaskCollab.IAttachmentAccess;
+    type IAttachmentDeleted = ITaskCollab.IAttachmentDeleted;
+    type ICommentWriteRequest = ITaskCollab.ICommentWriteRequest;
+    type ICommentCreateRequest = ITaskCollab.ICommentCreateRequest;
+    type ILiveComment = ITaskCollab.ILiveComment;
+    type IDeletedComment = ITaskCollab.IDeletedComment;
+    type IComment = ITaskCollab.IComment;
+    type ICommentList = ITaskCollab.ICommentList;
+    type ICommentWriteResult = ITaskCollab.ICommentWriteResult;
+    type ICommentDeleted = ITaskCollab.ICommentDeleted;
     interface ITaskCreateRequest {
         assignee_id: PositiveInt;
         subject: string & tags.MinLength<1> & tags.MaxLength<255>;
@@ -329,26 +331,6 @@ export declare namespace IMktOsCampaign {
         updated_at: string;
         updated_by_id: Id | null;
     }
-    interface ISubtaskSummary {
-        id: Id;
-        subject: string;
-        assignee_id: Id;
-        assignee_name?: string | null;
-        status: TaskStatus;
-        due_at: string;
-    }
-    interface IAttachmentItem {
-        id: string;
-        kind: AttachmentKind;
-        title: string;
-        mime: string | null;
-        size_bytes: number | null;
-        host: string | null;
-        uploaded_by_id: Id;
-        uploaded_by_name?: string | null;
-        comment_id: Id | null;
-        created_at: string;
-    }
     interface ITaskAccess {
         can_read_comments: boolean;
         can_edit: boolean;
@@ -368,52 +350,6 @@ export declare namespace IMktOsCampaign {
         subtasks: ISubtaskSummary[];
         attachments: IAttachmentItem[];
         access: ITaskAccess;
-    }
-    interface IAttachmentAccess {
-        url: string;
-        title: string;
-        mime: string | null;
-        kind: AttachmentKind;
-    }
-    interface ICommentWriteRequest {
-        body_html: string & tags.MinLength<1> & tags.MaxLength<50000>;
-    }
-    interface ICommentCreateRequest extends ICommentWriteRequest {
-        attachments?: Array<IAttachmentRequest>;
-    }
-    interface ILiveComment {
-        id: Id;
-        deleted: false;
-        author_id: Id;
-        author_name?: string | null;
-        body_html: string;
-        mentioned_staff_ids: number[];
-        created_at: string;
-        edited_at: string | null;
-        attachments: IAttachmentItem[];
-    }
-    interface IDeletedComment {
-        id: Id;
-        deleted: true;
-        created_at: string;
-    }
-    type IComment = ILiveComment | IDeletedComment;
-    interface ICommentList {
-        items: IComment[];
-        truncated?: true;
-    }
-    interface ICommentWriteResult {
-        comment: ILiveComment;
-        mention_without_access: Array<{
-            id: Id;
-            name: string;
-        }>;
-    }
-    interface ICommentDeleted {
-        id: Id;
-    }
-    interface IAttachmentDeleted {
-        id: string;
     }
     interface ITaskListResponse {
         items: ITask[];

@@ -1,0 +1,71 @@
+import type { IConnection, Primitive, Resolved } from "@nestia/fetcher";
+import type { IResponse } from "../../../../../../libs/shared/src/types/common.type";
+import type { ITaskCollab } from "../../../../../../libs/shared/src/types/crm-service/itask-collab";
+export declare function listComments(connection: IConnection, id: number): Promise<listComments.Output>;
+export declare namespace listComments {
+    type Output = Primitive<IResponse<ITaskCollab.ICommentList>>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/crm/tasks/:id/comments";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (id: number) => string;
+}
+export declare function createComment(connection: IConnection, id: number, body: createComment.Input): Promise<createComment.Output>;
+export declare namespace createComment {
+    type Input = Resolved<ITaskCollab.ICommentCreateRequest>;
+    type Output = Primitive<IResponse<ITaskCollab.ICommentWriteResult>>;
+    const METADATA: {
+        readonly method: "POST";
+        readonly path: "/shop/crm/tasks/:id/comments";
+        readonly request: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 201;
+    };
+    const path: (id: number) => string;
+}
+export declare function updateComment(connection: IConnection, id: number, commentId: number, body: updateComment.Input): Promise<updateComment.Output>;
+export declare namespace updateComment {
+    type Input = Resolved<ITaskCollab.ICommentWriteRequest>;
+    type Output = Primitive<IResponse<ITaskCollab.ICommentWriteResult>>;
+    const METADATA: {
+        readonly method: "PATCH";
+        readonly path: "/shop/crm/tasks/:id/comments/:commentId";
+        readonly request: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (id: number, commentId: number) => string;
+}
+export declare function deleteComment(connection: IConnection, id: number, commentId: number): Promise<deleteComment.Output>;
+export declare namespace deleteComment {
+    type Output = Primitive<IResponse<ITaskCollab.ICommentDeleted>>;
+    const METADATA: {
+        readonly method: "DELETE";
+        readonly path: "/shop/crm/tasks/:id/comments/:commentId";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (id: number, commentId: number) => string;
+}

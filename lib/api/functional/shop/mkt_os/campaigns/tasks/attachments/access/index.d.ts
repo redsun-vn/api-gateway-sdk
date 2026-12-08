@@ -1,9 +1,9 @@
 import type { IConnection, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../../../../libs/shared/src/types/common.type";
-import type { IMktOsCampaign } from "../../../../../../../../libs/shared/src/types/crm-service/imkt-os-campaign";
+import type { ITaskCollab } from "../../../../../../../../libs/shared/src/types/crm-service/itask-collab";
 export declare function openAttachment(connection: IConnection, id: number, taskId: number, attachmentId: string): Promise<openAttachment.Output>;
 export declare namespace openAttachment {
-    type Output = Primitive<IResponse<IMktOsCampaign.IAttachmentAccess>>;
+    type Output = Primitive<IResponse<ITaskCollab.IAttachmentAccess>>;
     const METADATA: {
         readonly method: "POST";
         readonly path: "/shop/mkt-os/campaigns/:id/tasks/:taskId/attachments/:attachmentId/access";

@@ -2,6 +2,7 @@ import { tags } from 'typia';
 import { BaseResponse } from '../common.type';
 import { CrmTaskPriority, CrmTaskStatus, CrmTaskRelatedToType } from '../../enum/crm-service/task';
 import { CrmActivityOutcome, CrmActivityCreateType } from '../../enum/crm-service/activity';
+import { ITaskCollab } from './itask-collab';
 export declare namespace ICrmTask {
     type ICampaignAccessScope = 'all' | Array<number | string>;
     interface ICampaignAccess {
@@ -51,8 +52,11 @@ export declare namespace ICrmTask {
         related_to_id: number;
         due_at: string & tags.Format<'date-time'>;
         reminder_at?: string & tags.Format<'date-time'>;
+        description_format?: ITaskCollab.DescriptionFormat;
+        subtasks?: Array<ITaskCollab.ISubtaskRequest> & tags.MaxItems<20>;
+        attachments?: Array<ITaskCollab.IAttachmentRequest>;
     }
-    type IUpdate = Partial<Omit<ICreate, 'idempotency_key'>>;
+    type IUpdate = Partial<Omit<ICreate, 'idempotency_key' | 'subtasks' | 'attachments'>>;
     interface ICrmTaskResponse extends BaseResponse {
         shop_id: number | string;
         assignee_id: number | string;
