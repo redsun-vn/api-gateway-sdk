@@ -375,6 +375,11 @@ export declare namespace IMktOsCampaign {
     type LeadLogResult = 'new_lead' | 'returning_customer' | 'open_lead_duplicate' | 'error';
     interface ILeadLogQuery extends IPageQuery {
         result?: LeadLogResult;
+        source?: 'webhook' | 'facebook';
+        utm_source?: string & tags.MaxLength<255>;
+        utm_medium?: string & tags.MaxLength<255>;
+        from?: string & tags.Format<'date-time'>;
+        to?: string & tags.Format<'date-time'>;
     }
     interface ILeadLogEntry {
         id: string;
@@ -391,10 +396,24 @@ export declare namespace IMktOsCampaign {
         utm_campaign?: string | null;
         utm_content?: string | null;
         utm_term?: string | null;
+        submitted?: ILeadLogSubmittedField[] | null;
+    }
+    interface ILeadLogSubmittedField {
+        key: string;
+        value: string;
+    }
+    interface ILeadLogCount {
+        key: string;
+        count: number;
     }
     interface ILeadLogResponse {
         items: ILeadLogEntry[];
         meta: IPageMeta;
+        summary?: {
+            results: ILeadLogCount[];
+            utm_sources: ILeadLogCount[];
+            utm_mediums: ILeadLogCount[];
+        };
     }
     interface ILinkCreateRequest {
         url: string & tags.MinLength<1> & tags.MaxLength<2048>;
