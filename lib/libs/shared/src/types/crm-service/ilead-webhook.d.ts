@@ -17,6 +17,10 @@ export declare namespace ILeadWebhook {
         team_id?: string;
         raw: Record<string, unknown>;
         consent?: IConsent;
+        campaign_id?: number | string;
+    }
+    interface ICampaignState {
+        accepting: boolean;
     }
     interface IConsent {
         accepts_marketing: true;

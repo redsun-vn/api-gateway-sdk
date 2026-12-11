@@ -129,6 +129,10 @@ export declare namespace IMktOsEmail {
         };
         layout_fallback?: 'unavailable';
         assets_fallback?: 'unavailable';
+        similar_messages?: Array<{
+            seqs: [number, number];
+            similarity: number;
+        }>;
     }
     interface IGuardCheck {
         code: string;

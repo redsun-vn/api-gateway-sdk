@@ -2,6 +2,7 @@ import type { IConnection, Primitive, Resolved } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { ICrmTask } from "../../../../../libs/shared/src/types/crm-service/itask";
 import type { ITaskCollab } from "../../../../../libs/shared/src/types/crm-service/itask-collab";
+export * as ai_reply_draft from "./ai_reply_draft";
 export * as subtasks from "./subtasks";
 export * as attachments from "./attachments";
 export * as comments from "./comments";

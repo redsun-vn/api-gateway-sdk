@@ -349,6 +349,7 @@ export declare namespace IMktOsRun {
         content_hash: string & tags.MinLength<1>;
         submit_seq: (number & tags.Type<'uint32'>) | null;
         tone_review_ack?: boolean;
+        keep_holdout?: boolean;
     }
     interface ICampaignStopRequest {
         cancel_social_posts?: boolean;

@@ -52,14 +52,6 @@ export interface ICustomerSendContact {
     email?: string & tags.Format<'email'>;
     phone?: string;
     content: string;
-    /**
-     * Một địa chỉ nhận thêm bản lead, ngoài mail của shop. Để `string` thường:
-     * địa chỉ sai chỉ làm rơi bản gửi thêm, không làm hỏng cả request.
-     */
     cc_email?: string;
-    /**
-     * `true`: không gửi lead về mail của shop, chỉ gửi tới `cc_email`. Địa chỉ đó
-     * trống hoặc sai thì không ai nhận mail.
-     */
     skip_shop_email?: boolean;
 }

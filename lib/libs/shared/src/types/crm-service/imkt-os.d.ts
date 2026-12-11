@@ -102,8 +102,16 @@ export declare namespace IMktOs {
     export interface IZnsReadiness extends IChannelReadiness {
         disabled_by_shop?: boolean;
     }
+    export type ReplyMailboxState = 'ready' | 'no_mailbox' | 'mailbox_not_ready' | 'sender_unverifiable';
+    export interface IReplyMailboxes {
+        crm: ReplyMailboxState;
+        cskh: ReplyMailboxState;
+    }
+    export interface IEmailReadiness extends IChannelReadiness {
+        reply_mailboxes?: IReplyMailboxes | null;
+    }
     export interface IChannelReadinessResponse {
-        email: IChannelReadiness;
+        email: IEmailReadiness;
         sms: IChannelReadiness;
         zalo_oa: IChannelReadiness;
         zns: IZnsReadiness;

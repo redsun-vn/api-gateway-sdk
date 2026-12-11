@@ -19,6 +19,7 @@ export * as links from "./links";
 export * as social_posts from "./social_posts";
 export * as social_post_results from "./social_post_results";
 export * as participants from "./participants";
+export * as preview_variables from "./preview_variables";
 export declare function create(connection: IConnection, body: create.Input): Promise<create.Output>;
 export declare namespace create {
     type Input = Resolved<IMktOsCampaign.ICreateRequest>;

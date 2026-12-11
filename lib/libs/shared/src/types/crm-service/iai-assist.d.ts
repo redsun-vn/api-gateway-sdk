@@ -157,6 +157,21 @@ export declare namespace ICrmAiAssist {
         generated_at?: Date | string;
         reason?: ConversationUnavailableReason;
     }
+    interface IEmailReplyDraftPayload {
+        shop_id: number;
+        staff_id: number;
+        task_id: number;
+        viewer_scope: IViewerScope;
+        readable_entity_types: RecordEntityType[];
+    }
+    type EmailReplyDraftUnavailableReason = SummaryUnavailableReason | 'not_applicable' | 'staff_daily_limit';
+    interface IEmailReplyDraftResponse {
+        state: GenerationState;
+        tier: 'generated';
+        draft?: string;
+        generated_at?: Date | string;
+        reason?: EmailReplyDraftUnavailableReason;
+    }
     type ContactCandidateMatch = 'conversation_phone' | 'extracted_phone' | 'extracted_email' | 'linked_lead_email' | 'suggested_phone' | 'suggested_email';
     interface IContactCandidate {
         lead_id: number | string;

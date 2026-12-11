@@ -71,6 +71,11 @@ export declare namespace IMktOsResults {
             value: number;
             window_days: number;
         } | null;
+        phone_match?: {
+            orders: number;
+            value: number;
+            window_days: number;
+        } | null;
     }
     export type ClickTracking = 'tracked' | 'partial' | 'not_tracked';
     export interface IClickBreakdownRow {
@@ -253,6 +258,7 @@ export declare namespace IMktOsResults {
         };
         steps: IStepOutcome[];
         lift: ILift | null;
+        holdout?: IHoldoutInfo;
         advice: IAdvice[];
     }
     export interface IAdvice {
@@ -265,6 +271,8 @@ export declare namespace IMktOsResults {
         results: number;
         revenue: number;
         rate: number | null;
+        rate_low?: number | null;
+        rate_high?: number | null;
     }
     export interface ILift {
         treatment: ILiftGroup;
@@ -275,6 +283,27 @@ export declare namespace IMktOsResults {
         conclusive: boolean | null;
         revenue_per_person_diff: number | null;
         counts_only: boolean;
+        needed_per_group?: number;
+        detectable_points?: number;
+        missing?: {
+            treatment: number;
+            control: number;
+        };
+    }
+    export interface IHoldoutInfo {
+        pct: number;
+        default_pct: number | null;
+        since: string | null;
+        off_reason: 'small_audience' | 'shop_setting_off' | 'not_set' | null;
+    }
+    export interface IPersonalVariablesPreview {
+        sample: boolean;
+        variables: {
+            customer_name: string | null;
+            lead_source: string | null;
+            interest: string | null;
+            last_signal: string | null;
+        };
     }
     export interface IParticipantListQuery {
         status?: ParticipantStatus;

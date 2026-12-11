@@ -4,3 +4,4 @@ export * from './ianalytics-products.type';
 export * from './ianalytics-staff.type';
 export * from './ianalytics-customers.type';
 export * from './ianalytics-admin.type';
+export * from './ianalytics-loyalty.type';

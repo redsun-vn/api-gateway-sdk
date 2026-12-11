@@ -81,3 +81,4 @@ export * from './ads-service';
 export * from './istaff-api-key.type';
 export * from './iaccount-deletion';
 export * from './workspace-service';
+export * from './business-email';

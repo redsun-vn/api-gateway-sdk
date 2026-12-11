@@ -1,6 +1,7 @@
 import { POINT_TRANSACTION_TYPE_ENUM } from '../../enum/loyalty-service';
 import { BaseResponse } from '../common.type';
 export declare namespace IPointTransaction {
+    type HistoryType = `${POINT_TRANSACTION_TYPE_ENUM}` | 'REVERT' | 'EXPIRE';
     interface ICreate {
         partner_id: string | number;
         points: number;
@@ -20,5 +21,11 @@ export declare namespace IPointTransaction {
         program_id?: string | number | null;
         reward_id?: string | number | null;
         description?: string | null;
+        expireAt?: string | null;
+        remainingPoints?: number | null;
+        reasonCode?: string | null;
+        reasonText?: string | null;
+        requestedBy?: number | string | null;
+        approvedBy?: number | string | null;
     }
 }
