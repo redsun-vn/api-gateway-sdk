@@ -15,6 +15,11 @@ export declare namespace IConversation {
         mine: number | string;
         unassigned: number | string;
         all: number | string;
+        by_channel?: Record<string, {
+            mine: number | string;
+            unassigned: number | string;
+            all: number | string;
+        }>;
     }
     interface IConversationItem {
         id: number | string;

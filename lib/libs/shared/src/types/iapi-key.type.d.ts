@@ -15,6 +15,9 @@ export declare namespace IApiKey {
         name: string;
         active: boolean;
         scope?: Scope;
+        campaign_id?: number | string | null;
+        team_id?: number | string | null;
+        pipeline_id?: number | string | null;
         shop?: IShop.IShopResponse;
     }
     interface ILeadIngestListItem {

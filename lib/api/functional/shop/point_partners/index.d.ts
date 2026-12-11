@@ -1,6 +1,28 @@
-import type { IConnection, Primitive, Resolved } from "@nestia/fetcher";
+import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse, IQuery, IResponsePagination } from "../../../../libs/shared/src/types/common.type";
+import type { IPointAdjustmentRequest } from "../../../../libs/shared/src/types/loyalty-service/ipoint-adjustment-request";
 import type { IPointPartner } from "../../../../libs/shared/src/types/loyalty-service/ipoint-partner";
+export * as quick_filters from "./quick_filters";
+export * as bulk_active from "./bulk_active";
+export declare function adjust(connection: IConnection, data: adjust.Input): Promise<adjust.Output>;
+export declare namespace adjust {
+    type Input = Resolved<IPointAdjustmentRequest.IAdjust>;
+    type Output = Primitive<IResponse<IPointAdjustmentRequest.IAdjustResult>>;
+    const METADATA: {
+        readonly method: "POST";
+        readonly path: "/shop/point-partners/adjust";
+        readonly request: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 201;
+    };
+    const path: () => string;
+}
 export declare function detail(connection: IConnection, partner_id: string): Promise<detail.Output>;
 export declare namespace detail {
     type Output = Primitive<IResponse<IPointPartner.IResponse>>;

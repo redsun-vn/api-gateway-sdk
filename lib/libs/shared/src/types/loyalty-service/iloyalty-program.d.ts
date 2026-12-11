@@ -4,6 +4,7 @@ import { ILoyaltyRule } from './iloyalty-rule';
 import { BaseResponse } from '../common.type';
 import { LOYALTY_PROGRAM_APPLY_ON_ENUM, LOYALTY_PROGRAM_TRIGGER_ENUM, LOYALTY_PROGRAM_TYPE_ENUM } from '../../enum/loyalty-service';
 import { tags } from 'typia';
+export type LoyaltyProgramApplyTo = 'ALL' | 'LEVEL' | 'SEGMENT';
 export declare namespace ILoyaltyProgram {
     interface ILoyaltyProgramCreate {
         name: string;
@@ -18,6 +19,10 @@ export declare namespace ILoyaltyProgram {
         saleChannelIds?: number[] | null;
         rules?: ILoyaltyRule.ILoyaltyRuleCreate[] | null;
         rewards?: ILoyaltyReward.ILoyaltyRewardCreate[] | null;
+        applyTo?: LoyaltyProgramApplyTo;
+        applyLevelId?: (number & tags.Type<'uint64'>) | null;
+        applySegment?: string | null;
+        oncePerCustomer?: boolean;
     }
     interface ILoyaltyProgramUpdate extends Omit<Partial<ILoyaltyProgramCreate>, 'programType' | 'saleChannelIds' | 'rules' | 'rewards'> {
     }
@@ -46,5 +51,9 @@ export declare namespace ILoyaltyProgram {
         saleChannels?: ILoyaltyProgramSaleChannel.ILoyaltyProgramSaleChannelResponse[] | null;
         rules?: ILoyaltyRule.ILoyaltyRuleResponse[] | null;
         rewards?: ILoyaltyReward.ILoyaltyRewardResponse[] | null;
+        applyTo?: LoyaltyProgramApplyTo;
+        applyLevelId?: number | null;
+        applySegment?: string | null;
+        oncePerCustomer?: boolean;
     }
 }

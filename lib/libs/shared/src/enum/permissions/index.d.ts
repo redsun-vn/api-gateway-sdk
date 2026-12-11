@@ -35,3 +35,4 @@ export * from './platform-email';
 export * from './admin-theme';
 export * from './workspace-dms';
 export * from './custom-data';
+export * from './business-email';

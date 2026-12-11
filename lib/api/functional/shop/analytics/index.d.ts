@@ -1,5 +1,6 @@
 export * as partner_order from "./partner_order";
 export * as partner from "./partner";
+export * as loyalty from "./loyalty";
 export * as best_selling from "./best_selling";
 export * as top_selling from "./top_selling";
 export * as categories_selling from "./categories_selling";

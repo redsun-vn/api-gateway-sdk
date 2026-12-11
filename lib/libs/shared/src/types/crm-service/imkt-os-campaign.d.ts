@@ -171,6 +171,12 @@ export declare namespace IMktOsCampaign {
         url: string | null;
         path: string;
         utm_campaign: string;
+        team_id: number | null;
+        pipeline_id: number | null;
+    }
+    interface IWebhookIssue {
+        team_id?: PositiveInt | null;
+        pipeline_id?: PositiveInt | null;
     }
     interface IAdSpendRow {
         target_id: string;
