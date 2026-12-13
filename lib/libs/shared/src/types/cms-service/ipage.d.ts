@@ -29,6 +29,7 @@ export declare namespace ICMSPage {
         updated_by_id?: number & tags.Type<'uint64'>;
     }
     interface IResponse extends CMSBaseResponse {
+        short_id?: string | null;
         type?: string | null;
         themeId?: string | null;
         isHome?: boolean;
