@@ -46,6 +46,7 @@ export declare namespace ICMSPost {
         changed: number;
     }
     interface IResponse extends CMSBaseResponse {
+        short_id?: string;
         isFeatured?: boolean;
         isNew?: boolean;
         isPopular?: boolean;
