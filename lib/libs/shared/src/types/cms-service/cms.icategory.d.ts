@@ -31,7 +31,7 @@ export declare namespace ICMSCategory {
         websites?: IWebsite.IResponse[] | null;
         parent?: IResponse;
         featuredOrder?: number | null;
-        short_id?: string;
+        short_id?: string | null;
     }
 }
 export declare namespace ICMSTag {
@@ -59,6 +59,6 @@ export declare namespace ICMSTag {
         description?: string | null;
         attachment_id?: number | string | null;
         websites?: IWebsite.IResponse[] | null;
-        short_id?: string;
+        short_id?: string | null;
     }
 }
