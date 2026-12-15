@@ -41,5 +41,7 @@ export * from './imkt-os-results';
 export * from './imkt-os-today';
 export * from './imkt-os-optimization';
 export * from './imkt-os-reports';
+export * from './imkt-os-report-goals';
 export * from './imkt-os-campaign';
+export * from './imkt-os-campaign-optimization';
 export * from './iloyalty-overview-insight';
