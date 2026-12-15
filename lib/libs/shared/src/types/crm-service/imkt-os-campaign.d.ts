@@ -248,6 +248,7 @@ export declare namespace IMktOsCampaign {
         compare?: IMktOsReports.ICompareInfo;
         totals_delta?: IMktOsReports.IDeltas;
         by_source?: ISourceRow[];
+        by_source_total?: ISourceTotal;
         budget?: ICampaignBudget[];
         spend_attached_ratio?: number | null;
     }
@@ -269,8 +270,20 @@ export declare namespace IMktOsCampaign {
         cpl: number | null;
         cac: number | null;
         roas: number | null;
+        spend_share?: number | null;
         delta?: IMktOsReports.IDeltas;
         new_in_period?: boolean;
+    }
+    interface ISourceTotal {
+        leads: number | null;
+        opportunities: number | null;
+        won: number | null;
+        orders: number;
+        revenue: number;
+        spent: ICurrencyAmount[] | null;
+        cpl: number | null;
+        cac: number | null;
+        roas: number | null;
     }
     interface ICampaignBudget {
         campaign_id: Id;
