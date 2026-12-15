@@ -296,12 +296,12 @@ export declare namespace IMktOsResults {
         conclusive: boolean | null;
         revenue_per_person_diff: number | null;
         counts_only: boolean;
-        needed_per_group?: number;
-        detectable_points?: number;
+        needed_per_group?: number | null;
+        detectable_points?: number | null;
         missing?: {
             treatment: number;
             control: number;
-        };
+        } | null;
     }
     export interface IHoldoutInfo {
         pct: number;
