@@ -8,9 +8,33 @@ export declare namespace IMktOsReports {
         from?: DateOnly;
         to?: DateOnly;
     }
-    interface IStaffReportQuery extends IPeriodQuery {
+    type CompareMode = 'none' | 'previous' | 'year_ago';
+    type PeriodUnit = 'week' | 'month' | 'custom';
+    interface IReportQuery extends IPeriodQuery {
+        compare?: CompareMode;
+        period_unit?: PeriodUnit;
+    }
+    interface IStaffReportQuery extends IReportQuery {
         target?: StaffTarget;
     }
+    interface IMetricDelta {
+        current: number | null;
+        previous: number | null;
+        change: number | null;
+        change_pct: number | null;
+        tone: 'good' | 'bad' | 'neutral';
+        flag: 'new' | 'low_data' | null;
+        maturing: boolean;
+    }
+    type IDeltas = Record<string, IMetricDelta>;
+    interface ICompareInfo {
+        mode: 'previous' | 'year_ago';
+        current: IPeriod;
+        period: IPeriod | null;
+        truncated: boolean;
+        note: 'leap_day' | 'no_matching_week' | null;
+    }
+    type LiftChange = 'better' | 'worse' | 'inconclusive';
     interface IAccess {
         tabs: Tab[];
         all_staff: boolean;
@@ -52,7 +76,12 @@ export declare namespace IMktOsReports {
             decided: number;
             declined: number;
         }) | null;
+        attribution_window_days?: number;
+        compare?: ICompareInfo;
+        comparison?: IMineNumbers | null;
+        delta?: IDeltas;
     }
+    type IMineNumbers = Omit<IMineReport, 'compare' | 'comparison' | 'delta'>;
     interface IStaffRow {
         staff_id: number | null;
         staff_name: string | null;
@@ -68,6 +97,8 @@ export declare namespace IMktOsReports {
         on_time_rate: number | null;
         reply: IMedian;
         approval: IMedian;
+        delta?: IDeltas;
+        new_in_period?: boolean;
     }
     interface IStaffReport {
         period: IPeriod;
@@ -80,6 +111,9 @@ export declare namespace IMktOsReports {
             reply_minutes: number | null;
             approval_minutes: number | null;
         };
+        attribution_window_days?: number;
+        compare?: ICompareInfo;
+        median_delta?: IDeltas;
     }
     interface IJourneyRow {
         campaign_id: number;
@@ -106,6 +140,8 @@ export declare namespace IMktOsReports {
         lift: IMktOsResults.ILift | null;
         advice: IMktOsResults.IAdvice[];
         counts_only: boolean;
+        delta?: IDeltas;
+        new_in_period?: boolean;
     }
     interface ICompanyReport {
         period: IPeriod;
@@ -142,6 +178,94 @@ export declare namespace IMktOsReports {
             ai_cost: number | null;
         }>;
         lift: IMktOsResults.ILift | null;
+        lift_in_period?: {
+            lift: IMktOsResults.ILift;
+            window_closed: boolean;
+        } | null;
+        attribution_window_days?: number;
+        compare?: ICompareInfo;
+        comparison?: {
+            totals: ICompanyReport['totals'];
+            funnel: ICompanyReport['funnel'];
+            lift_in_period: {
+                lift: IMktOsResults.ILift;
+                window_closed: boolean;
+            } | null;
+        } | null;
+        delta?: IDeltas;
+        lift_change?: LiftChange | null;
+    }
+    type PeriodGrain = 'week' | 'month' | 'quarter' | 'year';
+    type StaffGridMetric = 'reached' | 'opportunities' | 'won' | 'won_value' | 'opportunity_rate' | 'won_rate' | 'tasks_total' | 'tasks_on_time' | 'on_time_rate' | 'reply_minutes' | 'approval_minutes';
+    interface IPeriodGridQuery {
+        tab: Tab;
+        grain: PeriodGrain;
+        count: number & tags.Type<'uint32'> & tags.Minimum<1> & tags.Maximum<13>;
+        to?: DateOnly;
+        metric?: StaffGridMetric;
+    }
+    interface IGridPeriod {
+        from: string;
+        to: string;
+        running: boolean;
+    }
+    type GridTotalNote = 'span_over_366_days' | 'not_additive' | 'unavailable' | 'too_many_campaigns';
+    type GridCellNote = 'too_many_campaigns';
+    interface IPeriodGridMetric {
+        key: string;
+        kind: 'count' | 'money' | 'rate' | 'ratio' | 'median';
+        values: Array<number | null>;
+        deltas: Array<IMetricDelta | null>;
+        total: number | null;
+        total_note: GridTotalNote | null;
+        notes?: Array<GridCellNote | null>;
+    }
+    interface IPeriodGridStaffRow {
+        staff_id: number | null;
+        staff_name: string | null;
+        values: Array<number | null>;
+        deltas: Array<IMetricDelta | null>;
+        total: number | null;
+        total_note: GridTotalNote | null;
+    }
+    interface IPeriodGrid {
+        tab: Tab;
+        grain: PeriodGrain;
+        periods: IGridPeriod[];
+        metrics: IPeriodGridMetric[];
+        staff?: {
+            key: StaffGridMetric;
+            kind: IPeriodGridMetric['kind'];
+            rows: IPeriodGridStaffRow[];
+        };
+        attribution_window_days?: number;
+    }
+    type RecordMetric = 'opportunities' | 'won' | 'orders' | 'conversions_lead' | 'conversions_opportunity' | 'conversions_customer';
+    interface IRecordsQuery extends IPeriodQuery {
+        tab: Tab;
+        metric: RecordMetric;
+        staff_id?: number & tags.Type<'uint32'> & tags.Minimum<1>;
+        unassigned?: boolean;
+        target?: StaffTarget;
+    }
+    interface IReportRecord {
+        record_type: 'opportunity' | 'order';
+        record_id: string;
+        record_name: string | null;
+        lead_id: number | null;
+        person_name: string | null;
+        occurred_at: string;
+        value: number | null;
+        campaign_id: number;
+        campaign_name: string | null;
+        source_event: string;
+    }
+    interface IReportRecords {
+        metric: RecordMetric;
+        period: IPeriod;
+        total: number;
+        truncated: boolean;
+        items: IReportRecord[];
     }
 }
 export {};

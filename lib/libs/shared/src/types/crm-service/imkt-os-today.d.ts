@@ -31,6 +31,9 @@ export declare namespace IMktOsToday {
         ok: true;
         queued: boolean;
     }
+    interface ISuggestionAcceptRequest {
+        marketing_campaign_id?: number & tags.Type<'uint32'> & tags.Minimum<1>;
+    }
     interface ISuggestionAccepted {
         ok: true;
         item: ISuggestion;

@@ -58,6 +58,9 @@ export interface IKpiTargetProgress {
     staff_count: number;
     computed_at: string;
     cached: boolean;
+    needs_ad_spend?: boolean;
+    leads?: number;
+    revenue?: number;
 }
 export interface IKpiTargetLeaderboardRow {
     assignee_id: number;

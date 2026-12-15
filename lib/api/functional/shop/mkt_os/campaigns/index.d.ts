@@ -14,6 +14,7 @@ export * as activity_log from "./activity_log";
 export * as lead_log from "./lead_log";
 export * as activity_metrics from "./activity_metrics";
 export * as webhook from "./webhook";
+export * as optimization from "./optimization";
 export * as utm_links from "./utm_links";
 export * as links from "./links";
 export * as social_posts from "./social_posts";

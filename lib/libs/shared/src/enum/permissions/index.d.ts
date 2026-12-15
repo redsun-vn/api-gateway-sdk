@@ -34,5 +34,6 @@ export * from './hr-contract';
 export * from './platform-email';
 export * from './admin-theme';
 export * from './workspace-dms';
+export * from './workspace-meeting';
 export * from './custom-data';
 export * from './business-email';

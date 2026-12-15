@@ -1,3 +1,4 @@
+import { IMktOsReports } from './imkt-os-reports';
 import { tags } from 'typia';
 import { ITaskCollab } from './itask-collab';
 type PositiveInt = number & tags.Type<'uint32'> & tags.Minimum<1>;
@@ -204,7 +205,14 @@ export declare namespace IMktOsCampaign {
         from: Instant;
         to?: Instant;
         include_unattached?: boolean;
+        compare?: IMktOsReports.CompareMode;
+        period_unit?: IMktOsReports.PeriodUnit;
+        include_sources?: boolean;
+        channel?: ResultsChannel;
+        utm_source?: string & tags.MaxLength<100>;
+        utm_medium?: string & tags.MaxLength<100>;
     }
+    type ResultsChannel = 'zalo' | 'email' | 'sms' | AdPlatform;
     interface ISourceCount {
         source: string;
         leads: number;
@@ -229,12 +237,50 @@ export declare namespace IMktOsCampaign {
         goals: IJourneyGoal[];
         ad_spend: ICurrencyAmount[] | null;
         spent: ICurrencyAmount[] | null;
+        delta?: IMktOsReports.IDeltas;
+        new_in_period?: boolean;
     }
     interface IResultsResponse {
         items: ICampaignResults[];
         unattached: ICampaignResults | null;
         company_revenue: number | null;
         ads_available: boolean;
+        compare?: IMktOsReports.ICompareInfo;
+        totals_delta?: IMktOsReports.IDeltas;
+        by_source?: ISourceRow[];
+        budget?: ICampaignBudget[];
+        spend_attached_ratio?: number | null;
+    }
+    interface ISourceRow {
+        kind: 'code' | 'unattached' | 'unknown';
+        id: Id | null;
+        code: string | null;
+        name: string | null;
+        code_type: 'utm' | 'ad_campaign' | null;
+        ad_platform: AdPlatform | null;
+        campaign_id: Id | null;
+        campaign_name: string | null;
+        leads: number | null;
+        opportunities: number | null;
+        won: number | null;
+        orders: number;
+        revenue: number;
+        spent: ICurrencyAmount[] | null;
+        cpl: number | null;
+        cac: number | null;
+        roas: number | null;
+        delta?: IMktOsReports.IDeltas;
+        new_in_period?: boolean;
+    }
+    interface ICampaignBudget {
+        campaign_id: Id;
+        campaign_name: string | null;
+        budget: string;
+        currency: string;
+        start_at: string | null;
+        end_at: string | null;
+        spent: string | null;
+        spent_other_currencies: ICurrencyAmount[];
     }
     interface IActivityMetricsQuery {
         from?: Instant;
