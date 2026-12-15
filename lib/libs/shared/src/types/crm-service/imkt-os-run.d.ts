@@ -37,7 +37,7 @@ export declare namespace IMktOsRun {
         kind?: string;
         http_status?: number;
         where?: {
-            source: 'message' | 'brand_profile' | 'industry_notes' | 'audience_filter' | 'unknown';
+            source: 'message' | 'brand_profile' | 'industry_notes' | 'audience_filter' | 'journey' | 'brief' | 'coupons' | 'existing_tags' | 'plan' | 'unknown';
             seq?: number;
             block_id?: string;
             field?: string;
