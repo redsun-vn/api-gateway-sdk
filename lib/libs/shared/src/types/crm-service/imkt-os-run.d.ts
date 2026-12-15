@@ -22,6 +22,7 @@ export declare namespace IMktOsRun {
         stage: Stage;
         status: StepStatus;
         attempt: number;
+        auto_retry_count?: number;
         error: string | null;
         error_detail?: IStepErrorDetail | null;
         actor_type: 'ai' | 'staff' | null;

@@ -5,7 +5,7 @@ import type { ILoyaltyPointGift } from "../../../../libs/shared/src/types/loyalt
 export declare function findAll(connection: IConnection, query: findAll.Query): Promise<findAll.Output>;
 export declare namespace findAll {
     type Query = Resolved<ILoyaltyPointGift.IFindAllQuery>;
-    type Output = Primitive<IResponse<ILoyaltyPointGift.IFindAllResult>>;
+    type Output = Primitive<IResponse<ILoyaltyPointGift.IFindAllResponse>>;
     const METADATA: {
         readonly method: "GET";
         readonly path: "/shop/loyalty-point-gifts";

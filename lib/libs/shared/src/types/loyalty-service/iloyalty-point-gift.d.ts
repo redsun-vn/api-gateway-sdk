@@ -1,4 +1,5 @@
 import { tags } from 'typia';
+import { IResponsePagination } from '../common.type';
 export declare namespace ILoyaltyPointGift {
     interface ICreate {
         product_id: number & tags.Type<'uint64'>;
@@ -28,6 +29,9 @@ export declare namespace ILoyaltyPointGift {
     interface IFindAllResult {
         data: IResponse[];
         total: number;
+        activeCount: number;
+    }
+    interface IFindAllResponse extends IResponsePagination<IResponse> {
         activeCount: number;
     }
 }
