@@ -143,6 +143,7 @@ export declare namespace IMktOsToday {
         name: string;
         ui_stage: string;
         updated_at: string;
+        stalled?: boolean;
     }
     type Todo = ITodoBudgetExhausted | ITodoAutoPaused | ITodoAwaitingMyApproval | ITodoDraft;
     interface IWaitingItem {

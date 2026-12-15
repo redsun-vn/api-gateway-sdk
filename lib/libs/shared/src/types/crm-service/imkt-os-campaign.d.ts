@@ -34,7 +34,11 @@ export declare namespace IMktOsCampaign {
         lead_count: number | null;
         journey_count: number;
         created_at: string | null;
+        updated_at: string | null;
+        updated_by: Id | null;
     }
+    type ListSort = 'start_at' | 'budget' | 'journey_count' | 'lead_count' | 'updated_at' | 'revenue' | 'roas';
+    type SortOrder = 'asc' | 'desc';
     interface IListQuery {
         page?: PositiveInt;
         limit?: PositiveInt & tags.Maximum<100>;
@@ -45,6 +49,10 @@ export declare namespace IMktOsCampaign {
         to?: Instant;
         mine?: boolean;
         search?: string & tags.MaxLength<100>;
+        sort?: ListSort;
+        order?: SortOrder;
+        results_from?: Instant;
+        results_to?: Instant;
     }
     interface IListResponse {
         items: ICampaign[];

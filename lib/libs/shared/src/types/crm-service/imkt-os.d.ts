@@ -340,6 +340,7 @@ export declare namespace IMktOs {
         refreshed_today: boolean;
         can_refresh: boolean;
         competitor_suggestion: ICompetitorSuggestionOutcome | null;
+        last_run_reason?: string | null;
     }
     export interface IMarketDigestRefreshed {
         ok: true;

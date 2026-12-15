@@ -13,12 +13,25 @@ export declare namespace IMktOsResults {
             status: 'sent' | 'replied' | 'returned';
         };
     }
+    export interface IResultTasks {
+        assigned: number;
+        labeled: number;
+        not_done: {
+            no_record: number;
+            no_assignee: number;
+            other: number;
+            label_failed: number;
+        };
+        fallback_owner_set: boolean;
+        no_assignee_fallback_unavailable: number;
+    }
     export interface ITiers {
         enrolled: number;
         sent: {
             reached: number;
             sends: number;
         };
+        tasks?: IResultTasks;
         engagement: {
             replied: number | null;
             reply_rate: number | null;
