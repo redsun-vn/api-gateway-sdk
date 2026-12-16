@@ -61,6 +61,7 @@ export declare namespace IMktOsCampaignOptimization {
         spend: number | null;
         cpl: number | null;
         roas: number | null;
+        opportunity_rate?: number | null;
     }
     interface ITotals extends INumbers {
         order_revenue: number | null;
@@ -94,6 +95,11 @@ export declare namespace IMktOsCampaignOptimization {
         leads_by_code?: Array<{
             id: number | string;
             leads: number;
+        }> | null;
+        revenue?: number | null;
+        spend_by_channel?: Array<{
+            channel: string;
+            spend: IMktOsCampaign.ICurrencyAmount[];
         }> | null;
     }
     interface IDrivers {
@@ -172,6 +178,7 @@ export declare namespace IMktOsCampaignOptimization {
         channels: IChannelRow[];
         daily: IDailyPoint[];
         daily_leads_available: boolean;
+        daily_revenue_available?: boolean;
         drivers: IDrivers | null;
         suggestions: ISuggestion[];
         suggestions_blocked: IBlockedRule[];
