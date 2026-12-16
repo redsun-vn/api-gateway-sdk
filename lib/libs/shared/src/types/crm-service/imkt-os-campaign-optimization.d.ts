@@ -61,6 +61,8 @@ export declare namespace IMktOsCampaignOptimization {
         spend: number | null;
         cpl: number | null;
         roas: number | null;
+        order_revenue?: number | null;
+        revenue?: number | null;
         opportunity_rate?: number | null;
     }
     interface ITotals extends INumbers {
