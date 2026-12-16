@@ -38,7 +38,7 @@ export declare namespace IMktOsCampaign {
         updated_at: string | null;
         updated_by: Id | null;
     }
-    type ListSort = 'start_at' | 'budget' | 'journey_count' | 'lead_count' | 'updated_at' | 'revenue' | 'roas';
+    type ListSort = 'start_at' | 'budget' | 'journey_count' | 'lead_count' | 'updated_at' | 'leads' | 'revenue' | 'roas';
     type SortOrder = 'asc' | 'desc';
     interface IListQuery {
         page?: PositiveInt;
@@ -264,7 +264,9 @@ export declare namespace IMktOsCampaign {
         leads: number | null;
         opportunities: number | null;
         won: number | null;
+        won_value?: number | null;
         orders: number;
+        order_revenue?: number;
         revenue: number;
         spent: ICurrencyAmount[] | null;
         cpl: number | null;
@@ -278,7 +280,9 @@ export declare namespace IMktOsCampaign {
         leads: number | null;
         opportunities: number | null;
         won: number | null;
+        won_value?: number | null;
         orders: number;
+        order_revenue?: number;
         revenue: number;
         spent: ICurrencyAmount[] | null;
         cpl: number | null;

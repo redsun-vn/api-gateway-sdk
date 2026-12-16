@@ -69,7 +69,10 @@ export declare namespace IMktOsReports {
             won_value: number;
             orders: number;
             order_value: number;
+            reached_to_opportunity?: number;
             opportunity_rate: number | null;
+            reached_to_won?: number;
+            won_rate?: number | null;
             counts_only: boolean;
         };
         approvals: (IMedian & {
