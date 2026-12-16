@@ -310,6 +310,8 @@ export declare namespace IMktOsCampaign {
         opportunities: number | null;
         won: number | null;
         won_value: number | null;
+        orders?: number;
+        order_revenue?: number;
         ad_spend: ICurrencyAmount[] | null;
     }
     interface IJourneyMetrics {
