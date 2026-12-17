@@ -8,7 +8,6 @@ export declare namespace IStaffProfile {
         address1?: string;
         attachment_id?: number;
         display_name?: string & tags.MinLength<5>;
-        shop_id?: string;
         date_of_birth?: string | null;
         gender?: string | null;
         nationality?: string | null;
@@ -30,6 +29,7 @@ export declare namespace IStaffProfile {
         attachment_id?: null | string;
         shop_id: number | string | null;
         active?: boolean;
+        language?: string | null;
         date_of_birth?: string | null;
         gender?: string | null;
         nationality?: string | null;
