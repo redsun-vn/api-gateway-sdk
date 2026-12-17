@@ -123,6 +123,17 @@ export declare namespace IStaff {
         user_id?: string;
         user_ids?: string[];
     }
+    interface IMyLanguage {
+        language: string | null;
+        supported: string[];
+    }
+    interface ISetMyLanguage {
+        language: string & tags.MaxLength<8>;
+        only_if_empty?: boolean;
+    }
+    interface ISetMyLanguageResult extends IMyLanguage {
+        stored: boolean;
+    }
     interface IMyShopStatus {
         hasShop: boolean;
         activeShopIds: string[];
