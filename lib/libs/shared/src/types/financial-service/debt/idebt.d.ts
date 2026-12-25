@@ -1,12 +1,12 @@
 import { tags } from 'typia';
 import { BaseResponse } from '../../common.type';
-import { DEBT_TYPE, DEBT_STATUS, DEBT_PAYMENT_STATUS, DEBT_SOURCE } from '../../../enum';
+import { DATA_ORIGIN, DEBT_TYPE, DEBT_STATUS, DEBT_PAYMENT_STATUS, DEBT_SOURCE } from '../../../enum';
 import { IPaymentTerm } from './ipayment-term';
 export declare namespace IDebt {
     interface ICreate {
         branch_id?: number & tags.Type<'uint64'>;
         responsible_uuid?: (string & tags.Format<'uuid'>) | null;
-        created_by_uuid: string & tags.Format<'uuid'>;
+        created_by_uuid?: string & tags.Format<'uuid'>;
         partner_uuid: string & tags.Format<'uuid'>;
         source_id?: number & tags.Type<'uint64'>;
         source: DEBT_SOURCE;
@@ -26,7 +26,7 @@ export declare namespace IDebt {
         payment_note?: string;
         description?: string;
     }
-    interface IUpdate extends Omit<Partial<ICreate>, 'created_by_uuid' | 'branch_id' | 'debt_date'> {
+    interface IUpdate extends Omit<Partial<ICreate>, 'created_by_uuid' | 'branch_id' | 'amount' | 'debt_date'> {
         updated_by_uuid?: string & tags.Format<'uuid'>;
         responsible_uuid?: string & tags.Format<'uuid'>;
     }
@@ -57,5 +57,11 @@ export declare namespace IDebt {
         description: string | null;
         name: string | null;
         uuid: string | null;
+        data_origin?: DATA_ORIGIN;
+    }
+    interface IPublicResponse extends Pick<IResponse, 'id' | 'uuid' | 'shop_id' | 'branch_id' | 'name' | 'type' | 'status' | 'source' | 'debt_amount' | 'amount' | 'debt_date' | 'due_date' | 'payment_status' | 'payment_amount' | 'payment_date' | 'payment_note' | 'payment_method_id' | 'payment_term_id' | 'sale_channel_id' | 'partner_uuid' | 'responsible_uuid' | 'description'> {
+        payment_term: {
+            name: string;
+        } | null;
     }
 }

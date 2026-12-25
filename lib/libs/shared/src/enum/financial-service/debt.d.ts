@@ -34,3 +34,8 @@ export declare enum PAYMENT_TERM_LINE_DELAY_TYPE {
     DAYS_AFTER_END_OF_MONTH = "days_after_end_of_month",
     DAYS_AFTER_END_OF_NEXT_MONTH = "days_after_end_of_next_month"
 }
+export declare enum DATA_ORIGIN {
+    USER = "user",
+    SYSTEM = "system",
+    SAMPLE = "sample"
+}

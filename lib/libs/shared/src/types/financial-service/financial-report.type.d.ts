@@ -23,8 +23,8 @@ export declare namespace IFinancialReport {
     }
     interface ICostSection {
         total: number;
-        materials: number;
-        directLabor: number;
+        materials: number | null;
+        directLabor: number | null;
         breakdown: ILineItem[];
     }
     interface IProfitMetric {
@@ -34,9 +34,9 @@ export declare namespace IFinancialReport {
     }
     interface IOperatingExpensesSection {
         total: number;
-        salesExpenses: number;
-        adminExpenses: number;
-        financialExpenses: number;
+        salesExpenses: number | null;
+        adminExpenses: number | null;
+        financialExpenses: number | null;
         breakdown: ILineItem[];
     }
     interface ICashFlowReport {
@@ -44,8 +44,8 @@ export declare namespace IFinancialReport {
         investingActivities: ICashFlowSection;
         financingActivities: ICashFlowSection;
         netCashChange: number;
-        openingBalance: number;
-        closingBalance: number;
+        openingBalance: number | null;
+        closingBalance: number | null;
         period: IPeriodInfo;
     }
     interface ICashFlowSection {
@@ -126,7 +126,7 @@ export declare namespace IFinancialReport {
         daysPayableOutstanding: IRatio;
     }
     interface IRatio {
-        value: number;
+        value: number | null;
         changeFromPrevious?: number;
         status?: string;
         unit?: string;
@@ -135,7 +135,7 @@ export declare namespace IFinancialReport {
         totalRevenue: number;
         grossProfit: number;
         netProfit: number;
-        availableCash: number;
+        availableCash: number | null;
         totalReceivable: number;
         totalPayable: number;
         averageDso: number;

@@ -23,6 +23,7 @@ export declare namespace IFollowUpLine {
         send_sms: boolean;
         manual_action: boolean;
         automatic: boolean;
+        reminder_count?: number;
     }
 }
 export declare namespace IFollowUpLevel {

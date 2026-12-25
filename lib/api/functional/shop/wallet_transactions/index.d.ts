@@ -17,3 +17,18 @@ export declare namespace list {
     };
     const path: (query: list.Query) => string;
 }
+export declare function $export(connection: IConnection, query: $export.Query): Promise<void>;
+export declare namespace $export {
+    type Query = Resolved<IWalletTransaction.IExportQuery>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/wallet-transactions/export";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (query: $export.Query) => string;
+}

@@ -34,6 +34,7 @@ export declare namespace IPointAdjustmentRequest {
         reviewedBy: number | null;
         reviewedAt: string | null;
         reviewNote: string | null;
+        selfApproved?: boolean;
         createdAt: string;
         partnerName?: string | null;
         partnerPhone?: string | null;

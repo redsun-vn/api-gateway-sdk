@@ -1,4 +1,5 @@
 import { tags } from 'typia';
+import { TNewPassword } from './password.type';
 import { BaseProfileResponse, BaseResponse, IQuery } from './common.type';
 import { IStaffProfile } from './iprofile-staff';
 import { IUserDevice } from './iuser-device';
@@ -7,7 +8,7 @@ import { IGroup } from './igroup';
 import { IBranch } from './ibranch';
 export declare namespace IStaff {
     interface ICreate extends IStaffProfile.ICreate {
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
         code?: string;
         permission?: string[];
         groups?: string[];
@@ -34,7 +35,7 @@ export declare namespace IStaff {
     }
     interface ICreateRegister {
         first_name?: null | string;
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
         phone: string;
         shop_id?: string;
         email?: null | (string & tags.Format<'email'>);
@@ -143,12 +144,12 @@ export declare namespace IStaff {
         password: string;
     }
     interface ISetPassword {
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
         confirmPassword: string & tags.MinLength<6>;
     }
     interface IUpdatePassword {
         password: string & tags.MinLength<6>;
-        newPassword: string & tags.MinLength<6>;
+        newPassword: TNewPassword;
         confirmPassword: string & tags.MinLength<6>;
         username: string;
     }
@@ -156,7 +157,7 @@ export declare namespace IStaff {
         manager_id: string | null;
     }
     interface IUpdate extends IStaffProfile.IUpdate {
-        password?: string & tags.MinLength<6>;
+        password?: TNewPassword;
         code?: string;
         permission?: string[] | null;
         groups?: string[] | null;
@@ -210,7 +211,7 @@ export declare namespace IStaff {
         email: string & tags.Format<'email'>;
     }
     interface IGrantAccountInput {
-        password?: string;
+        password?: TNewPassword;
         identifierKind?: 'phone' | 'email';
     }
     interface IHrProfileCreate extends IStaffProfile.ICreate {

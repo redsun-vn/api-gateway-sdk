@@ -1,4 +1,5 @@
 import { tags } from 'typia';
+import { TNewPassword } from './password.type';
 export declare namespace IAuth {
     interface ILogin {
         shopId?: string;
@@ -48,7 +49,7 @@ export declare namespace IAuth {
         type: 'phone' | 'email';
         payload: string;
         otp: string;
-        password: string;
+        password: TNewPassword;
         confirmPassword: string;
     }
     interface IOTPResponse {
@@ -65,7 +66,7 @@ export declare namespace IAuth {
     interface IRegisterTemporaryRequest {
         verification_id: string & tags.Format<'uuid'>;
         otp: string;
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
         confirm_password: string & tags.MinLength<6>;
         phone: string;
         first_name?: null | string;
@@ -77,7 +78,7 @@ export declare namespace IAuth {
     interface IRegisterTemporaryEmailRequest {
         verification_id: string & tags.Format<'uuid'>;
         otp: string;
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
         confirm_password: string & tags.MinLength<6>;
         email: string & tags.Format<'email'>;
         first_name?: null | string;
@@ -90,12 +91,12 @@ export declare namespace IAuth {
         verification_id: string & tags.Format<'uuid'>;
         otp: string;
         email: string & tags.Format<'email'>;
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
         confirm_password: string & tags.MinLength<6>;
     }
     interface IResetPasswordFromAdmin {
         user_id: string & tags.Format<'uuid'>;
-        password: string;
+        password: TNewPassword;
         confirmPassword: string;
     }
 }

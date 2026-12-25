@@ -1,8 +1,9 @@
 import { tags } from 'typia';
+import { TNewPassword } from './password.type';
 export declare namespace IIdentity {
     interface ICreateUser {
         username: string & tags.MinLength<5>;
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
     }
     interface IResetPassword {
         id: string;

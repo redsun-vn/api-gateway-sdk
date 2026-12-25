@@ -26,4 +26,5 @@ export declare namespace IWallet {
         partner: IPartner;
         partner_id: string;
     }
+    type IBalance = Pick<IResponse, 'uuid' | 'partner_id' | 'active' | 'totalAmount'>;
 }

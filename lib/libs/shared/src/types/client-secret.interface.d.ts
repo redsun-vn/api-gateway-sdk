@@ -1,5 +1,6 @@
 import UserRepresentation from '@keycloak/keycloak-admin-client/lib/defs/userRepresentation';
 import { tags } from 'typia';
+import { TNewPassword } from './password.type';
 export interface IClientSecret {
     domainName: string;
     clientId: string;
@@ -12,7 +13,7 @@ export interface IUserCreate extends UserRepresentation {
 }
 export interface ICustomerRegister {
     username: string;
-    password: string;
+    password: TNewPassword;
     firstName?: string;
 }
 export interface ICustomerLogin {
@@ -29,7 +30,7 @@ export interface ICustomerOTP {
 export interface ICustomerResetPassword {
     email: string & tags.Format<'email'>;
     otp: string & tags.MinLength<6> & tags.MaxLength<6>;
-    password: string;
+    password: TNewPassword;
     confirmPassword: string;
 }
 export interface IUserFromToken {

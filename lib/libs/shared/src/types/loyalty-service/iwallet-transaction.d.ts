@@ -1,5 +1,10 @@
+import { tags } from 'typia';
 import { BaseResponse } from '../common.type';
 export declare namespace IWalletTransaction {
+    interface IExportQuery {
+        wallet_uuid: string & tags.Format<'uuid'>;
+        time_zone?: string;
+    }
     interface IResponse extends BaseResponse {
         amount: string | number;
         transactionType: string;

@@ -25,4 +25,10 @@ export declare namespace IPaymentTerm {
         description: string | null;
         lines?: IPaymentTermLine.IResponse[];
     }
+    interface IUsage {
+        id: number | string;
+        debt_count: number;
+        partner_count: number | null;
+    }
+    type IOption = Pick<IResponse, 'id' | 'name' | 'active'>;
 }
