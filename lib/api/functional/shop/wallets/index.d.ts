@@ -36,6 +36,21 @@ export declare namespace list {
     };
     const path: (query: list.Query) => string;
 }
+export declare function balance(connection: IConnection, partnerId: string): Promise<balance.Output>;
+export declare namespace balance {
+    type Output = Primitive<IResponse<null | IWallet.IBalance>>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/wallets/balance/:partnerId";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (partnerId: string) => string;
+}
 export declare function update(connection: IConnection, uuid: string, data: update.Input): Promise<update.Output>;
 export declare namespace update {
     type Input = Resolved<IWallet.IUpdate>;

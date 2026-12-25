@@ -39,6 +39,8 @@ export declare namespace IPartner {
         identity_type?: PartnerIdentityType;
         nationality?: string;
         owner_id?: string;
+        sale_payment_term_id?: number | null;
+        purchase_payment_term_id?: number | null;
     }
     type TypePartnerUpload = 'customer' | 'supplier';
     interface IUpload {
@@ -92,6 +94,8 @@ export declare namespace IPartner {
         last_order?: string | null;
         source_lead_id?: number | string | null;
         owner_id?: number | string | null;
+        sale_payment_term_id?: number | string | null;
+        purchase_payment_term_id?: number | string | null;
     }
     interface IPartnerListItem extends IPartnerResponse {
         last_contact_at: Date | string | null;

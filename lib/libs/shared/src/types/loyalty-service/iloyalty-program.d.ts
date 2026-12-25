@@ -10,7 +10,7 @@ export declare namespace ILoyaltyProgram {
         name: string;
         description?: string;
         startDate?: string & tags.Format<'date-time'>;
-        expireDate?: string & tags.Format<'date-time'>;
+        expireDate?: (string & tags.Format<'date-time'>) | null;
         limitUsage?: boolean;
         maxUsage?: number;
         programType: string & LOYALTY_PROGRAM_TYPE_ENUM;
@@ -25,6 +25,9 @@ export declare namespace ILoyaltyProgram {
         oncePerCustomer?: boolean;
     }
     interface ILoyaltyProgramUpdate extends Omit<Partial<ILoyaltyProgramCreate>, 'programType' | 'saleChannelIds' | 'rules' | 'rewards'> {
+    }
+    interface IValidCodeQuery {
+        partner_id?: string;
     }
     interface ILoyaltyProgramValidate {
         shop_id: number & tags.Type<'uint64'>;
@@ -55,5 +58,6 @@ export declare namespace ILoyaltyProgram {
         applyLevelId?: number | null;
         applySegment?: string | null;
         oncePerCustomer?: boolean;
+        ruleVersion?: number | null;
     }
 }

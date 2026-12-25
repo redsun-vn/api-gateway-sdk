@@ -15,7 +15,8 @@ export declare namespace IEInvoice {
         target: string;
         targetId: string;
         username: string;
-        password: string;
+        hasPassword?: boolean;
+        hasClientSecret?: boolean;
         provider: E_INVOICE_PROVIDER_ENUM;
         timeout?: number;
         autoPublishEnabled?: boolean;
@@ -29,7 +30,6 @@ export declare namespace IEInvoice {
         companyCode?: string;
         templateId?: string;
         clientId?: string;
-        clientSecret?: string;
         invoiceSymbolMTT?: string;
         invoiceSymbolGTGT?: string;
     }

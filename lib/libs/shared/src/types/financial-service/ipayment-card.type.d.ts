@@ -1,6 +1,6 @@
 import { tags } from 'typia';
 import { BaseResponse } from '../common.type';
-import { CARD_TYPE, PAYMENT_CARD_STATUS } from '../../enum';
+import { CARD_TYPE, DATA_ORIGIN, PAYMENT_CARD_STATUS } from '../../enum';
 export declare namespace IPaymentCard {
     interface ICreate {
         branch_id?: number & tags.Type<'uint64'>;
@@ -43,6 +43,7 @@ export declare namespace IPaymentCard {
         taxNumber: number | string;
         taxCode?: string | null;
         archivedDate?: string | null;
+        data_origin?: DATA_ORIGIN;
     }
     interface IResponseReport {
         shop_id: number;

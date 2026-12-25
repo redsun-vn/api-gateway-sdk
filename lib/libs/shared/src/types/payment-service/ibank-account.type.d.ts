@@ -42,4 +42,5 @@ export declare namespace IBankAccount {
         bankBin?: string | null;
         bankSwiftCode?: string | null;
     }
+    type IOption = Pick<IBankAccountResponse, 'id' | 'bankName' | 'accountName' | 'accountNumber' | 'active'>;
 }

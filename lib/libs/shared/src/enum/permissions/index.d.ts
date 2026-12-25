@@ -37,3 +37,4 @@ export * from './workspace-dms';
 export * from './workspace-meeting';
 export * from './custom-data';
 export * from './business-email';
+export * from './cash-book-and-debt';

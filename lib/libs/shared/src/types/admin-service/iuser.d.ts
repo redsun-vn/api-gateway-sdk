@@ -1,4 +1,5 @@
 import { tags } from 'typia';
+import { TNewPassword } from '../password.type';
 import { IAdminGroup } from './igroup';
 import { AdminBaseResponse as BaseResponse } from '../common.type';
 import { ADMIN_USER_ROLE } from '../../enum';
@@ -9,7 +10,7 @@ export declare namespace IAdminUser {
         name: string;
         code?: string;
         active?: boolean;
-        password: string & tags.MinLength<6>;
+        password: TNewPassword;
         groups?: string[];
         isTwoFactorAuthenticationEnabled?: boolean;
         createdById?: number | string;
@@ -61,12 +62,12 @@ export declare namespace IAdminUser {
     }
     interface IUpdatePassword {
         password: string & tags.MinLength<6>;
-        newPassword: string & tags.MinLength<6>;
+        newPassword: TNewPassword;
         confirmPassword: string & tags.MinLength<6>;
     }
     interface IResetPassword {
         id: string;
-        newPassword: string & tags.MinLength<6>;
+        newPassword: TNewPassword;
         confirmPassword: string & tags.MinLength<6>;
     }
     interface IResponse extends BaseResponse {

@@ -1,8 +1,9 @@
-import type { IConnection, Primitive } from "@nestia/fetcher";
+import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { ILoyaltyProgram } from "../../../../../libs/shared/src/types/loyalty-service/iloyalty-program";
-export declare function validCode(connection: IConnection, code: string): Promise<validCode.Output>;
+export declare function validCode(connection: IConnection, code: string, query: validCode.Query): Promise<validCode.Output>;
 export declare namespace validCode {
+    type Query = Resolved<ILoyaltyProgram.IValidCodeQuery>;
     type Output = Primitive<IResponse<ILoyaltyProgram.ILoyaltyProgramResponse>>;
     const METADATA: {
         readonly method: "GET";
@@ -14,5 +15,5 @@ export declare namespace validCode {
         };
         readonly status: 200;
     };
-    const path: (code: string) => string;
+    const path: (code: string, query: validCode.Query) => string;
 }
