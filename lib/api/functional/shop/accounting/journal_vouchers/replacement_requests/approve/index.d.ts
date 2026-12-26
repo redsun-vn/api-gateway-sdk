@@ -1,12 +1,12 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../../../libs/shared/src/types/common.type";
 import type { IAccounting } from "../../../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
-import type { IAccountingVoucher } from "../../../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher.type";
+import type { IAccountingVoucherCorrection } from "../../../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher-correction.type";
 export declare function approveReplacement(connection: IConnection, id: string, requestId: string, query: approveReplacement.Query, data: approveReplacement.Input): Promise<approveReplacement.Output>;
 export declare namespace approveReplacement {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccountingVoucher.ICorrectionApprove>;
-    type Output = Primitive<IResponse<IAccountingVoucher.ICorrectionApproved>>;
+    type Input = Resolved<IAccountingVoucherCorrection.IApprove>;
+    type Output = Primitive<IResponse<IAccountingVoucherCorrection.IApproved>>;
     const METADATA: {
         readonly method: "PUT";
         readonly path: "/shop/accounting/journal-vouchers/:id/replacement-requests/:requestId/approve";

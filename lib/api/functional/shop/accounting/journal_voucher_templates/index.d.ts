@@ -1,11 +1,11 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { IAccounting } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
-import type { IAccountingVoucher } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher.type";
+import type { IAccountingVoucherTemplate } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher-template.type";
 export declare function list(connection: IConnection, query: list.Query): Promise<list.Output>;
 export declare namespace list {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Output = Primitive<IResponse<Array<IAccountingVoucher.ITemplate>>>;
+    type Output = Primitive<IResponse<Array<IAccountingVoucherTemplate.ITemplate>>>;
     const METADATA: {
         readonly method: "GET";
         readonly path: "/shop/accounting/journal-voucher-templates";
@@ -21,7 +21,7 @@ export declare namespace list {
 export declare function create(connection: IConnection, query: create.Query, data: create.Input): Promise<create.Output>;
 export declare namespace create {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccountingVoucher.ITemplateCreate>;
+    type Input = Resolved<IAccountingVoucherTemplate.ICreate>;
     type Output = Primitive<IResponse<IAccounting.ICreated>>;
     const METADATA: {
         readonly method: "POST";

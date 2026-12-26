@@ -1,4 +1,5 @@
 import { IAccounting } from './accounting-common.type';
+import { IAccountingVoucherCorrection } from './accounting-voucher-correction.type';
 export declare namespace IAccountingVoucher {
     interface IQuery extends IAccounting.IPageQuery {
         status?: string;
@@ -44,12 +45,6 @@ export declare namespace IAccountingVoucher {
         content_version: number;
         post?: boolean;
     }
-    interface IReverse extends IAccounting.IReason {
-        kind: 'reversal' | 'replacement';
-    }
-    interface ICorrectionApprove extends IAccounting.INote {
-        content_version?: number;
-    }
     interface ISaved {
         id: string;
         voucher_no: string;
@@ -61,18 +56,6 @@ export declare namespace IAccountingVoucher {
     }
     interface ISubmitted extends IAccounting.IApprovers {
         waiting_acceptance: boolean;
-    }
-    interface IReversed {
-        replacement_id: string | null;
-    }
-    interface ICorrectionRequested extends IAccounting.IApprovers {
-        request_id: string | null;
-        correction_no: string | null;
-        replacement_id: string | null;
-    }
-    interface ICorrectionApproved {
-        replacement_id: string | null;
-        replacement_status?: string | null;
     }
     interface IRow {
         id: string;
@@ -116,17 +99,6 @@ export declare namespace IAccountingVoucher {
         amount_hidden: boolean;
         account_code: string | null;
         account_name: string | null;
-    }
-    interface ICorrection extends IAccounting.IApprovers {
-        id: string;
-        request_code: string;
-        correction_no: string | null;
-        gate_code: string;
-        kind: string | null;
-        replacement_id: string | null;
-        requested_by: string;
-        requested_at: string;
-        note: string | null;
     }
     interface IHistoryRow extends IAccounting.IHistoryRow {
         entry_kind: string;
@@ -191,35 +163,11 @@ export declare namespace IAccountingVoucher {
             reason_code: string;
             reason_detail: string | null;
         } | null;
-        requests: ICorrection[];
+        requests: IAccountingVoucherCorrection.ICorrection[];
         history: IHistoryRow[];
     }
     interface IPrint {
         header: IAccounting.IExportHeader;
         voucher: IDetail;
-    }
-    interface ITemplate {
-        id: string;
-        name: string;
-        description: string | null;
-        purpose: string;
-        lines: Array<{
-            ledger_account_id: string;
-            debit?: string | null;
-            credit?: string | null;
-            description?: string | null;
-            branch_id?: string | null;
-            department_id?: string | null;
-            partner_uuid?: string | null;
-            dimensions?: Record<string, any> | null;
-        }>;
-        is_payroll: boolean;
-        created_by: string;
-        created_at: string;
-        copy_locked: boolean;
-    }
-    interface ITemplateCreate {
-        voucher_id: string;
-        name: string;
     }
 }

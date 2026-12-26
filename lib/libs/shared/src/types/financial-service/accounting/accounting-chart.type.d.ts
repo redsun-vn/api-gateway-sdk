@@ -85,11 +85,12 @@ export declare namespace IAccountingChart {
         balances: Array<{
             account_code: string;
             name: string;
-            balance: string;
-            to_account_codes: string[];
+            balance: string | null;
+            to_account_codes: string[] | null;
             note: string | null;
-            order_no: number;
+            order_no: number | null;
         }>;
+        figures_hidden: boolean;
     }
     interface IRegimeChangeSaved {
         id: string;
@@ -128,85 +129,5 @@ export declare namespace IAccountingChart {
         targets: IRegime[];
         changes: IRegimeChange[];
         preview: IRegimePreview | null;
-    }
-    interface ISubstitution {
-        id: string;
-        request_no: string;
-        regime_id: string;
-        rule_code: string;
-        from_account_code: string;
-        to_account_id: string;
-        effective_from: string;
-        reason: string | null;
-        status: string;
-        proposed_by: string;
-        proposed_at: string;
-        decided_by: string | null;
-        decided_at: string | null;
-        decision_note: string | null;
-        to_account_code?: string | null;
-        to_account_name?: string | null;
-    }
-    interface IRuleAccount {
-        fixed?: string;
-        lookup?: {
-            by: string;
-            map: Record<string, string>;
-        };
-        from_item?: {
-            ref: string;
-            allowed: string[];
-        };
-        table?: {
-            by: string[];
-            name: string;
-        };
-        from_setup?: {
-            ref: string;
-            allowed: string[];
-        };
-    }
-    interface IRule {
-        rule_code: string;
-        business_type: string;
-        when: string | null;
-        status: string;
-        enabled: boolean;
-        effective_from: string | null;
-        certainty: string;
-        source_refs: string[];
-        queue_reason: string | null;
-        lines: Array<{
-            id: string;
-            side: string;
-            account: IRuleAccount;
-            description: string | null;
-            when: string | null;
-        }>;
-        accounts: {
-            codes: string[];
-            prefixes: string[];
-        };
-        pending: ISubstitution | null;
-        substitutions: ISubstitution[];
-    }
-    interface IRuleList {
-        date: string;
-        rules: IRule[];
-    }
-    interface IRulePropose {
-        from_account_code: string;
-        to_account_id: string;
-        effective_from?: string;
-        reason?: string | null;
-    }
-    interface IRuleProposed extends ISubstitution, IAccounting.IApprovers {
-    }
-    interface IRuleConfirm extends IAccounting.INote {
-        enabled?: boolean;
-    }
-    interface IRuleConfirmed {
-        posted: number;
-        still_waiting: number;
     }
 }

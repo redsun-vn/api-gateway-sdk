@@ -2,10 +2,11 @@ import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { IAccountingChart } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-chart.type";
 import type { IAccounting } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
+import type { IAccountingPostingRule } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-posting-rule.type";
 export declare function list(connection: IConnection, query: list.Query): Promise<list.Output>;
 export declare namespace list {
     type Query = Resolved<IAccountingChart.IDateQuery>;
-    type Output = Primitive<IResponse<IAccountingChart.IRuleList>>;
+    type Output = Primitive<IResponse<IAccountingPostingRule.IList>>;
     const METADATA: {
         readonly method: "GET";
         readonly path: "/shop/accounting/posting-rules";
@@ -52,8 +53,8 @@ export declare namespace $export {
 export declare function propose(connection: IConnection, id: string, query: propose.Query, data: propose.Input): Promise<propose.Output>;
 export declare namespace propose {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccountingChart.IRulePropose>;
-    type Output = Primitive<IResponse<IAccountingChart.IRuleProposed>>;
+    type Input = Resolved<IAccountingPostingRule.IPropose>;
+    type Output = Primitive<IResponse<IAccountingPostingRule.IProposed>>;
     const METADATA: {
         readonly method: "PUT";
         readonly path: "/shop/accounting/posting-rules/:id";
@@ -72,8 +73,8 @@ export declare namespace propose {
 export declare function confirm(connection: IConnection, id: string, query: confirm.Query, data: confirm.Input): Promise<confirm.Output>;
 export declare namespace confirm {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccountingChart.IRuleConfirm>;
-    type Output = Primitive<IResponse<IAccountingChart.IRuleConfirmed>>;
+    type Input = Resolved<IAccountingPostingRule.IConfirm>;
+    type Output = Primitive<IResponse<IAccountingPostingRule.IConfirmed>>;
     const METADATA: {
         readonly method: "PUT";
         readonly path: "/shop/accounting/posting-rules/:id/confirm";

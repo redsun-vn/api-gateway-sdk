@@ -1,6 +1,7 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { IAccounting } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
+import type { IAccountingVoucherCorrection } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher-correction.type";
 import type { IAccountingVoucher } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher.type";
 export * as replacement_requests from "./replacement_requests";
 export * as reversal_requests from "./reversal_requests";
@@ -120,8 +121,8 @@ export declare namespace post {
 export declare function reverse(connection: IConnection, id: string, query: reverse.Query, data: reverse.Input): Promise<reverse.Output>;
 export declare namespace reverse {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccountingVoucher.IReverse>;
-    type Output = Primitive<IResponse<IAccountingVoucher.IReversed>>;
+    type Input = Resolved<IAccountingVoucherCorrection.IReverse>;
+    type Output = Primitive<IResponse<IAccountingVoucherCorrection.IReversed>>;
     const METADATA: {
         readonly method: "PUT";
         readonly path: "/shop/accounting/journal-vouchers/:id/reverse";

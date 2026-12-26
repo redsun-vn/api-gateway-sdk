@@ -7,6 +7,7 @@ export * as cancel_lock from "./cancel_lock";
 export * as approve_lock from "./approve_lock";
 export * as reject_lock from "./reject_lock";
 export * as request_reopen from "./request_reopen";
+export * as withdraw_reopen from "./withdraw_reopen";
 export * as approve_reopen from "./approve_reopen";
 export * as reject_reopen from "./reject_reopen";
 export * as reopen_entries from "./reopen_entries";
