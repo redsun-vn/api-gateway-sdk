@@ -1,0 +1,119 @@
+import { IAccounting } from './accounting-common.type';
+import { IAccountingChart } from './accounting-chart.type';
+import { IAccountingPostingQueue } from './accounting-posting-queue.type';
+export declare namespace IAccountingSetup {
+    interface ISettings {
+        flags?: Record<string, boolean>;
+        accounts?: Record<string, string>;
+    }
+    interface ISetup {
+        legal_entity_id: string;
+        currency_code: string;
+        currency_decimals: number;
+        fiscal_year_start_month: number;
+        fiscal_year_start_day: number;
+        ledger_start_date: string;
+        ledger_state: string;
+        settings: ISettings;
+        optional_rules: Record<string, {
+            from: string;
+            to?: string;
+        }>;
+        official_requested_by: string | null;
+    }
+    interface ISave {
+        regime_id?: string;
+        currency_code: string;
+        currency_decimals: number;
+        fiscal_year_start_month: number;
+        fiscal_year_start_day?: number;
+        ledger_start_date: string;
+        settings?: ISettings;
+    }
+    interface IDetail {
+        setup: ISetup | null;
+        regimes: IAccountingChart.IRegime[];
+        regime_history: Array<{
+            regime_id: string;
+            effective_from: string;
+            created_by: string;
+            created_at: string;
+        }>;
+        sources: Array<{
+            code: string;
+            name: string;
+            required_for_official: boolean;
+            connected_at: string | null;
+            backfilled_until: string | null;
+            backfill_finished_at: string | null;
+        }>;
+        queue_source_scopes: IAccountingPostingQueue.ISourceScope[];
+    }
+    interface IBalanceCheck {
+        id: string;
+        legal_entity_id: string;
+        status: string;
+        difference_count: number;
+        differences: Array<{
+            ledger_account_id: string;
+            account_code: string;
+            partner_uuid: string | null;
+            fiscal_period_id: string;
+            period_code: string;
+            before: {
+                debit: string;
+                credit: string;
+            };
+            after: {
+                debit: string;
+                credit: string;
+            };
+        }>;
+        checked_by: string;
+        checked_at: string;
+        decided_by: string | null;
+        decided_at: string | null;
+    }
+    interface IState {
+        ledger_state: string;
+        ledger_start_date: string | null;
+        missing: string[];
+        official_request: ({
+            id: string;
+            requested_by: string;
+            requested_at: string;
+            note: string | null;
+        } & IAccounting.IApprovers) | null;
+        last_balance_check: IBalanceCheck | null;
+    }
+    interface IOfficialRequested extends IAccounting.IApprovers {
+        request_id: string | null;
+    }
+    interface IOverwritten {
+        overwritten: number;
+    }
+    interface IRebuilt {
+        removed_entries: number;
+        removed_queue_rows: number;
+        posted_vouchers: number;
+        waiting_vouchers: number;
+    }
+    interface INumberRule {
+        document_type: string;
+        branch_id: string | null;
+        branch_code: string | null;
+        pattern: string;
+        reset_period: string;
+        allow_manual: boolean;
+        book_no: string | null;
+        is_default?: boolean;
+    }
+    interface INumberRuleSave {
+        pattern: string;
+        reset_period: string;
+        branch_id?: string | null;
+        branch_code?: string | null;
+        allow_manual?: boolean;
+        book_no?: string | null;
+    }
+}

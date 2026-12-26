@@ -1,0 +1,84 @@
+export declare namespace IAccounting {
+    interface ICaller {
+        shop_id: string;
+        staff_id: string;
+    }
+    interface IScopeQuery {
+        legal_entity_id?: string;
+    }
+    interface IPageQuery extends IScopeQuery {
+        page?: string;
+        page_size?: string;
+    }
+    interface IPage {
+        total: number;
+        page: number;
+        page_size: number;
+    }
+    interface IDone {
+        done: boolean;
+    }
+    interface ICreated {
+        id: string;
+    }
+    interface IApprovers {
+        approvers: string[];
+    }
+    interface IReason {
+        reason: string;
+    }
+    interface INote {
+        note?: string | null;
+    }
+    interface IMoney {
+        debit: string | null;
+        credit: string | null;
+    }
+    interface IChange {
+        field: string;
+        before?: any;
+        after?: any;
+    }
+    interface IHistoryRow {
+        id: string;
+        action: string;
+        actor_id: string | null;
+        actor_kind: string;
+        occurred_at: string;
+        reason: string | null;
+    }
+    interface IChangeRow extends IHistoryRow {
+        resource_code: string;
+        record_id: string;
+        record_no: string | null;
+        caller_kind: string | null;
+        changes: IChange[] | null;
+    }
+    interface IChangeList extends IPage {
+        rows: IChangeRow[];
+    }
+    interface IAttachment {
+        id: string;
+        group_code: string | null;
+        file_name: string;
+        file_url: string;
+        mime_type: string;
+        size_bytes: number;
+        uploaded_by: string;
+        uploaded_at: string;
+    }
+    interface IAttachmentCreate {
+        file_name: string;
+        file_url: string;
+        mime_type: string;
+        size_bytes: number;
+        group_code?: string | null;
+    }
+    interface IExportHeader {
+        legal_entity_id: string;
+        legal_name: string;
+        tax_code: string | null;
+        time_zone: string;
+        ledger_state: 'not_enabled' | 'trial' | 'official';
+    }
+}
