@@ -1,6 +1,7 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../../libs/shared/src/types/common.type";
 import type { IAccounting } from "../../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
+export * as withdraw from "./withdraw";
 export * as approve from "./approve";
 export * as reject from "./reject";
 export declare function close(connection: IConnection, id: string, query: close.Query, data: close.Input): Promise<close.Output>;

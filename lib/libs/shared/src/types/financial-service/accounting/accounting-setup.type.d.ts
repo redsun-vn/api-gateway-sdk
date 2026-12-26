@@ -63,12 +63,13 @@ export declare namespace IAccountingSetup {
             before: {
                 debit: string;
                 credit: string;
-            };
+            } | null;
             after: {
                 debit: string;
                 credit: string;
-            };
+            } | null;
         }>;
+        figures_hidden: boolean;
         checked_by: string;
         checked_at: string;
         decided_by: string | null;
