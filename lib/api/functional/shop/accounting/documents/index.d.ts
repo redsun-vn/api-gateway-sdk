@@ -1,0 +1,19 @@
+import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
+import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
+import type { IAccountingBook } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-book.type";
+export declare function lookup(connection: IConnection, query: lookup.Query): Promise<lookup.Output>;
+export declare namespace lookup {
+    type Query = Resolved<IAccountingBook.ILookupQuery>;
+    type Output = Primitive<IResponse<IAccountingBook.ILookup>>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/accounting/documents/lookup";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (query: lookup.Query) => string;
+}
