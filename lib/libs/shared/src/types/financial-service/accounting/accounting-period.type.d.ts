@@ -141,6 +141,7 @@ export declare namespace IAccountingPeriod {
         period_id?: string;
         search?: string;
         awaiting_me?: string;
+        rejected_mine?: string;
         status?: string;
     }
     interface IReopenEntriesQuery extends IAccounting.IScopeQuery {

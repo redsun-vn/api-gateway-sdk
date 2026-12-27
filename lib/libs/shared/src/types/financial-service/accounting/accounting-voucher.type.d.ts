@@ -9,6 +9,7 @@ export declare namespace IAccountingVoucher {
         created_by?: string;
         mine?: string;
         not_posted?: string;
+        replacement?: string;
         account?: string;
         from?: string;
         to?: string;
@@ -84,6 +85,7 @@ export declare namespace IAccountingVoucher {
         total: string | null;
         amount_hidden: boolean;
         self_posted: boolean;
+        reject_reason: string | null;
     }
     interface IList extends IAccounting.IPage {
         rows: IRow[];

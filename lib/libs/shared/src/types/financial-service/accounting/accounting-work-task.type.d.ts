@@ -35,6 +35,11 @@ export declare namespace IFinanceTask {
         due_to?: string & tags.Format<'date-time'>;
         limit?: number & tags.Type<'int32'> & tags.Minimum<1> & tags.Maximum<500>;
     }
+    export interface IStaffCount {
+        assignee_id: string;
+        open: number;
+        overdue: number;
+    }
     export interface IRecordsQuery {
         object_kind: ObjectKind;
         object_ids: string;
