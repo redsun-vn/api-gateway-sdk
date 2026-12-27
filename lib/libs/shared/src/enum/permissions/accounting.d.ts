@@ -74,6 +74,11 @@ export declare enum AccountingApprovalPolicyPermission {
     UPDATE = "approval_policy-update",
     APPROVE = "approval_policy-approve"
 }
+export declare enum AccountingMoneySourcePermission {
+    VIEW = "money_source-view",
+    CREATE = "money_source-create",
+    UPDATE = "money_source-update"
+}
 export declare enum AccountingFinanceDashboardPermission {
     VIEW = "finance_dashboard-view"
 }

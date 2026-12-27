@@ -1,0 +1,278 @@
+import { IAccounting } from './accounting-common.type';
+import { IAccountingVoucherCorrection } from './accounting-voucher-correction.type';
+import { IAccountingVoucher } from './accounting-voucher.type';
+export declare namespace IAccountingCashVoucher {
+    interface IQuery extends IAccounting.IPageQuery {
+        type?: string;
+        status?: string;
+        branch_id?: string;
+        from?: string;
+        to?: string;
+        search?: string;
+        money_source_id?: string;
+        category_card_id?: string;
+        partner_uuid?: string;
+        origin?: string;
+        mine?: string;
+        not_posted?: string;
+        replacement?: string;
+        approval_reason?: string;
+        to_confirm?: string;
+    }
+    interface ILineCreate {
+        category_card_id?: string | null;
+        amount?: string | null;
+        description?: string | null;
+        department_id?: string | null;
+        instrument_term?: string | null;
+        obligation_kind?: string | null;
+        fixed_asset_id?: string | null;
+        related_voucher_id?: string | null;
+    }
+    interface ICreate {
+        type: 'receipt' | 'payment';
+        posting_date: string;
+        branch_id: string;
+        money_source_id?: string | null;
+        payment_method_id?: string | null;
+        partner_group?: string | null;
+        partner_id?: string | null;
+        partner_uuid?: string | null;
+        partner_name?: string | null;
+        name?: string | null;
+        note?: string | null;
+        voucher_no?: string;
+        lines: ILineCreate[];
+        apply?: boolean;
+    }
+    interface IUpdate extends Omit<ICreate, 'type'> {
+        content_version: number;
+        keep_cash?: boolean;
+    }
+    interface ISaved {
+        id: string;
+        voucher_no: string;
+        document_status: string;
+        posting_state: string;
+        content_version: number;
+    }
+    interface ISubmitted extends IAccounting.IApprovers {
+        status: string;
+        waiting_acceptance: boolean;
+        reason: string | null;
+    }
+    interface IApprove extends IAccounting.INote {
+        content_version: number;
+    }
+    interface IConfirm extends IAccounting.INote {
+        posting_date?: string;
+    }
+    interface IConfirmMany {
+        ids: string[];
+    }
+    interface IConfirmed {
+        results: Array<{
+            id: string;
+            ok: boolean;
+            document_status?: string;
+            posting_state?: string;
+            message?: string;
+        }>;
+    }
+    interface IRow {
+        id: string;
+        type: string;
+        voucher_no: string;
+        name: string | null;
+        note: string | null;
+        posting_date: string;
+        branch_id: string | null;
+        money_source_id: string | null;
+        money_source_name: string | null;
+        payment_method_id: string | null;
+        partner_group: string | null;
+        partner_id: string | null;
+        partner_uuid: string | null;
+        partner_name: string | null;
+        category_card_id: string | null;
+        category_name: string | null;
+        line_count: number;
+        amount: string;
+        currency: string;
+        document_status: string;
+        posting_state: string;
+        data_origin: string;
+        source_kind: string | null;
+        target: string | null;
+        target_id: string | null;
+        marks: string[];
+        content_version: number;
+        assignee_id: string | null;
+        created_by: string | null;
+        created_at: string;
+        replaces_voucher_id: string | null;
+        waiting_acceptance: boolean;
+        reject_reason: string | null;
+        not_posted: boolean;
+        approval_reason: string | null;
+    }
+    interface IList extends IAccounting.IPage {
+        rows: IRow[];
+        amount: string;
+        counts: Record<string, number>;
+    }
+    interface ILine {
+        category_card_id: string | null;
+        category_name: string | null;
+        category_purpose: string | null;
+        description: string | null;
+        amount: string;
+        department_id: string | null;
+        instrument_term: string | null;
+        obligation_kind: string | null;
+        fixed_asset_id: string | null;
+        related_voucher_id: string | null;
+        related_voucher_no: string | null;
+    }
+    interface IEarlier {
+        id: string;
+        voucher_no: string;
+        posting_date: string;
+        amount: string;
+        document_status: string;
+    }
+    interface IRequest extends IAccountingVoucherCorrection.ICorrection {
+        approval_reason: string | null;
+        threshold: string | null;
+        window_days: number | null;
+        total: string | null;
+        earlier: IEarlier[];
+    }
+    interface IDetail {
+        id: string;
+        shop_id: string;
+        legal_entity_id: string;
+        type: string;
+        document_type: string | null;
+        voucher_no: string;
+        book_no: string;
+        name: string | null;
+        note: string | null;
+        posting_date: string;
+        branch_id: string | null;
+        money_source_id: string | null;
+        money_source: {
+            id: string;
+            name: string;
+            type: string;
+            active: boolean;
+        } | null;
+        payment_method_id: string | null;
+        partner_group: string | null;
+        partner_id: string | null;
+        partner_uuid: string | null;
+        partner_name: string | null;
+        amount: string;
+        currency: string;
+        document_status: string;
+        status: string;
+        posting_state: string;
+        not_posted: boolean;
+        ledger_state: string | null;
+        journal_entry_id: string | null;
+        journal_entry_no: string | null;
+        reversal_entry: {
+            id: string;
+            entry_no: string;
+        } | null;
+        data_origin: string;
+        source_verification: string;
+        source_kind: string | null;
+        source_ref: string | null;
+        target: string | null;
+        target_id: string | null;
+        content_version: number;
+        marks: string[];
+        editors: string[];
+        assignee_id: string | null;
+        created_by: string | null;
+        created_at: string;
+        department_id: string | null;
+        responsible_id: string | null;
+        submitted_by: string | null;
+        submitted_at: string | null;
+        approved_by: string | null;
+        approved_at: string | null;
+        rejected_by: string | null;
+        rejected_at: string | null;
+        reject_reason: string | null;
+        cash_confirmed_by: string | null;
+        cash_confirmed_at: string | null;
+        cash_confirm_note: string | null;
+        cancelled_by: string | null;
+        cancelled_at: string | null;
+        cancel_reason: string | null;
+        replaces_voucher_id: string | null;
+        replaces_voucher_no: string | null;
+        replacement_reason: string | null;
+        waiting_acceptance: boolean;
+        replaced_by: {
+            id: string;
+            voucher_no: string;
+            document_status: string;
+            content_version: number;
+        } | null;
+        used_by: string[];
+        waiting_row: {
+            id: string;
+            reason_code: string;
+            reason_detail: string | null;
+        } | null;
+        lines: ILine[];
+        attachments: IAccounting.IAttachment[];
+        confirmers: {
+            allowed: string[];
+            keepers: string[];
+        } | null;
+        replacement_diff: IAccountingVoucher.IReplacementDifferences | null;
+        requests: IRequest[];
+        history: IAccountingVoucher.IHistoryRow[];
+    }
+    interface IPrint {
+        header: IAccounting.IExportHeader;
+        voucher: IDetail;
+    }
+    interface IHintQuery extends IAccounting.IScopeQuery {
+        type?: string;
+        branch_id?: string;
+        voucher_id?: string;
+        posting_date?: string;
+        amount?: string;
+        money_source_id?: string;
+        partner_group?: string;
+        partner_id?: string;
+        partner_uuid?: string;
+        partner_name?: string;
+        purpose?: string;
+    }
+    interface IHints {
+        route: {
+            gate: string;
+            approval_required: boolean;
+            reason: string | null;
+            threshold: string | null;
+            window_days: number | null;
+            total: string;
+            earlier: IEarlier[];
+        };
+        refundable: Array<{
+            id: string;
+            voucher_no: string;
+            posting_date: string;
+            amount: string;
+            remaining: string;
+            used_by: string[];
+        }>;
+        source_balance: string | null;
+    }
+}

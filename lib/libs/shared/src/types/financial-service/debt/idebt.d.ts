@@ -30,6 +30,10 @@ export declare namespace IDebt {
         updated_by_uuid?: string & tags.Format<'uuid'>;
         responsible_uuid?: string & tags.Format<'uuid'>;
     }
+    interface IRecordPayment {
+        payment_amount: number;
+        payment_note?: string;
+    }
     interface IResponse extends BaseResponse {
         shop_id: number | string;
         branch_id: number | string | null;
