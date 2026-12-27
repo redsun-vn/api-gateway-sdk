@@ -12,6 +12,25 @@ export declare namespace ICrmTask {
         };
         scope: ICampaignAccessScope;
     }
+    interface IModuleAccess {
+        related_to_type: 'finance';
+        permissions: {
+            view_all: boolean;
+            create: boolean;
+            assign: boolean;
+            update: boolean;
+            delete: boolean;
+        };
+        sees_record?: boolean;
+        in_scope?: boolean;
+        visible_related_ids?: number[];
+    }
+    interface IModuleTaskLink {
+        task_id: Id;
+        parent_task_id: Id | null;
+        related_to_id: Id;
+        status: string;
+    }
     type Id = number | string;
     type IsoDate = Date | string;
     interface ITaskListQuery {

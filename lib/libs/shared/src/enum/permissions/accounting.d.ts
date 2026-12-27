@@ -84,6 +84,13 @@ export declare enum AccountingGeneralLedgerPermission {
     VIEW = "general_ledger-view",
     EXPORT = "general_ledger-export"
 }
+export declare enum AccountingWorkTaskPermission {
+    VIEW = "finance_task-view",
+    CREATE = "finance_task-create",
+    ASSIGN = "finance_task-assign",
+    UPDATE = "finance_task-update",
+    DELETE = "finance_task-delete"
+}
 export declare enum AccountingTrialBalancePermission {
     VIEW = "trial_balance-view"
 }

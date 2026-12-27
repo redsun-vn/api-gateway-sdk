@@ -86,7 +86,7 @@ export declare namespace ITaskCollab {
         id: Id;
     }
     type TaskSource = 'manual' | 'workflow_rule' | 'ai' | 'marketing';
-    type RelatedToType = 'lead' | 'opportunity' | 'partner' | 'sale_order';
+    type RelatedToType = 'lead' | 'opportunity' | 'partner' | 'sale_order' | 'finance';
     interface ITaskRow {
         id: Id;
         subject: string;
