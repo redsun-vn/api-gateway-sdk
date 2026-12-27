@@ -62,18 +62,23 @@ export declare namespace IAccounting {
         id: string;
         group_code: string | null;
         file_name: string;
-        file_url: string;
         mime_type: string;
         size_bytes: number;
         uploaded_by: string;
         uploaded_at: string;
     }
+    interface IUploadedFile {
+        file_id: string;
+    }
     interface IAttachmentCreate {
+        file_id: string;
         file_name: string;
-        file_url: string;
-        mime_type: string;
-        size_bytes: number;
         group_code?: string | null;
+    }
+    interface IAttachmentLink {
+        file_name: string;
+        mime_type: string;
+        url: string;
     }
     interface IExportHeader {
         legal_entity_id: string;

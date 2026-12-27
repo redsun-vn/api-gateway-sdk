@@ -1,3 +1,4 @@
+export * as attachments from "./attachments";
 export * as document_number_rules from "./document_number_rules";
 export * as settings from "./settings";
 export * as approval_policies from "./approval_policies";

@@ -4,7 +4,7 @@ import type { IAccounting } from "../../../../../../libs/shared/src/types/financ
 export declare function attachment(connection: IConnection, id: string, fileId: string, query: attachment.Query): Promise<attachment.Output>;
 export declare namespace attachment {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Output = Primitive<IResponse<IAccounting.IAttachment>>;
+    type Output = Primitive<IResponse<IAccounting.IAttachmentLink>>;
     const METADATA: {
         readonly method: "GET";
         readonly path: "/shop/accounting/journal-vouchers/:id/attachments/:fileId";

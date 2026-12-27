@@ -24,7 +24,7 @@ export declare namespace addAttachment {
 export declare function attachment(connection: IConnection, id: string, fileId: string, query: attachment.Query): Promise<attachment.Output>;
 export declare namespace attachment {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Output = Primitive<IResponse<IAccounting.IAttachment>>;
+    type Output = Primitive<IResponse<IAccounting.IAttachmentLink>>;
     const METADATA: {
         readonly method: "GET";
         readonly path: "/shop/accounting/posting-queue/:id/attachments/:fileId";
