@@ -2,13 +2,19 @@ export declare enum CashBookReceiptPermission {
     VIEW = "cash_book_receipt-view",
     CREATE = "cash_book_receipt-create",
     UPDATE = "cash_book_receipt-update",
-    DELETE = "cash_book_receipt-delete"
+    DELETE = "cash_book_receipt-delete",
+    APPROVE = "cash_book_receipt-approve",
+    CONFIRM_CASH = "cash_book_receipt-confirm_cash",
+    REVERSE = "cash_book_receipt-reverse"
 }
 export declare enum CashBookPaymentPermission {
     VIEW = "cash_book_payment-view",
     CREATE = "cash_book_payment-create",
     UPDATE = "cash_book_payment-update",
-    DELETE = "cash_book_payment-delete"
+    DELETE = "cash_book_payment-delete",
+    APPROVE = "cash_book_payment-approve",
+    CONFIRM_CASH = "cash_book_payment-confirm_cash",
+    REVERSE = "cash_book_payment-reverse"
 }
 export declare enum CashBookCategoryReceiptPermission {
     VIEW = "cash_book_category_receipt-view",
