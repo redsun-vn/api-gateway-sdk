@@ -85,7 +85,9 @@ export declare namespace IAccountingSetup {
             requested_at: string;
             note: string | null;
         } & IAccounting.IApprovers) | null;
-        last_balance_check: IBalanceCheck | null;
+        last_balance_check: (IBalanceCheck & {
+            requested_by: string | null;
+        }) | null;
     }
     interface IDutyRule {
         code: string;

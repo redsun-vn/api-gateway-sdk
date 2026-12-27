@@ -11,3 +11,4 @@ export * from './accounting-setup.type';
 export * from './accounting-voucher-correction.type';
 export * from './accounting-voucher-template.type';
 export * from './accounting-voucher.type';
+export * from './accounting-work-task.type';
