@@ -14,6 +14,8 @@ export declare namespace IAccountingPostingQueue {
         awaiting_me?: string;
         handler?: string;
         status?: string;
+        open_periods?: string;
+        business_type?: string;
     }
     export interface IHandle extends IAccounting.INote {
         ids?: string[];
@@ -55,15 +57,23 @@ export declare namespace IAccountingPostingQueue {
         can_acknowledge: boolean;
         voucher: IVoucher | null;
         amount_hidden: boolean;
-    }
-    export interface IRow extends IBase {
         period_code: string | null;
         period_state: string | null;
+        voucher_type: string | null;
+        can_open_source: boolean;
+    }
+    export interface IRow extends IBase {
         can_handle: boolean;
+        waiting_for: string[] | null;
     }
     export interface IList extends IAccounting.IPage {
         rows: IRow[];
         counts: Record<string, number>;
+        reasons: Array<{
+            code: string;
+            name: string;
+            count: number;
+        }>;
     }
     export interface ISuggestion {
         posting_queue_id: string;
@@ -90,8 +100,10 @@ export declare namespace IAccountingPostingQueue {
         close_reason: string | null;
         updated_at: string;
         reason_description: string;
+        partner_uuid: string | null;
         handlers: string[];
         approvers: string[];
+        close_approvers: string[];
         can: {
             retry: boolean;
             acknowledge: boolean;

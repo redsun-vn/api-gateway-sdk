@@ -5,7 +5,7 @@ import type { IAccountingPeriod } from "../../../../../../libs/shared/src/types/
 export declare function requestReopen(connection: IConnection, id: string, query: requestReopen.Query, data: requestReopen.Input): Promise<requestReopen.Output>;
 export declare namespace requestReopen {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccounting.IReason>;
+    type Input = Resolved<IAccountingPeriod.IReopenAsk>;
     type Output = Primitive<IResponse<IAccountingPeriod.IReopenRequested>>;
     const METADATA: {
         readonly method: "PUT";

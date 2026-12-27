@@ -56,12 +56,29 @@ export declare namespace IAccountingApproval {
         hidden: boolean;
         can_decide: boolean;
         can_withdraw: boolean;
+        type: string;
+        attachment_count: number;
+        replacement_no: string | null;
+        replaces_no: string | null;
+    }
+    interface ISummary {
+        documents: number;
+        amount: string;
+        amount_excludes_hidden: boolean;
+        long_wait: number;
+        corrections: number;
+        others: number;
     }
     interface IRequestDetail extends IRequest {
         history: IAccounting.IHistoryRow[];
     }
     interface IList extends IAccounting.IPage {
         rows: IRequest[];
+        types: Array<{
+            type: string;
+            count: number;
+        }>;
+        summary: ISummary;
         sections: {
             reissue: number;
             documents: number;

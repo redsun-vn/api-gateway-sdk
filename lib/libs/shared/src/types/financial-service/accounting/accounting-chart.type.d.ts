@@ -24,6 +24,7 @@ export declare namespace IAccountingChart {
     }
     interface IAccountRow extends IAccount {
         is_custom: boolean;
+        account_type: string | null;
         has_entries: boolean;
     }
     interface IList {
@@ -43,6 +44,25 @@ export declare namespace IAccountingChart {
         parent_id: string | null;
         is_postable: boolean;
         state: string;
+        tracks_partner: boolean;
+        requires_money_source: boolean;
+        requires_department: boolean;
+        cash_flow_details: string[];
+        holds_deposits: boolean;
+    }
+    interface ILegalEntityOption {
+        id: string;
+        name: string;
+        is_default: boolean;
+        ledger_state: string;
+        ledger_start_date: string | null;
+        manual_number_types: string[];
+        branch_ids: string[];
+    }
+    interface IMoneySourceOption {
+        id: string;
+        name: string;
+        type: string;
     }
     interface ICreate {
         parent_id: string;
@@ -78,6 +98,11 @@ export declare namespace IAccountingChart {
             from: string;
             to: string[];
             note: string | null;
+        }>;
+        reused: string[];
+        names: Record<string, {
+            before: string | null;
+            after: string | null;
         }>;
         settings_to_review: string[];
     }

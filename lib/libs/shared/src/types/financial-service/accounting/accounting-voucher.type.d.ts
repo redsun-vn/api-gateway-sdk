@@ -104,6 +104,20 @@ export declare namespace IAccountingVoucher {
         entry_kind: string;
         changed_fields: string[];
     }
+    interface IDifference {
+        place: 'header' | 'line' | 'attachment';
+        kind: 'changed' | 'added' | 'removed';
+        ref: string;
+        before: any;
+        after: any;
+        fields?: string[];
+        changed_since_accepted: boolean;
+        hidden: boolean;
+    }
+    interface IReplacementDifferences {
+        rows: IDifference[];
+        unchanged_count: number;
+    }
     interface IDetail {
         id: string;
         shop_id: string;
@@ -163,6 +177,7 @@ export declare namespace IAccountingVoucher {
             reason_code: string;
             reason_detail: string | null;
         } | null;
+        replacement_diff: IReplacementDifferences | null;
         requests: IAccountingVoucherCorrection.ICorrection[];
         history: IHistoryRow[];
     }

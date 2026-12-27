@@ -21,7 +21,7 @@ export declare namespace list {
 }
 export declare function history(connection: IConnection, query: history.Query): Promise<history.Output>;
 export declare namespace history {
-    type Query = Resolved<IAccounting.IPageQuery>;
+    type Query = Resolved<IAccountingPostingRule.IHistoryQuery>;
     type Output = Primitive<IResponse<IAccounting.IChangeList>>;
     const METADATA: {
         readonly method: "GET";

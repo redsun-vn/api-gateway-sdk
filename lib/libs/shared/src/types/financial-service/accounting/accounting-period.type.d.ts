@@ -24,8 +24,34 @@ export declare namespace IAccountingPeriod {
         fiscal_year_start_date: string;
         fiscal_year_end_date: string;
     }
+    interface IReopenScope {
+        allowed_staff_ids: string[] | null;
+        allowed_document_types: string[] | null;
+    }
+    interface IPeriodReopen extends IReopenScope {
+        id: string;
+        document_no: string;
+        fiscal_period_id: string;
+        status: string;
+        requested_by: string;
+        requested_at: string;
+        reason: string | null;
+        decided_by: string | null;
+        decided_at: string | null;
+    }
+    interface ILockCheck {
+        code: 'ledger_official' | 'previous_period' | 'blocking_queue' | 'trial_balance';
+        passed: boolean;
+        blocks: boolean;
+        period_code?: string | null;
+        count?: number;
+        difference?: string;
+    }
     interface IPeriodRow extends IPeriod {
         reopened: boolean;
+        reopen: IPeriodReopen | null;
+        reopen_request_count: number;
+        blocking_rows: number;
         pending_lock: {
             id: string;
             document_no: string;
@@ -35,14 +61,15 @@ export declare namespace IAccountingPeriod {
             requested_at: string;
             request_note: string | null;
         } | null;
-        pending_reopen: {
+        last_lock: {
             id: string;
             document_no: string;
-            fiscal_period_id: string;
             requested_by: string;
             requested_at: string;
-            reason: string | null;
+            approved_by: string | null;
+            request_note: string | null;
         } | null;
+        pending_reopen: IPeriodReopen | null;
         lock_after: string | null;
         reopen_after: string | null;
     }
@@ -59,9 +86,13 @@ export declare namespace IAccountingPeriod {
     interface IList {
         years: IYear[];
         periods: IPeriodRow[];
+        lock_needs_approval: boolean;
+        reopen_document_types: string[];
     }
     interface IDetail extends IPeriodRow, IAccounting.IApprovers {
         year?: IYear | null;
+        lock_needs_approval: boolean;
+        lock_checks: ILockCheck[];
         history: Array<{
             action: string;
             from_state: string | null;
@@ -97,6 +128,10 @@ export declare namespace IAccountingPeriod {
     interface IOptionalReason {
         reason?: string | null;
     }
+    interface IReopenAsk extends IAccounting.IReason {
+        staff_ids: string[];
+        document_types: string[];
+    }
     interface IReopenRequested extends IAccounting.IApprovers {
         request_uid: string;
         document_no: string;
@@ -111,7 +146,7 @@ export declare namespace IAccountingPeriod {
     interface IReopenEntriesQuery extends IAccounting.IScopeQuery {
         request_id?: string;
     }
-    interface IReopenRequest {
+    interface IReopenRequest extends IReopenScope {
         id: string;
         document_no: string;
         fiscal_period_id: string;
@@ -126,8 +161,10 @@ export declare namespace IAccountingPeriod {
         reopened_lock_round: number;
         period_state: string;
         period_lock_round: number;
+        is_last: boolean | null;
     }
     interface IReopenRequestDetail extends IReopenRequest, IAccounting.IApprovers {
+        approval_request_id: string | null;
     }
     interface IReopenList extends IAccounting.IPage {
         rows: IReopenRequest[];
