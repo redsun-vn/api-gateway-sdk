@@ -92,12 +92,17 @@ export declare namespace IFile {
         requesterRole?: string | null;
         requesterShopId?: number | null;
         requestedTtlSec?: number;
+        downloadName?: string;
     }
     interface IssueShareUrlResponse {
         url?: string;
         token?: string;
         expiresAt?: number;
         error?: 'NOT_FOUND' | 'FORBIDDEN' | 'INVALID_REQUEST';
+        file?: {
+            mime: string;
+            size: number;
+        };
     }
 }
 export interface EditorJsUploadResponse {
