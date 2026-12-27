@@ -51,6 +51,7 @@ export declare namespace IAccounting {
         resource_code: string;
         record_id: string;
         record_no: string | null;
+        branch_id?: string | null;
         caller_kind: string | null;
         changes: IChange[] | null;
     }

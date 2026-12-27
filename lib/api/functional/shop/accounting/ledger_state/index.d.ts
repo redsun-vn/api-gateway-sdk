@@ -20,3 +20,19 @@ export declare namespace find {
     };
     const path: (query: find.Query) => string;
 }
+export declare function people(connection: IConnection, query: people.Query): Promise<people.Output>;
+export declare namespace people {
+    type Query = Resolved<IAccounting.IScopeQuery>;
+    type Output = Primitive<IResponse<IAccountingSetup.IPeople>>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/accounting/ledger-state/people";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (query: people.Query) => string;
+}

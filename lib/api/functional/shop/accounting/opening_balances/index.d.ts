@@ -1,6 +1,7 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { IAccounting } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
+import type { IAccountingSetup } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-setup.type";
 import type { IAccountingVoucher } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher.type";
 export * as attachments from "./attachments";
 export declare function submit(connection: IConnection, id: string, query: submit.Query, data: submit.Input): Promise<submit.Output>;
@@ -94,6 +95,22 @@ export declare namespace list {
         readonly status: 200;
     };
     const path: (query: list.Query) => string;
+}
+export declare function deposits(connection: IConnection, query: deposits.Query): Promise<deposits.Output>;
+export declare namespace deposits {
+    type Query = Resolved<IAccountingSetup.IDepositQuery>;
+    type Output = Primitive<IResponse<Array<IAccountingSetup.IDeposit>>>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/accounting/opening-balances/deposits";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (query: deposits.Query) => string;
 }
 export declare function print(connection: IConnection, id: string, query: print.Query): Promise<print.Output>;
 export declare namespace print {

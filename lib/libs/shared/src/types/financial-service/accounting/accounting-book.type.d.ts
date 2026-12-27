@@ -23,6 +23,7 @@ export declare namespace IAccountingBook {
         account?: string;
         include_children?: string;
         party?: string;
+        kind?: string;
         side?: string;
         counterpart?: string;
     }
@@ -52,6 +53,8 @@ export declare namespace IAccountingBook {
         is_payroll: boolean;
         reversed: boolean;
         reversed_by_entry_id: string | null;
+        reversed_by_entry_no: string | null;
+        reverses_entry_no: string | null;
         voucher_type: string | null;
         can_open_source: boolean;
     }
@@ -69,6 +72,7 @@ export declare namespace IAccountingBook {
         source_types: string[];
     }
     export interface IEntryDetail extends IEntryBase {
+        legal_entity_id: string;
         period_state: string;
         period_name: string | null;
         total: string | null;
@@ -112,6 +116,9 @@ export declare namespace IAccountingBook {
         prior_year_correction: boolean;
         original_period: string | null;
         reversed_by_entry_id: string | null;
+        reverses_entry_no: string | null;
+        voucher_type: string | null;
+        can_open_source: boolean;
         counterparts: string[];
         is_payroll_group: boolean;
         amount_hidden: boolean;
@@ -131,7 +138,14 @@ export declare namespace IAccountingBook {
             hidden_reason: string | null;
         }>;
         year_to_date: IAccounting.IMoney | null;
-        before_closing: IAccounting.IMoney | null;
+        before_closing: (IAccounting.IMoney & {
+            balance: string | null;
+        }) | null;
+        without_branch: IBalances | null;
+        neighbours: {
+            previous: string | null;
+            next: string | null;
+        } | null;
         rows: ILedgerRow[];
         filtered_total: IAccounting.IMoney | null;
         has_running_balance: boolean;

@@ -87,6 +87,34 @@ export declare namespace IAccountingSetup {
         } & IAccounting.IApprovers) | null;
         last_balance_check: IBalanceCheck | null;
     }
+    interface IDutyRule {
+        code: string;
+        level: string;
+        sides: string[][][];
+    }
+    interface IPeople {
+        people: Array<{
+            staff_id: string;
+            is_owner: boolean;
+            counted: boolean;
+        }>;
+        single_person: boolean;
+        rules: IDutyRule[];
+        conflicts: Array<{
+            staff_id: string;
+            rule: string;
+            level: string;
+        }>;
+        missing_closing_approver: boolean;
+    }
+    interface IDepositQuery extends IAccounting.IScopeQuery {
+        codes: string;
+    }
+    interface IDeposit {
+        code: string;
+        state: string;
+        remaining_amount: string | null;
+    }
     interface IOfficialRequested extends IAccounting.IApprovers {
         request_id: string | null;
     }
@@ -109,6 +137,28 @@ export declare namespace IAccountingSetup {
         book_no: string | null;
         is_default?: boolean;
     }
+    interface INumberRuleRow extends INumberRule {
+        name: string;
+        default_pattern: string;
+        next_number: string;
+    }
+    interface INumberRulePreviewQuery extends IAccounting.IScopeQuery {
+        pattern: string;
+        reset_period: string;
+        branch_id?: string;
+        branch_code?: string;
+        next?: string;
+    }
+    interface INumberRulePreview {
+        numbers: string[];
+        problems: string[];
+    }
+    interface INumberRuleHistoryQuery extends IAccounting.IPageQuery {
+        record_id?: string;
+    }
+    interface INumberRuleBranchQuery extends IAccounting.IScopeQuery {
+        branch_id: string;
+    }
     interface INumberRuleSave {
         pattern: string;
         reset_period: string;
@@ -116,5 +166,6 @@ export declare namespace IAccountingSetup {
         branch_code?: string | null;
         allow_manual?: boolean;
         book_no?: string | null;
+        next?: number;
     }
 }

@@ -43,16 +43,24 @@ export declare namespace IAccountingPostingRule {
         when: string | null;
         status: string;
         enabled: boolean;
+        enabled_from: string | null;
+        waiting: number;
         effective_from: string | null;
         certainty: string;
         source_refs: string[];
         queue_reason: string | null;
+        test_cases: string[];
         lines: Array<{
             id: string;
             side: string;
             account: IAccount;
             description: string | null;
             when: string | null;
+            amount: string;
+            dimensions: string[];
+            sub_detail: Record<string, string | boolean> | null;
+            codes: string[];
+            prefixes: string[];
         }>;
         accounts: {
             codes: string[];
@@ -63,7 +71,20 @@ export declare namespace IAccountingPostingRule {
     }
     interface IList {
         date: string;
+        regime: {
+            id: string;
+            regime_code: string;
+            version: string;
+            name: string;
+        };
+        second_person: boolean;
         rules: IRule[];
+    }
+    interface IHistoryQuery extends IAccounting.IPageQuery {
+        record_id?: string;
+        actor_id?: string;
+        from?: string;
+        to?: string;
     }
     interface IPropose {
         from_account_code: string;

@@ -3,6 +3,7 @@ export * as settings from "./settings";
 export * as approval_policies from "./approval_policies";
 export * as approval_requests from "./approval_requests";
 export * as audit_logs from "./audit_logs";
+export * as choices from "./choices";
 export * as chart_of_accounts from "./chart_of_accounts";
 export * as debts from "./debts";
 export * as dashboard from "./dashboard";
