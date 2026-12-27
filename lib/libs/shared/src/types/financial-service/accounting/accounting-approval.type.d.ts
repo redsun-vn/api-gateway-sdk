@@ -11,6 +11,7 @@ export declare namespace IAccountingApproval {
         to?: string;
         branch_id?: string;
         self_approved?: string;
+        without_approver?: string;
     }
     interface IProposedPolicy {
         gate_code: string;

@@ -5,6 +5,7 @@ import type { IFinanceTask } from "../../../../../libs/shared/src/types/financia
 export * as subtasks from "./subtasks";
 export * as attachments from "./attachments";
 export * as comments from "./comments";
+export * as by_staff from "./by_staff";
 export * as of_records from "./of_records";
 export * as assignees from "./assignees";
 export declare function list(connection: IConnection, query: list.Query): Promise<list.Output>;
@@ -29,6 +30,21 @@ export declare namespace counts {
     const METADATA: {
         readonly method: "GET";
         readonly path: "/shop/finance/tasks/counts";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: () => string;
+}
+export declare function mine(connection: IConnection): Promise<mine.Output>;
+export declare namespace mine {
+    type Output = Primitive<IResponse<Array<IFinanceTask.IRow>>>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/finance/tasks/mine";
         readonly request: null;
         readonly response: {
             readonly type: "application/json";
