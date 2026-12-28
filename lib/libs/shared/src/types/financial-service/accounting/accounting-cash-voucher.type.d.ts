@@ -21,6 +21,7 @@ export declare namespace IAccountingCashVoucher {
         replacement?: string;
         approval_reason?: string;
         to_confirm?: string;
+        no_confirmer?: string;
     }
     interface IObligationPart {
         kind: string;

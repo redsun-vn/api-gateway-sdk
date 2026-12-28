@@ -43,6 +43,7 @@ export declare namespace IFinancialReport {
         operatingActivities: ICashFlowSection;
         investingActivities: ICashFlowSection;
         financingActivities: ICashFlowSection;
+        unclassifiedActivities?: ICashFlowSection;
         netCashChange: number;
         openingBalance: number | null;
         closingBalance: number | null;

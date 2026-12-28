@@ -75,7 +75,27 @@ export declare namespace IAccountingSetup {
         decided_by: string | null;
         decided_at: string | null;
     }
+    interface IBackfill {
+        types: Array<{
+            type: string;
+            count: number;
+        }>;
+        total: number;
+        waiting: number;
+        to_verify: number;
+        before_start: number;
+        opening_document_missing: number;
+        opening_documents: Array<{
+            voucher_id: string;
+            voucher_no: string | null;
+            partner_uuid: string;
+            partner_name: string | null;
+            side: string;
+            document_no: string | null;
+        }>;
+    }
     interface IState {
+        backfill?: IBackfill | null;
         ledger_state: string;
         ledger_start_date: string | null;
         missing: string[];

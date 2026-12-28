@@ -1,10 +1,13 @@
 import { IAccounting } from './accounting-common.type';
+import { IAccountingOpenItem } from './accounting-open-item.type';
 export declare namespace IAccountingDashboard {
     export interface IQuery extends IAccounting.IScopeQuery {
         viewpoint?: string;
         branch_id?: string;
         from?: string;
         to?: string;
+        previous_from?: string;
+        previous_to?: string;
     }
     export interface IScope {
         kind: string;
@@ -62,10 +65,14 @@ export declare namespace IAccountingDashboard {
         members: string[] | null;
         shows_waiting: boolean;
         shows_rejected: boolean;
+        shows_to_confirm?: boolean;
+        shows_overdue_debts?: boolean;
         people: Array<{
             staff_id: string;
             waiting: number;
             rejected: number;
+            to_confirm?: number;
+            overdue_debts?: number;
         }>;
         documents: {
             total: number;
@@ -80,15 +87,116 @@ export declare namespace IAccountingDashboard {
     }
     export interface IAlert {
         kind: string;
-        legal_entity_id: string;
+        legal_entity_id: string | null;
         legal_name?: string;
+        name?: string;
+        amount?: string;
         period_id?: string | null;
         period_code?: string | null;
         count?: number;
         official_requested?: boolean;
         missing?: ICondition[];
     }
+    export interface IFund {
+        id: string;
+        legal_entity_id: string;
+        name: string;
+        type: string;
+        branch_id: string | null;
+        opening: string;
+        money_in: string;
+        money_out: string;
+        closing: string;
+        waiting: number;
+        gap: string;
+        has_keeper: boolean;
+    }
+    export interface IMoney extends IBlock {
+        flow_scope: IScope;
+        flow_basis: string;
+        as_of: string;
+        provisional: boolean;
+        unofficial: boolean;
+        kinds: string[];
+        kept: boolean;
+        balance: string;
+        previous_balance: string;
+        money_in: string;
+        money_out: string;
+        previous_in: string | null;
+        previous_out: string | null;
+        waiting: number;
+        funds: IFund[];
+        alerts: Array<{
+            legal_entity_id: string;
+            name: string;
+            kind: string;
+        }>;
+        without_keeper: {
+            count: number;
+            balance: string;
+        };
+        days: Array<{
+            day: string;
+            money_in: string;
+            money_out: string;
+        }>;
+    }
+    export interface IDebtSide extends IBlock {
+        as_of: string;
+        provisional: boolean;
+        unofficial: boolean;
+        outstanding: string;
+        overdue: string;
+        due_soon: string;
+        not_due: string;
+        d1_30: string;
+        d31_60: string;
+        d61_90: string;
+        over_90: string;
+        overdue_debts: number;
+        previous_outstanding: string | null;
+        partners: Array<{
+            partner_uuid: string;
+            outstanding: string;
+            overdue: string;
+            next_due: string | null;
+            partner: IAccountingOpenItem.IPartner | null;
+        }>;
+        followers: Array<{
+            staff_id: string | null;
+            overdue: string;
+            debts: number;
+        }> | null;
+    }
+    export interface ICounted {
+        count: number;
+        amount: string;
+    }
+    export interface IDailyReport {
+        day: string;
+        rows: Array<{
+            legal_entity_id: string;
+            legal_name: string;
+            verified: ICounted;
+            not_accepted: ICounted;
+            waiting: ICounted & {
+                over_one_day: number;
+                sources: Array<ICounted & {
+                    source_kind: string;
+                    over_one_day: number;
+                }>;
+            };
+            confirmed_alone: ICounted;
+        }>;
+    }
     export interface IDashboard {
+        money?: IMoney | null;
+        debts?: {
+            receivable: IDebtSide | null;
+            payable: IDebtSide | null;
+        } | null;
+        daily_report?: IDailyReport | null;
         viewpoint: string;
         viewpoints: string[];
         work: IWork;
