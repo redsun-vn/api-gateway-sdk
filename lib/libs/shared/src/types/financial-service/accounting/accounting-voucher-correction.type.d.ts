@@ -8,6 +8,7 @@ export declare namespace IAccountingVoucherCorrection {
     }
     interface IReversed {
         replacement_id: string | null;
+        replacement_status?: string | null;
     }
     interface IRequested extends IAccounting.IApprovers {
         request_id: string | null;

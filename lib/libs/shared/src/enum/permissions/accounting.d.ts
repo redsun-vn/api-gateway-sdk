@@ -89,6 +89,30 @@ export declare enum AccountingGeneralLedgerPermission {
     VIEW = "general_ledger-view",
     EXPORT = "general_ledger-export"
 }
+export declare enum AccountingCashLedgerPermission {
+    VIEW = "cash_ledger-view",
+    EXPORT = "cash_ledger-export"
+}
+export declare enum AccountingBankLedgerPermission {
+    VIEW = "bank_ledger-view",
+    EXPORT = "bank_ledger-export"
+}
+export declare enum AccountingDebtLedgerPermission {
+    VIEW = "debt_ledger-view",
+    EXPORT = "debt_ledger-export"
+}
+export declare enum AccountingDebtSettlementPermission {
+    VIEW = "debt_settlement-view",
+    CREATE = "debt_settlement-create",
+    UPDATE = "debt_settlement-update",
+    DELETE = "debt_settlement-delete",
+    APPROVE = "debt_settlement-approve",
+    REVERSE = "debt_settlement-reverse"
+}
+export declare enum AccountingDebtAssignmentPermission {
+    VIEW = "debt_assignment-view",
+    UPDATE = "debt_assignment-update"
+}
 export declare enum AccountingWorkTaskPermission {
     VIEW = "finance_task-view",
     CREATE = "finance_task-create",

@@ -16,6 +16,50 @@ export declare namespace IAccountingPostingQueue {
         status?: string;
         open_periods?: string;
         business_type?: string;
+        debt?: string;
+        deducted?: string;
+        debt_kind?: string;
+    }
+    export interface IAccountChoice {
+        ledger_account_id: string;
+        partner_uuid?: string | null;
+        department_id?: string | null;
+        dimensions?: Record<string, any>;
+    }
+    export interface IOpeningDebtChoice {
+        debt_id: string;
+        lines: Array<{
+            debt_id: string;
+            amount: string;
+        }>;
+    }
+    export interface IChosen {
+        outcome: string;
+        waiting?: number;
+    }
+    export interface IOpeningDebt {
+        claims: Array<{
+            debt_id: string;
+            document_no: string | null;
+            partner_uuid: string | null;
+            side: string;
+            amount: string;
+        }>;
+        options: Array<{
+            debt_id: string;
+            document_no: string | null;
+            opening_amount: string;
+            remaining: string;
+        }>;
+    }
+    export interface IManualDebt {
+        id: string;
+        name: string | null;
+        side: string;
+        item_kind: string;
+        partner_uuid: string | null;
+        created_by_staff: string | null;
+        is_own: boolean;
     }
     export interface IHandle extends IAccounting.INote {
         ids?: string[];
@@ -27,6 +71,10 @@ export declare namespace IAccountingPostingQueue {
         branch_id?: string | null;
         partner_id?: string | null;
         money_source_id?: string | null;
+    }
+    export interface ISourceVerified {
+        voucher_id: string | null;
+        document_status: string | null;
     }
     export interface IExcessDecision {
         choice: 'refund' | 'keep';
@@ -124,6 +172,7 @@ export declare namespace IAccountingPostingQueue {
         id: string;
         voucher_no: string;
         status: string;
+        kind?: string;
     }
     interface IBase {
         id: string;
@@ -213,7 +262,11 @@ export declare namespace IAccountingPostingQueue {
             accept_again?: boolean;
             decide_excess?: boolean;
             refund_deposit?: boolean;
+            choose_account?: boolean;
+            choose_opening_debt?: boolean;
         };
+        opening_debt?: IOpeningDebt | null;
+        manual_debt?: IManualDebt | null;
         own_shift?: boolean;
         source_check?: ISourceCheck | null;
         refund_left?: string | null;

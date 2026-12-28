@@ -42,6 +42,9 @@ export declare namespace IAccountingVoucher {
     interface IUpdate extends ICreate {
         content_version: number;
     }
+    interface ISubmit extends IAccounting.INote {
+        content_version?: number;
+    }
     interface IApprove extends IAccounting.INote {
         content_version: number;
         post?: boolean;
@@ -107,7 +110,7 @@ export declare namespace IAccountingVoucher {
         changed_fields: string[];
     }
     interface IDifference {
-        place: 'header' | 'line' | 'attachment';
+        place: 'header' | 'line' | 'debt_line' | 'attachment';
         kind: 'changed' | 'added' | 'removed';
         ref: string;
         before: any;

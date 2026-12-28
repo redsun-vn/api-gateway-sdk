@@ -25,8 +25,9 @@ export declare namespace IDebt {
         payment_date?: string & tags.Format<'date-time'>;
         payment_note?: string;
         description?: string;
+        item_kind?: 'trade' | 'other';
     }
-    interface IUpdate extends Omit<Partial<ICreate>, 'created_by_uuid' | 'branch_id' | 'amount' | 'debt_date'> {
+    interface IUpdate extends Omit<Partial<ICreate>, 'created_by_uuid' | 'branch_id' | 'amount' | 'debt_date' | 'item_kind'> {
         updated_by_uuid?: string & tags.Format<'uuid'>;
         responsible_uuid?: string & tags.Format<'uuid'>;
     }
@@ -62,6 +63,7 @@ export declare namespace IDebt {
         name: string | null;
         uuid: string | null;
         data_origin?: DATA_ORIGIN;
+        posting?: string;
     }
     interface IPublicResponse extends Pick<IResponse, 'id' | 'uuid' | 'shop_id' | 'branch_id' | 'name' | 'type' | 'status' | 'source' | 'debt_amount' | 'amount' | 'debt_date' | 'due_date' | 'payment_status' | 'payment_amount' | 'payment_date' | 'payment_note' | 'payment_method_id' | 'payment_term_id' | 'sale_channel_id' | 'partner_uuid' | 'responsible_uuid' | 'description'> {
         payment_term: {

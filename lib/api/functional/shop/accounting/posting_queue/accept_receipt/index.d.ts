@@ -6,7 +6,7 @@ export declare function acceptReceipt(connection: IConnection, id: string, query
 export declare namespace acceptReceipt {
     type Query = Resolved<IAccounting.IScopeQuery>;
     type Input = Resolved<IAccountingPostingQueue.ISourceDecision>;
-    type Output = Primitive<IResponse<IAccounting.IDone>>;
+    type Output = Primitive<IResponse<IAccountingPostingQueue.ISourceVerified>>;
     const METADATA: {
         readonly method: "PUT";
         readonly path: "/shop/accounting/posting-queue/:id/accept-receipt";
