@@ -27,7 +27,7 @@ export declare namespace IPaymentCard {
         shop_id: number | string;
         branch_id?: number | string | null;
         category_card_id?: number | string | null;
-        payment_method_id: number | string;
+        payment_method_id: number | string | null;
         staff_id?: number | string | null;
         partner_id?: number | string | null;
         target?: string | null;
