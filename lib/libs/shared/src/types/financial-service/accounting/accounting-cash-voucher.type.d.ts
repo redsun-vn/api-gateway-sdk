@@ -13,6 +13,8 @@ export declare namespace IAccountingCashVoucher {
         category_card_id?: string;
         partner_uuid?: string;
         origin?: string;
+        department_id?: string;
+        mark?: string;
         mine?: string;
         not_posted?: string;
         replacement?: string;
@@ -34,6 +36,7 @@ export declare namespace IAccountingCashVoucher {
         posting_date: string;
         branch_id: string;
         money_source_id?: string | null;
+        destination_source_id?: string | null;
         payment_method_id?: string | null;
         partner_group?: string | null;
         partner_id?: string | null;
@@ -69,6 +72,7 @@ export declare namespace IAccountingCashVoucher {
     }
     interface IConfirmMany {
         ids: string[];
+        posting_date?: string;
     }
     interface IConfirmed {
         results: Array<{
@@ -167,6 +171,13 @@ export declare namespace IAccountingCashVoucher {
             type: string;
             active: boolean;
         } | null;
+        destination_source_id?: string | null;
+        destination_source?: {
+            id: string;
+            name: string;
+            type: string;
+            active: boolean;
+        } | null;
         payment_method_id: string | null;
         partner_group: string | null;
         partner_id: string | null;
@@ -216,6 +227,13 @@ export declare namespace IAccountingCashVoucher {
         replaces_voucher_no: string | null;
         replacement_reason: string | null;
         waiting_acceptance: boolean;
+        deposit_id?: string | null;
+        verified_by?: string | null;
+        verified_at?: string | null;
+        verify_note?: string | null;
+        not_accepted_by?: string | null;
+        not_accepted_at?: string | null;
+        not_accept_reason?: string | null;
         replaced_by: {
             id: string;
             voucher_no: string;
@@ -272,6 +290,8 @@ export declare namespace IAccountingCashVoucher {
             amount: string;
             remaining: string;
             used_by: string[];
+            money_source_id?: string | null;
+            destination_source_id?: string | null;
         }>;
         source_balance: string | null;
     }

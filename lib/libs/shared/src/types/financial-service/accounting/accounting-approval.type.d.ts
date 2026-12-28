@@ -33,6 +33,10 @@ export declare namespace IAccountingApproval {
         record_id: string;
         record_no: string | null;
         correction_no: string | null;
+        partner_name?: string | null;
+        approval_reason?: string | null;
+        combined_amount?: string | null;
+        blocks_period?: boolean;
         gate_code: string;
         legal_entity_id: string | null;
         branch_id: string | null;

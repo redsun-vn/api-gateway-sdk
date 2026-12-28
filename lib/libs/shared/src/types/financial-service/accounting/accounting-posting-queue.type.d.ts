@@ -23,6 +23,102 @@ export declare namespace IAccountingPostingQueue {
     export interface ISourceDecision {
         note?: string | null;
         reason?: string | null;
+        amount?: string | null;
+        branch_id?: string | null;
+        partner_id?: string | null;
+        money_source_id?: string | null;
+    }
+    export interface IExcessDecision {
+        choice: 'refund' | 'keep';
+    }
+    export interface IExcessDecided {
+        receipt_id: string;
+        payment_id: string | null;
+    }
+    export interface IDepositRefund {
+        amount?: string | null;
+    }
+    export interface IDepositRefundDrafted {
+        voucher_id: string;
+    }
+    export interface IVerificationQuery extends IAccounting.IScopeQuery {
+        day?: string;
+    }
+    export interface IVerified {
+        id: string;
+        voucher_no: string;
+        source_kind: string | null;
+        amount: string;
+        actor_id: string | null;
+        occurred_at: string;
+        reason: string | null;
+        files: number;
+        queue_id: string | null;
+    }
+    export interface IVerificationReport {
+        day: string;
+        verified: IVerified[];
+        not_accepted: IVerified[];
+        accepted_again: IVerified[];
+        waiting: Array<{
+            source_kind: string | null;
+            count: number;
+            amount: string;
+            over_one_day: number;
+        }>;
+    }
+    export interface ISourceCheck {
+        voucher_id: string | null;
+        voucher_no?: string | null;
+        voucher_type: string;
+        document_status?: string | null;
+        source_kind: string | null;
+        source_ref: string | null;
+        deposit_id?: string | null;
+        amount: string | null;
+        branch_id: string | null;
+        partner_uuid: string | null;
+        partner_name?: string | null;
+        money_source_id?: string | null;
+        verify_note?: string | null;
+        verified_by?: string | null;
+        verified_at?: string | null;
+        not_accepted_by?: string | null;
+        not_accepted_at?: string | null;
+        not_accept_reason?: string | null;
+        money_kind: string | null;
+        payment_code: string | null;
+        order_id: string | null;
+        debt_id: string | null;
+        deposit: {
+            id: string;
+            code: string;
+            kind?: string | null;
+            target_type?: string | null;
+            target_id?: string | null;
+        } | null;
+        announced_amount: string | null;
+        answered_amount: string | null;
+        due_amount: string | null;
+        excess_amount: string | null;
+        check: string | null;
+        checked_at: string | null;
+    }
+    export interface IShiftCount {
+        count_no: string;
+        shift_id: string | null;
+        cashier_id: string | null;
+        start_at: string | null;
+        stop_at: string | null;
+        closed_note: string | null;
+        opening: string | null;
+        receipts: string | null;
+        payments: string | null;
+        vouchers: number | null;
+        changed_vouchers: number | null;
+        expected: string;
+        counted: string;
+        difference: string;
     }
     interface IVoucher {
         id: string;
@@ -76,7 +172,7 @@ export declare namespace IAccountingPostingQueue {
         }>;
     }
     export interface ISuggestion {
-        posting_queue_id: string;
+        posting_queue_id: string | null;
         posting_date: string;
         branch_id: string | null;
         amount: string | null;
@@ -111,7 +207,17 @@ export declare namespace IAccountingPostingQueue {
             close: boolean;
             decide_close: boolean;
             create_voucher: boolean;
+            confirm_variance?: boolean;
+            verify?: boolean;
+            not_accept?: boolean;
+            accept_again?: boolean;
+            decide_excess?: boolean;
+            refund_deposit?: boolean;
         };
+        own_shift?: boolean;
+        source_check?: ISourceCheck | null;
+        refund_left?: string | null;
+        shift?: IShiftCount | null;
         attachments: IAccounting.IAttachment[];
         suggestion: ISuggestion | null;
         history: IAccounting.IHistoryRow[];
