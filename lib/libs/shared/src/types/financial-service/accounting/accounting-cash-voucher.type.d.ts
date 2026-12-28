@@ -1,4 +1,5 @@
 import { IAccounting } from './accounting-common.type';
+import { IAccountingOpenItem } from './accounting-open-item.type';
 import { IAccountingVoucherCorrection } from './accounting-voucher-correction.type';
 import { IAccountingVoucher } from './accounting-voucher.type';
 export declare namespace IAccountingCashVoucher {
@@ -21,13 +22,17 @@ export declare namespace IAccountingCashVoucher {
         approval_reason?: string;
         to_confirm?: string;
     }
+    interface IObligationPart {
+        kind: string;
+        amount: string;
+    }
     interface ILineCreate {
         category_card_id?: string | null;
         amount?: string | null;
         description?: string | null;
         department_id?: string | null;
         instrument_term?: string | null;
-        obligation_kind?: string | null;
+        obligations?: IObligationPart[];
         fixed_asset_id?: string | null;
         related_voucher_id?: string | null;
     }
@@ -46,6 +51,9 @@ export declare namespace IAccountingCashVoucher {
         note?: string | null;
         voucher_no?: string;
         lines: ILineCreate[];
+        debt_lines?: IAccountingOpenItem.ILineCreate[];
+        refund_unlisted?: boolean;
+        posting_queue_id?: string | null;
         apply?: boolean;
     }
     interface IUpdate extends Omit<ICreate, 'type'> {
@@ -133,7 +141,7 @@ export declare namespace IAccountingCashVoucher {
         amount: string;
         department_id: string | null;
         instrument_term: string | null;
-        obligation_kind: string | null;
+        obligations?: IObligationPart[];
         fixed_asset_id: string | null;
         related_voucher_id: string | null;
         related_voucher_no: string | null;
@@ -151,6 +159,11 @@ export declare namespace IAccountingCashVoucher {
         window_days: number | null;
         total: string | null;
         earlier: IEarlier[];
+    }
+    interface ISourceDocument {
+        kind: 'order' | 'deposit';
+        id: string;
+        code: string | null;
     }
     interface IDetail {
         id: string;
@@ -234,6 +247,18 @@ export declare namespace IAccountingCashVoucher {
         not_accepted_by?: string | null;
         not_accepted_at?: string | null;
         not_accept_reason?: string | null;
+        source_document?: ISourceDocument | null;
+        shift_ref?: string | null;
+        refund_unlisted?: boolean;
+        debt_lines?: IAccountingOpenItem.INamedLine[];
+        advance_invoice_due?: string | null;
+        posting_queue_id?: string | null;
+        settles?: {
+            id: string;
+            status: string;
+            cash_count_id: string | null;
+            count_no: string | null;
+        } | null;
         replaced_by: {
             id: string;
             voucher_no: string;
@@ -272,6 +297,17 @@ export declare namespace IAccountingCashVoucher {
         partner_uuid?: string;
         partner_name?: string;
         purpose?: string;
+        obligation_purposes?: string;
+    }
+    interface IOpenItem extends IAccountingOpenItem.IItem {
+        early_discount?: string | null;
+    }
+    interface IObligation {
+        kind: string;
+        account_code: string | null;
+        account_name: string | null;
+        outstanding: string | null;
+        is_hidden: boolean;
     }
     interface IHints {
         route: {
@@ -294,5 +330,7 @@ export declare namespace IAccountingCashVoucher {
             destination_source_id?: string | null;
         }>;
         source_balance: string | null;
+        open_items?: IOpenItem[];
+        obligations?: IObligation[];
     }
 }

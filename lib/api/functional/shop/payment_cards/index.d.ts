@@ -3,6 +3,7 @@ import type { IResponse, IQuery, IResponsePagination } from "../../../../libs/sh
 import type { IAccountingCashVoucher } from "../../../../libs/shared/src/types/financial-service/accounting/accounting-cash-voucher.type";
 import type { IAccounting } from "../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
 import type { IAccountingVoucherCorrection } from "../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher-correction.type";
+import type { IAccountingVoucher } from "../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher.type";
 import type { IPaymentCard } from "../../../../libs/shared/src/types/financial-service/ipayment-card.type";
 export * as replacement_requests from "./replacement_requests";
 export * as reversal_requests from "./reversal_requests";
@@ -62,7 +63,7 @@ export declare namespace print {
 export declare function submit(connection: IConnection, id: string, query: submit.Query, data: submit.Input): Promise<submit.Output>;
 export declare namespace submit {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccounting.INote>;
+    type Input = Resolved<IAccountingVoucher.ISubmit>;
     type Output = Primitive<IResponse<IAccountingCashVoucher.ISubmitted>>;
     const METADATA: {
         readonly method: "PUT";

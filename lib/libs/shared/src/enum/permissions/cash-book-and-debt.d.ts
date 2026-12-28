@@ -7,6 +7,9 @@ export declare enum CashBookReceiptPermission {
     CONFIRM_CASH = "cash_book_receipt-confirm_cash",
     REVERSE = "cash_book_receipt-reverse"
 }
+export declare enum CounterPermission {
+    CASHIER = "pos_session_cashier-view"
+}
 export declare enum CashBookPaymentPermission {
     VIEW = "cash_book_payment-view",
     CREATE = "cash_book_payment-create",

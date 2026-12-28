@@ -110,7 +110,7 @@ export declare namespace remove {
 export declare function submit(connection: IConnection, id: string, query: submit.Query, data: submit.Input): Promise<submit.Output>;
 export declare namespace submit {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccounting.INote>;
+    type Input = Resolved<IAccountingVoucher.ISubmit>;
     type Output = Primitive<IResponse<IAccountingVoucher.ISubmitted>>;
     const METADATA: {
         readonly method: "PUT";

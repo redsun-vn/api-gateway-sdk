@@ -10,5 +10,8 @@ export declare namespace IWalletTransaction {
         transactionType: string;
         description?: string | null;
         wallet_uuid: string;
+        reason?: string | null;
+        document_kind?: string | null;
+        document_no?: string | null;
     }
 }

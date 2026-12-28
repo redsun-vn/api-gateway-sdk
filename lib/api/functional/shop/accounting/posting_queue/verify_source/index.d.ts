@@ -6,7 +6,7 @@ export declare function verifySource(connection: IConnection, id: string, query:
 export declare namespace verifySource {
     type Query = Resolved<IAccounting.IScopeQuery>;
     type Input = Resolved<IAccountingPostingQueue.ISourceDecision>;
-    type Output = Primitive<IResponse<IAccounting.IDone>>;
+    type Output = Primitive<IResponse<IAccountingPostingQueue.ISourceVerified>>;
     const METADATA: {
         readonly method: "PUT";
         readonly path: "/shop/accounting/posting-queue/:id/verify-source";
