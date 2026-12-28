@@ -1,5 +1,4 @@
 export * as kitchen from "./kitchen";
-export * as payment_cards from "./payment_cards";
 export * as attendance_overview from "./attendance_overview";
 export * as attendance from "./attendance";
 export * as categories_selling from "./categories_selling";
@@ -15,3 +14,4 @@ export * as staff_order from "./staff_order";
 export * as order_revenues from "./order_revenues";
 export * as order_profits from "./order_profits";
 export * as order_revenue from "./order_revenue";
+export * as payment_cards from "./payment_cards";

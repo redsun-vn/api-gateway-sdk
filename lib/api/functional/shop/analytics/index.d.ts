@@ -1,3 +1,4 @@
+export * as cash_book from "./cash_book";
 export * as partner_order from "./partner_order";
 export * as partner from "./partner";
 export * as loyalty from "./loyalty";
