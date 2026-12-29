@@ -13,6 +13,7 @@ export * from './accounting-debt-assignment.type';
 export * from './accounting-debt-ledger.type';
 export * from './accounting-debt-settlement.type';
 export * from './accounting-document-lookup.type';
+export * from './accounting-stock-posting.type';
 export * from './accounting-money-book.type';
 export * from './accounting-money-source.type';
 export * from './accounting-open-item.type';
