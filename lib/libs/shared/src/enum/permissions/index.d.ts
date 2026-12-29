@@ -12,6 +12,7 @@ export * from './bank-account';
 export * from './api-key';
 export * from './reservation';
 export * from './inventory';
+export * from './warehouse-document';
 export * from './fulfillment';
 export * from './emenu';
 export * from './department';

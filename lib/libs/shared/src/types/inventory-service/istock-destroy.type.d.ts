@@ -1,87 +1,78 @@
-import { tags } from 'typia';
-import { BaseResponse } from '../common.type';
-import { StockDestroyState } from '../../enum/inventory.state';
-import { IWarehouse } from './iwarehouse.type';
-import { IStockLocation } from './istock-location.type';
+import { IWarehouseDocument } from './iwarehouse-document.type';
 export declare namespace IStockDestroy {
-    interface ICreateStockDestroyLine {
-        product_id: number & tags.Type<'uint64'>;
-        variant_id: number & tags.Type<'uint64'>;
-        uom_uom_id: number & tags.Type<'uint64'>;
-        stock_lot_id?: number & tags.Type<'uint64'>;
-        barcode?: string;
-        quantity: number;
+    interface IQuery extends IWarehouseDocument.IListQuery {
+        reason_groups?: string;
+        awaiting_me?: string;
     }
-    interface ICreateStockDestroy {
-        shop_id?: number & tags.Type<'uint64'>;
-        staff_id?: number & tags.Type<'uint64'>;
-        warehouse_id: number & tags.Type<'uint64'>;
-        stock_location_id: number & tags.Type<'uint64'>;
-        code?: string;
-        name: string;
+    interface ISave extends IWarehouseDocument.IVersion {
+        warehouse_id: string;
+        stock_location_id?: string | null;
+        date?: string | null;
+        reason_group: 'quality_rejected' | 'expired' | 'damaged' | 'other';
         reason: string;
-        note?: string;
-        destroyDate: string;
-        lines: ICreateStockDestroyLine[];
-    }
-    interface IUpdateStockDestroy {
-        id: string;
-        name?: string;
-        reason?: string;
-        note?: string;
-        destroyDate?: string;
-    }
-    interface ISubmitStockDestroy {
-        id: string;
-        staff_id?: number & tags.Type<'uint64'>;
-    }
-    interface IApproveStockDestroy {
-        id: string;
-        approver_staff_id?: number & tags.Type<'uint64'>;
-    }
-    interface IRejectStockDestroy {
-        id: string;
-        approver_staff_id?: number & tags.Type<'uint64'>;
-        rejectedReason: string;
-    }
-    interface IExecuteStockDestroy {
-        id: string;
-        staff_id?: number & tags.Type<'uint64'>;
-    }
-    interface IRejectStockDestroyBody {
-        rejectedReason: string;
-    }
-    interface IStockDestroyLineResponse extends BaseResponse {
-        shop_id: number | string | null;
-        product_id: number | string | null;
-        variant_id: number | string | null;
-        uom_uom_id: number | string | null;
-        stock_destroy_id: number | string | null;
-        stock_lot_id?: number | string | null;
-        barcode?: string | null;
-        quantity: number | string;
-        unitCost: number | string;
-        amount: number | string;
-    }
-    interface IStockDestroyResponse extends BaseResponse {
-        shop_id: number | string | null;
-        staff_id: number | string | null;
-        approver_staff_id?: number | string | null;
-        warehouse_id: number | string | null;
-        stock_location_id: number | string | null;
-        stock_picking_id?: number | string | null;
-        code: string;
-        name: string;
-        reason: string;
-        rejectedReason?: string | null;
+        name?: string | null;
         note?: string | null;
-        totalLine: number | string;
-        totalAmount: number | string;
-        state: StockDestroyState;
-        destroyDate: Date | string;
-        approvedAt?: Date | string | null;
-        warehouse?: IWarehouse.IWarehouseResponse | null;
-        location?: IStockLocation.IStockLocationResponse | null;
-        lines?: IStockDestroyLineResponse[];
+        lines: Array<{
+            variant_id: string;
+            quantity: IWarehouseDocument.IAmount;
+            stock_lot_id?: string | null;
+        }>;
+    }
+    interface IRow extends IWarehouseDocument.IHeader {
+        name: string | null;
+        warehouse_id: string;
+        warehouse_name: string;
+        branch_id: string;
+        stock_location_id: string;
+        date: string | null;
+        reason_group: string | null;
+        reason: string | null;
+        note: string | null;
+        total_amount?: string | null;
+        self_approved: boolean | null;
+        submitted_by: string | null;
+        submitted_at: string | null;
+        total_quantity: string;
+    }
+    interface IList extends IWarehouseDocument.IPage {
+        items: IRow[];
+    }
+    interface ILine extends IWarehouseDocument.ILine {
+        line_no: number | null;
+        stock_lot_id: string | null;
+        lot_name: string | null;
+        quantity: string;
+        available_quantity: string;
+        unit_cost?: string | null;
+        amount?: string | null;
+    }
+    interface IAttachment {
+        id: string;
+        kind: 'minutes' | 'photo';
+        file_name: string;
+        mime_type: string;
+        size: number;
+        uploaded_by: string;
+        created_at: string;
+    }
+    interface IAttachmentQuery {
+        kind: 'minutes' | 'photo';
+    }
+    interface IDetail extends IRow, IWarehouseDocument.IContext, IWarehouseDocument.IApproval {
+        location_name: string | null;
+        approver_staff_id: string | null;
+        approved_at: string | null;
+        rejected_reason: string | null;
+        executed_by: string | null;
+        executed_at: string | null;
+        canceled_by: string | null;
+        canceled_at: string | null;
+        reference_code: string | null;
+        reference_id: string | null;
+        is_period_adjustment: boolean | null;
+        late_reason: string | null;
+        under_approval_limit: boolean | null;
+        lines: ILine[];
+        attachments: IAttachment[];
     }
 }

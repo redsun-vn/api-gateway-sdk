@@ -1,6 +1,9 @@
+export * as document_number_rules from "./document_number_rules";
+export * as document_stocks from "./document_stocks";
 export * as goods_receipts from "./goods_receipts";
 export * as group_warehouses from "./group_warehouses";
 export * as report from "./report";
+export * as stock_adjustments from "./stock_adjustments";
 export * as stock_destroys from "./stock_destroys";
 export * as stock_locations from "./stock_locations";
 export * as stock_lots from "./stock_lots";
