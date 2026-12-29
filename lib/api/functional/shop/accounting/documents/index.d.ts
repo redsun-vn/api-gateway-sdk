@@ -1,6 +1,7 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { IAccountingDocumentLookup } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-document-lookup.type";
+export * as stock_posting from "./stock_posting";
 export declare function lookup(connection: IConnection, query: lookup.Query): Promise<lookup.Output>;
 export declare namespace lookup {
     type Query = Resolved<IAccountingDocumentLookup.IQuery>;
