@@ -205,6 +205,8 @@ export declare namespace IAccountingPostingQueue {
         period_code: string | null;
         period_state: string | null;
         voucher_type: string | null;
+        document_type?: string | null;
+        document_id?: string | null;
         can_open_source: boolean;
     }
     export interface IRow extends IBase {

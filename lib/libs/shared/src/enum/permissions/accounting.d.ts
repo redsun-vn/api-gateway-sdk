@@ -118,6 +118,13 @@ export declare enum AccountingPurchaseInvoicePermission {
     REVERSE = "purchase_invoice-reverse",
     CONFIRM_ADJUSTMENT = "purchase_invoice-confirm_adjustment"
 }
+export declare enum AccountingInventoryReconciliationPermission {
+    VIEW = "inventory_reconciliation-view"
+}
+export declare enum AccountingCostPostingPermission {
+    VIEW = "cost_posting-view",
+    RESOLVE_ISSUE = "cost_posting-resolve_issue"
+}
 export declare enum AccountingDebtAssignmentPermission {
     VIEW = "debt_assignment-view",
     UPDATE = "debt_assignment-update"
