@@ -15,6 +15,7 @@ export declare namespace IStockTransfer {
         transfer_date: string;
         expected_date?: string | null;
         note?: string | null;
+        source_receipt_id?: string | null;
         lines: Array<{
             variant_id: string;
             quantity: IWarehouseDocument.IAmount;
@@ -72,5 +73,9 @@ export declare namespace IStockTransfer {
         canceled_at: string | null;
         lines: ILine[];
         discrepancies: IDiscrepancy[];
+        source_receipt?: {
+            id: string;
+            code: string;
+        } | null;
     }
 }

@@ -53,9 +53,20 @@ export declare namespace IWarehouseDocument {
         reason?: string | null;
         created_at: string;
     }
+    interface IMovement {
+        id: string;
+        moved_at: string;
+        variant_id: string;
+        quantity: string;
+        from_location: string | null;
+        to_location: string | null;
+        picking_name: string | null;
+        staff_id: string | null;
+    }
     interface IContext {
         books: IBooks | null;
         history: IHistoryEntry[];
+        movements?: IMovement[];
     }
     interface IApproval {
         approvers: string[];

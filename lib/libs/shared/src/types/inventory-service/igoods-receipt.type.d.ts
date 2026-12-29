@@ -95,6 +95,12 @@ export declare namespace IGoodsReceipt {
         goods_receipt_line_id: string | null;
         document_ref: string | null;
     }
+    export interface ITransfer {
+        id: string;
+        code: string | null;
+        state: string;
+        dest_warehouse_name: string;
+    }
     export interface IDetail extends IRow, IWarehouseDocument.IContext {
         location_name: string | null;
         confirmed_by: string | null;
@@ -107,6 +113,11 @@ export declare namespace IGoodsReceipt {
         late_reason: string | null;
         lines: ILine[];
         charges?: ICharge[];
+        transfers?: ITransfer[];
+        transferred?: Array<{
+            variant_id: string;
+            quantity: string;
+        }>;
     }
     export {};
 }

@@ -1,6 +1,6 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
-import type { IStockAdjustment } from "../../../../../libs/shared/src/types/inventory-service/istock-adjustment.type";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
+import type { IStockAdjustment } from "../../../../../libs/shared/src/types/inventory-service/istock-adjustment.type";
 export * as templates from "./templates";
 export declare function upload(connection: IConnection, { warehouse_id }: upload.Query): Promise<upload.Output>;
 export declare namespace upload {
