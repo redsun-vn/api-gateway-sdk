@@ -169,6 +169,18 @@ export declare namespace IAccountingDashboard {
             debts: number;
         }> | null;
     }
+    export interface IStock extends IBlock {
+        status: string;
+        has_pending: boolean;
+        ledger_value: string;
+        stock_value: string;
+        difference: string;
+        previous_value: string | null;
+        documents: number;
+        unofficial: boolean;
+        as_of: string;
+        legal_entity_ids: string[];
+    }
     export interface ICounted {
         count: number;
         amount: string;
@@ -197,6 +209,7 @@ export declare namespace IAccountingDashboard {
             payable: IDebtSide | null;
         } | null;
         daily_report?: IDailyReport | null;
+        stock?: IStock | null;
         viewpoint: string;
         viewpoints: string[];
         work: IWork;

@@ -1,7 +1,19 @@
 import { IAccounting } from './accounting-common.type';
 export declare namespace IAccountingStockPosting {
+    type IDocumentType = 'goods_receipt' | 'stock_transfer' | 'stocktake' | 'stock_adjustment' | 'stock_destroy';
+    type IStateCode = 'books_off' | 'pending' | 'waiting' | 'posted' | 'not_recorded';
+    interface IManyQuery extends IAccounting.IScopeQuery {
+        document_type: IDocumentType;
+        documents: string;
+    }
+    interface IStates {
+        rows: Array<{
+            id: string;
+            state: IStateCode;
+        }>;
+    }
     interface IQuery extends IAccounting.IScopeQuery {
-        document_type: 'goods_receipt' | 'stock_transfer' | 'stocktake' | 'stock_adjustment' | 'stock_destroy';
+        document_type: IDocumentType;
         document_id: string;
         branch_id: string;
     }
@@ -19,7 +31,7 @@ export declare namespace IAccountingStockPosting {
         reason_name: string;
     }
     interface IState {
-        state: 'books_off' | 'pending' | 'waiting' | 'posted' | 'not_recorded';
+        state: IStateCode;
         is_trial: boolean;
         ledger_start_date: string | null;
         entries: IEntry[];

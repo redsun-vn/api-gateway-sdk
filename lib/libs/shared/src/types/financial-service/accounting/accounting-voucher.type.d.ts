@@ -110,7 +110,7 @@ export declare namespace IAccountingVoucher {
         changed_fields: string[];
     }
     interface IDifference {
-        place: 'header' | 'line' | 'debt_line' | 'attachment';
+        place: 'header' | 'line' | 'debt_line' | 'invoice_line' | 'attachment';
         kind: 'changed' | 'added' | 'removed';
         ref: string;
         before: any;

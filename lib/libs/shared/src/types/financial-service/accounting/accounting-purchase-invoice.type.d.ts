@@ -181,6 +181,29 @@ export declare namespace IAccountingPurchaseInvoice {
             total: string;
         }>;
         blocked: string | null;
+        journal_entries?: IBookedEntry[];
+    }
+    export interface IBookedEntry {
+        id: string;
+        entry_no: string;
+        posting_date: string;
+        business_type: string;
+        description: string | null;
+        reverses_entry_id: string | null;
+        amount_hidden: boolean;
+        total: string | null;
+        lines: Array<{
+            ledger_account_id: string;
+            account_code?: string;
+            account_name?: string;
+            partner_uuid: string | null;
+            description: string | null;
+            branch_id: string | null;
+            department_id: string | null;
+            debit: string | null;
+            credit: string | null;
+            amount_hidden: boolean;
+        }>;
     }
     export interface IDetail extends IAccountingVoucher.IDetail {
         invoice: IInvoice;
@@ -195,6 +218,7 @@ export declare namespace IAccountingPurchaseInvoice {
         original_voucher_id?: string;
         number?: string;
         invoice_date?: string;
+        posting_date?: string;
         search?: string;
         receipt_id?: string;
     }
@@ -254,6 +278,7 @@ export declare namespace IAccountingPurchaseInvoice {
             status: string;
         } | null;
         same_day_total: string;
+        cash_tax_limit?: string | null;
     }
     export interface IMatchReceipts {
         content_version?: number;

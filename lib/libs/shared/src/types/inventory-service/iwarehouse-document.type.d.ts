@@ -12,6 +12,7 @@ export declare namespace IWarehouseDocument {
         from?: string;
         to?: string;
         mine?: string;
+        posting_state?: 'waiting' | 'posted' | 'not_recorded';
         search?: string;
         sort?: string;
         order?: 'asc' | 'desc';
