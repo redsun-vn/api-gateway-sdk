@@ -1,6 +1,6 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
-import type { IGoodsReceipt } from "../../../../../../libs/shared/src/types/inventory-service/igoods-receipt.type";
 import type { IResponse } from "../../../../../../libs/shared/src/types/common.type";
+import type { IGoodsReceipt } from "../../../../../../libs/shared/src/types/inventory-service/igoods-receipt.type";
 export declare function receive(connection: IConnection, id: string, data: receive.Input): Promise<receive.Output>;
 export declare namespace receive {
     type Input = Resolved<IGoodsReceipt.IReceive>;

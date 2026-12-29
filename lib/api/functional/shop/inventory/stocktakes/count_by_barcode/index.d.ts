@@ -1,6 +1,6 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
-import type { IStocktake } from "../../../../../../libs/shared/src/types/inventory-service/istocktake.type";
 import type { IResponse } from "../../../../../../libs/shared/src/types/common.type";
+import type { IStocktake } from "../../../../../../libs/shared/src/types/inventory-service/istocktake.type";
 export declare function countByBarcode(connection: IConnection, id: string, data: countByBarcode.Input): Promise<countByBarcode.Output>;
 export declare namespace countByBarcode {
     type Input = Resolved<IStocktake.ICountByBarcode>;
