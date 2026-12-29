@@ -1,79 +1,112 @@
-import { tags } from 'typia';
-import { BaseResponse } from '../common.type';
-import { GoodsReceiptState } from '../../enum/inventory.state';
-import { IWarehouse } from './iwarehouse.type';
-import { IStockLocation } from './istock-location.type';
+import { IWarehouseDocument } from './iwarehouse-document.type';
 export declare namespace IGoodsReceipt {
-    interface ICreateGoodsReceiptLine {
-        product_id: number & tags.Type<'uint64'>;
-        variant_id: number & tags.Type<'uint64'>;
-        uom_uom_id: number & tags.Type<'uint64'>;
-        stock_lot_id?: number & tags.Type<'uint64'>;
-        barcode?: string;
-        quantity: number;
-        unitCost: number;
-        expiryDate?: string;
+    type IAmount = IWarehouseDocument.IAmount;
+    export interface IQuery extends IWarehouseDocument.IListQuery {
+        supplier_id?: string;
+        awaiting_price?: string;
+        short?: string;
     }
-    interface ICreateGoodsReceipt {
-        shop_id?: number & tags.Type<'uint64'>;
-        staff_id?: number & tags.Type<'uint64'>;
-        supplier_id?: number & tags.Type<'uint64'>;
-        warehouse_id: number & tags.Type<'uint64'>;
-        stock_location_id: number & tags.Type<'uint64'>;
-        code?: string;
-        name: string;
-        supplierInvoiceNo?: string;
-        note?: string;
-        receiptDate: string;
-        lines: ICreateGoodsReceiptLine[];
-    }
-    interface IUpdateGoodsReceipt {
-        id: string;
-        name?: string;
-        supplier_id?: number & tags.Type<'uint64'>;
-        supplierInvoiceNo?: string;
-        note?: string;
-        receiptDate?: string;
-    }
-    interface IReceiveLine {
-        id: string;
-        receivedQuantity: number;
-    }
-    interface IReceiveGoodsReceipt {
-        id: string;
-        staff_id?: number & tags.Type<'uint64'>;
-        lines: IReceiveLine[];
-    }
-    interface IGoodsReceiptLineResponse extends BaseResponse {
-        shop_id: number | string | null;
-        product_id: number | string | null;
-        variant_id: number | string | null;
-        uom_uom_id: number | string | null;
-        goods_receipt_id: number | string | null;
-        stock_lot_id?: number | string | null;
-        barcode?: string | null;
-        quantity: number | string;
-        receivedQuantity: number | string;
-        unitCost: number | string;
-        amount: number | string;
-    }
-    interface IGoodsReceiptResponse extends BaseResponse {
-        shop_id: number | string | null;
-        staff_id: number | string | null;
-        supplier_id?: number | string | null;
-        warehouse_id: number | string | null;
-        stock_location_id: number | string | null;
-        stock_picking_id?: number | string | null;
-        code: string;
-        name: string;
-        supplierInvoiceNo?: string | null;
+    export interface ICreate {
+        supplier_id: string;
+        supplier_name?: string | null;
+        warehouse_id: string;
+        stock_location_id?: string | null;
+        receipt_date: string;
+        supplier_invoice_no?: string | null;
         note?: string | null;
-        totalLine: number | string;
-        totalAmount: number | string;
-        state: GoodsReceiptState;
-        receiptDate: Date | string;
-        warehouse?: IWarehouse.IWarehouseResponse | null;
-        location?: IStockLocation.IStockLocationResponse | null;
-        lines?: IGoodsReceiptLineResponse[];
+        lines: Array<{
+            variant_id: string;
+            quantity: IAmount;
+            unit_cost?: IAmount | null;
+            expiry_date?: string | null;
+        }>;
     }
+    export interface IUpdate extends IWarehouseDocument.IReason {
+        prices_only?: boolean;
+        supplier_id?: string;
+        supplier_name?: string | null;
+        warehouse_id?: string;
+        stock_location_id?: string | null;
+        receipt_date?: string;
+        supplier_invoice_no?: string | null;
+        note?: string | null;
+        lines: Array<{
+            id?: string;
+            variant_id?: string;
+            quantity?: IAmount;
+            unit_cost?: IAmount | null;
+            expiry_date?: string | null;
+        }>;
+    }
+    export interface IReceive extends IWarehouseDocument.ILateReason {
+        lines?: Array<{
+            id: string;
+            received_quantity: IAmount;
+            expiry_date?: string | null;
+        }>;
+    }
+    export interface IChargeInput {
+        charge_kind: 'freight' | 'handling' | 'duty' | 'other';
+        partner_id?: string | null;
+        partner_name?: string | null;
+        amount: IAmount;
+        allocation_basis: 'goodsValue' | 'baseQuantity' | 'singleLine';
+        goods_receipt_line_id?: string | null;
+        document_ref?: string | null;
+    }
+    export interface ISaveCharges extends IWarehouseDocument.IVersion {
+        charges: IChargeInput[];
+    }
+    export interface IRow extends IWarehouseDocument.IHeader {
+        supplier_id: string | null;
+        supplier_name: string | null;
+        supplier_invoice_no: string | null;
+        warehouse_id: string;
+        warehouse_name: string;
+        branch_id: string;
+        stock_location_id: string;
+        receipt_date: string | null;
+        note: string | null;
+        total_amount?: string | null;
+        unpriced_lines: number;
+        is_short: boolean;
+        total_quantity: string;
+    }
+    export interface IList extends IWarehouseDocument.IPage {
+        items: IRow[];
+    }
+    export interface ILine extends IWarehouseDocument.ILine {
+        quantity: string;
+        received_quantity: string | null;
+        unit_cost?: string | null;
+        landed_unit_cost?: string | null;
+        amount?: string | null;
+        average_cost?: string | null;
+        expiry_date: string | null;
+        stock_lot_id: string | null;
+    }
+    export interface ICharge {
+        id: string;
+        charge_kind: string;
+        partner_id: string | null;
+        partner_name: string | null;
+        amount: string;
+        allocation_basis: string;
+        goods_receipt_line_id: string | null;
+        document_ref: string | null;
+    }
+    export interface IDetail extends IRow, IWarehouseDocument.IContext {
+        location_name: string | null;
+        confirmed_by: string | null;
+        confirmed_at: string | null;
+        received_by: string | null;
+        received_at: string | null;
+        canceled_by: string | null;
+        canceled_at: string | null;
+        is_period_adjustment: boolean | null;
+        late_reason: string | null;
+        lines: ILine[];
+        charges?: ICharge[];
+    }
+    export {};
 }

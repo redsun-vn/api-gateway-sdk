@@ -74,6 +74,7 @@ export * as staffs from "./staffs";
 export * as subscriptions from "./subscriptions";
 export * as system_pricebook from "./system_pricebook";
 export * as inventory from "./inventory";
+export * as manufacturing from "./manufacturing";
 export * as omnichannel_configs from "./omnichannel_configs";
 export * as omnichannel from "./omnichannel";
 export * as activity from "./activity";
