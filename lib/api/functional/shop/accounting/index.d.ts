@@ -33,5 +33,6 @@ export * as period_reopen_requests from "./period_reopen_requests";
 export * as periods from "./periods";
 export * as posting_queue from "./posting_queue";
 export * as posting_rules from "./posting_rules";
+export * as purchase_invoices from "./purchase_invoices";
 export * as reclassification_vouchers from "./reclassification_vouchers";
 export * as trial_balance from "./trial_balance";

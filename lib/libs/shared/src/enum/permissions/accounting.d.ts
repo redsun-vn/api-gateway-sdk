@@ -109,6 +109,15 @@ export declare enum AccountingDebtSettlementPermission {
     APPROVE = "debt_settlement-approve",
     REVERSE = "debt_settlement-reverse"
 }
+export declare enum AccountingPurchaseInvoicePermission {
+    VIEW = "purchase_invoice-view",
+    CREATE = "purchase_invoice-create",
+    UPDATE = "purchase_invoice-update",
+    DELETE = "purchase_invoice-delete",
+    APPROVE = "purchase_invoice-approve",
+    REVERSE = "purchase_invoice-reverse",
+    CONFIRM_ADJUSTMENT = "purchase_invoice-confirm_adjustment"
+}
 export declare enum AccountingDebtAssignmentPermission {
     VIEW = "debt_assignment-view",
     UPDATE = "debt_assignment-update"

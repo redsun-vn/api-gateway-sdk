@@ -20,6 +20,7 @@ export * from './accounting-open-item.type';
 export * from './accounting-period.type';
 export * from './accounting-posting-queue.type';
 export * from './accounting-posting-rule.type';
+export * from './accounting-purchase-invoice.type';
 export * from './accounting-setup.type';
 export * from './accounting-voucher.type';
 export * from './accounting-voucher-correction.type';
