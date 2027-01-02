@@ -26,6 +26,9 @@ export declare namespace IDebt {
         payment_note?: string;
         description?: string;
         item_kind?: 'trade' | 'other';
+        currency?: string | null;
+        foreign_amount?: string | null;
+        exchange_rate?: string | null;
     }
     interface IUpdate extends Omit<Partial<ICreate>, 'created_by_uuid' | 'branch_id' | 'amount' | 'debt_date' | 'item_kind'> {
         updated_by_uuid?: string & tags.Format<'uuid'>;

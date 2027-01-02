@@ -1,7 +1,28 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
-import type { IQuery, IResponse, IResponsePagination } from "../../../../libs/shared/src/types/common.type";
+import type { IResponse, IQuery, IResponsePagination } from "../../../../libs/shared/src/types/common.type";
+import type { IPaymentOpen } from "../../../../libs/shared/src/types/payment-service/ipayment-open.type";
 import type { IPayment } from "../../../../libs/shared/src/types/payment-service/ipayment.type";
 export * as code from "./code";
+export * as waiting_money from "./waiting_money";
+export declare function open(connection: IConnection, data: open.Input): Promise<open.Output>;
+export declare namespace open {
+    type Input = Resolved<IPaymentOpen.IRequest>;
+    type Output = Primitive<IResponse<IPaymentOpen.IOpened>>;
+    const METADATA: {
+        readonly method: "POST";
+        readonly path: "/shop/payments/open";
+        readonly request: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 201;
+    };
+    const path: () => string;
+}
 export declare function findAll(connection: IConnection, query: findAll.Query): Promise<findAll.Output>;
 export declare namespace findAll {
     type Query = Resolved<IQuery>;

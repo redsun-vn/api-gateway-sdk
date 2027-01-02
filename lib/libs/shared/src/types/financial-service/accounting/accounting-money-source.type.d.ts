@@ -5,6 +5,8 @@ export declare namespace IAccountingMoneySource {
         kind?: string;
         branch_id?: string;
         status?: string;
+        keeper?: string;
+        ledger_account_id?: string;
     }
     interface IOptionQuery extends IAccounting.IScopeQuery {
         branch_id?: string;
@@ -18,6 +20,7 @@ export declare namespace IAccountingMoneySource {
         branch_id: string | null;
         is_till: boolean;
         active: boolean;
+        currency?: string;
         keeper_ids: string[];
         kept_by_me: boolean;
     }
@@ -30,6 +33,8 @@ export declare namespace IAccountingMoneySource {
         till_register_id?: string | null;
         bank_account_id?: string | null;
         unlinked_account_number?: string | null;
+        bank_name?: string | null;
+        currency?: string | null;
         ledger_account_id?: string | null;
         description?: string | null;
         active?: boolean;
@@ -70,6 +75,8 @@ export declare namespace IAccountingMoneySource {
         account_code: string | null;
         account_name: string | null;
         currency: string;
+        bank_name?: string | null;
+        foreign_balance?: string | null;
         description: string | null;
         active: boolean;
         row_version: number;

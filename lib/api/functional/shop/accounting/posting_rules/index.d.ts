@@ -53,8 +53,8 @@ export declare namespace $export {
 export declare function propose(connection: IConnection, id: string, query: propose.Query, data: propose.Input): Promise<propose.Output>;
 export declare namespace propose {
     type Query = Resolved<IAccounting.IScopeQuery>;
-    type Input = Resolved<IAccountingPostingRule.IPropose>;
-    type Output = Primitive<IResponse<IAccountingPostingRule.IProposed>>;
+    type Input = Resolved<IAccountingPostingRule.IPropose | IAccountingPostingRule.IPropagate>;
+    type Output = Primitive<IResponse<IAccountingPostingRule.IProposed | IAccounting.ICreated>>;
     const METADATA: {
         readonly method: "PUT";
         readonly path: "/shop/accounting/posting-rules/:id";

@@ -79,13 +79,16 @@ export declare namespace ISalaryCalculation {
         amount: number | string;
         taxable: boolean;
     }
+    interface IRevokeApproval {
+        reason?: string;
+    }
     interface IPayment {
-        id: number;
+        id?: number;
         payment_date: string;
         payment_method?: string | null;
         payment_reference?: string | null;
         notes?: string | null;
-        updated_by_id: string;
+        updated_by_id?: string;
     }
     interface IIncomeTax {
         taxable_income: number | string;
@@ -200,6 +203,8 @@ export declare namespace ISalaryCalculation {
         code?: string | null;
         start_date?: string | null;
         end_date?: string | null;
+        payment_voucher_state?: string | null;
+        payment_voucher_no?: string | null;
     }
     interface ISalaryDetails {
         base_salary: number | string;

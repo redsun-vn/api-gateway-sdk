@@ -1,5 +1,8 @@
+import { IAccountingApprovalLevel } from './accounting-approval-level.type';
 import { IAccounting } from './accounting-common.type';
 import { IAccountingOpenItem } from './accounting-open-item.type';
+import { IAccountingPayrollPayment } from './accounting-payroll-payment.type';
+import { IAccountingPrepaidExpense } from './accounting-prepaid-expense.type';
 import { IAccountingVoucherCorrection } from './accounting-voucher-correction.type';
 import { IAccountingVoucher } from './accounting-voucher.type';
 export declare namespace IAccountingCashVoucher {
@@ -30,12 +33,15 @@ export declare namespace IAccountingCashVoucher {
     interface ILineCreate {
         category_card_id?: string | null;
         amount?: string | null;
+        foreign_amount?: string | null;
         description?: string | null;
         department_id?: string | null;
         instrument_term?: string | null;
         obligations?: IObligationPart[];
         fixed_asset_id?: string | null;
+        sales_invoice_id?: string | null;
         related_voucher_id?: string | null;
+        dimensions?: Record<string, string>;
     }
     interface ICreate {
         type: 'receipt' | 'payment';
@@ -51,6 +57,8 @@ export declare namespace IAccountingCashVoucher {
         name?: string | null;
         note?: string | null;
         voucher_no?: string;
+        currency?: string | null;
+        exchange_rate?: string | null;
         lines: ILineCreate[];
         debt_lines?: IAccountingOpenItem.ILineCreate[];
         refund_unlisted?: boolean;
@@ -67,6 +75,7 @@ export declare namespace IAccountingCashVoucher {
         document_status: string;
         posting_state: string;
         content_version: number;
+        next_approval?: IAccountingApprovalLevel.INext | null;
     }
     interface ISubmitted extends IAccounting.IApprovers {
         status: string;
@@ -112,6 +121,8 @@ export declare namespace IAccountingCashVoucher {
         line_count: number;
         amount: string;
         currency: string;
+        foreign_amount?: string | null;
+        exchange_rate?: string | null;
         document_status: string;
         posting_state: string;
         data_origin: string;
@@ -128,11 +139,14 @@ export declare namespace IAccountingCashVoucher {
         reject_reason: string | null;
         not_posted: boolean;
         approval_reason: string | null;
+        payroll_view?: string | null;
     }
     interface IList extends IAccounting.IPage {
         rows: IRow[];
         amount: string;
         counts: Record<string, number>;
+        payroll_groups?: IAccountingPayrollPayment.IGroup[];
+        payroll_viewers?: string[];
     }
     interface ILine {
         category_card_id: string | null;
@@ -140,12 +154,18 @@ export declare namespace IAccountingCashVoucher {
         category_purpose: string | null;
         description: string | null;
         amount: string;
+        foreign_amount?: string | null;
         department_id: string | null;
         instrument_term: string | null;
         obligations?: IObligationPart[];
         fixed_asset_id: string | null;
+        fixed_asset_code?: string | null;
+        fixed_asset_name?: string | null;
+        sales_invoice_id?: string | null;
+        sales_invoice_no?: string | null;
         related_voucher_id: string | null;
         related_voucher_no: string | null;
+        dimensions?: Record<string, any> | null;
     }
     interface IEarlier {
         id: string;
@@ -165,6 +185,45 @@ export declare namespace IAccountingCashVoucher {
         kind: 'order' | 'deposit';
         id: string;
         code: string | null;
+    }
+    interface IStatementLine {
+        id: string;
+        statement_id: string;
+        reference: string | null;
+        transaction_date: string;
+        imported_by: string;
+        made_from_line: boolean;
+        imported_by_me: boolean;
+    }
+    interface IReducedAllocation {
+        debts: Array<{
+            debt_id: string;
+            item_no: string | null;
+            available: string;
+            allocated: string;
+        }>;
+        applied: string;
+        excess: string;
+    }
+    interface ICashTaxLoss {
+        voucher_id: string | null;
+        invoice_id: string;
+        invoice_no: string;
+        invoice_date: string;
+        supplier_name: string | null;
+        total: string;
+        tax: string;
+        same_day_total: string;
+        limit: string;
+    }
+    interface IMovedAllocation {
+        invoice_id: string;
+        invoice_no: string;
+        moved_to: {
+            id: string;
+            number: string;
+        } | null;
+        prepaid: string;
     }
     interface IDetail {
         id: string;
@@ -197,8 +256,11 @@ export declare namespace IAccountingCashVoucher {
         partner_id: string | null;
         partner_uuid: string | null;
         partner_name: string | null;
-        amount: string;
+        amount: string | null;
         currency: string;
+        foreign_amount?: string | null;
+        exchange_rate?: string | null;
+        exchange_difference?: string | null;
         document_status: string;
         status: string;
         posting_state: string;
@@ -249,6 +311,13 @@ export declare namespace IAccountingCashVoucher {
         not_accepted_at?: string | null;
         not_accept_reason?: string | null;
         source_document?: ISourceDocument | null;
+        source_invoice?: {
+            id: string;
+            number: string;
+            created_by: string | null;
+        } | null;
+        moved_allocations?: IMovedAllocation[];
+        cash_tax_losses?: ICashTaxLoss[];
         shift_ref?: string | null;
         refund_unlisted?: boolean;
         debt_lines?: IAccountingOpenItem.INamedLine[];
@@ -267,6 +336,7 @@ export declare namespace IAccountingCashVoucher {
             content_version: number;
         } | null;
         used_by: string[];
+        prepaid_cards?: IAccountingPrepaidExpense.ISourceCard[];
         waiting_row: {
             id: string;
             reason_code: string;
@@ -274,10 +344,16 @@ export declare namespace IAccountingCashVoucher {
         } | null;
         lines: ILine[];
         attachments: IAccounting.IAttachment[];
+        attachment_count?: number;
+        payroll?: IAccountingPayrollPayment.IPayment | null;
+        payroll_view?: string | null;
+        payroll_viewers?: string[];
         confirmers: {
             allowed: string[];
             keepers: string[];
         } | null;
+        statement_line?: IStatementLine | null;
+        reduced_allocation?: IReducedAllocation | null;
         replacement_diff: IAccountingVoucher.IReplacementDifferences | null;
         requests: IRequest[];
         history: IAccountingVoucher.IHistoryRow[];
@@ -292,6 +368,7 @@ export declare namespace IAccountingCashVoucher {
         voucher_id?: string;
         posting_date?: string;
         amount?: string;
+        currency?: string;
         money_source_id?: string;
         partner_group?: string;
         partner_id?: string;
@@ -299,6 +376,8 @@ export declare namespace IAccountingCashVoucher {
         partner_name?: string;
         purpose?: string;
         obligation_purposes?: string;
+        paid_debt_ids?: string;
+        paid_by_voucher_ids?: string;
     }
     interface IOpenItem extends IAccountingOpenItem.IItem {
         early_discount?: string | null;
@@ -317,7 +396,7 @@ export declare namespace IAccountingCashVoucher {
             reason: string | null;
             threshold: string | null;
             window_days: number | null;
-            total: string;
+            total: string | null;
             earlier: IEarlier[];
         };
         refundable: Array<{
@@ -331,7 +410,11 @@ export declare namespace IAccountingCashVoucher {
             destination_source_id?: string | null;
         }>;
         source_balance: string | null;
+        source_foreign_balance?: string | null;
+        source_book_rate?: string | null;
         open_items?: IOpenItem[];
+        other_currencies?: string[];
         obligations?: IObligation[];
+        cash_tax_losses?: ICashTaxLoss[];
     }
 }

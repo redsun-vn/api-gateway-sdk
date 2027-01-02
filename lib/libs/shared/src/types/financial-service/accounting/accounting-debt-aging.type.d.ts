@@ -80,6 +80,8 @@ export declare namespace IAccountingDebtAging {
         days_overdue: number;
         paid: string;
         remaining: string;
+        currency?: string | null;
+        foreign_remaining?: string | null;
         source: string | null;
         source_id: string | null;
         voucher_kind: string | null;

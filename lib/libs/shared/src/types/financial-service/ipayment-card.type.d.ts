@@ -1,5 +1,5 @@
 import { tags } from 'typia';
-import { BaseResponse } from '../common.type';
+import { BaseResponse, IResponsePagination } from '../common.type';
 import { CARD_TYPE, DATA_ORIGIN, PAYMENT_CARD_STATUS } from '../../enum';
 export declare namespace IPaymentCard {
     interface ICreate {
@@ -62,5 +62,8 @@ export declare namespace IPaymentCard {
         quarter?: number;
         year?: number;
         date?: string;
+    }
+    interface IReportPage extends IResponsePagination<IResponseReport> {
+        isPayrollHidden?: boolean;
     }
 }

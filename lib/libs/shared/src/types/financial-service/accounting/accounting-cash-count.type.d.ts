@@ -25,6 +25,18 @@ export declare namespace IAccountingCashCount {
         recommendation?: string | null;
         expected_amount?: string;
     }
+    export interface IForeign {
+        currency: string;
+        rate: string | null;
+        opening: string;
+        money_in: string;
+        money_out: string;
+        book_balance: string;
+        not_posted_amount: string;
+        expected_amount: string;
+        counted_amount?: string;
+        difference?: string;
+    }
     export interface IMoment {
         period_code: string;
         opening: string | null;
@@ -37,8 +49,10 @@ export declare namespace IAccountingCashCount {
             source_kind: string;
             source_id: string;
             amount: string | null;
+            foreign_amount?: string | null;
         }>;
         not_posted: IAccountingMoneyBook.IWaiting;
+        foreign?: IForeign;
     }
     interface IExpected {
         counted_at: string;
@@ -50,6 +64,7 @@ export declare namespace IAccountingCashCount {
     }
     export interface IFigures extends IExpected {
         source: IAccountingMoneyBook.ISource;
+        denominations?: string[];
         is_alone: boolean;
     }
     export interface ISettlement {
@@ -71,6 +86,11 @@ export declare namespace IAccountingCashCount {
         counted_at: string;
         counted_amount: string;
         difference: string;
+        foreign?: {
+            currency: string;
+            counted_amount: string;
+            difference: string;
+        };
         created_by: string | null;
         queue: ISettlement | null;
     }
@@ -119,6 +139,8 @@ export declare namespace IAccountingCashCount {
             branch_id: string | null;
             category_card_id: string | null;
             amount: string;
+            currency?: string;
+            foreign_amount?: string;
             description: string;
         } | null;
     }

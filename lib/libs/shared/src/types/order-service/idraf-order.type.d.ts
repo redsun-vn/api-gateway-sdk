@@ -26,6 +26,7 @@ export declare namespace IDrafOrder {
         description?: string;
         tags?: string;
         discountOrder?: number;
+        price_calculation_version?: 1 | 2;
         shippingTotal?: number;
         status: DrafOrderStatus;
         completedAt?: (string & tags.Format<'date-time'>) | null;
@@ -78,6 +79,9 @@ export declare namespace IDrafOrder {
         subTotal?: string | number;
         taxTotal?: string | number;
         discountOrder?: string | number;
+        price_calculation_version?: number | string;
+        shipping_tax_total?: number | string;
+        included_tax_total?: number | string;
         discountTotal?: string | number;
         shippingTotal?: string | number;
         totalWeight?: string | number;
@@ -123,5 +127,6 @@ export declare namespace IDrafOrder {
     interface ICompleteCart {
         customer?: ICheckoutCustomer;
         attribution?: ICartAttribution;
+        paymentGatewayName?: string & tags.MaxLength<255>;
     }
 }

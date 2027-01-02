@@ -1,10 +1,32 @@
 import { IAccounting } from './accounting-common.type';
 import { IAccountingChart } from './accounting-chart.type';
+import { IAccountingDashboard } from './accounting-dashboard.type';
 import { IAccountingPostingQueue } from './accounting-posting-queue.type';
 export declare namespace IAccountingSetup {
     interface ISettings {
         flags?: Record<string, boolean>;
         accounts?: Record<string, string>;
+        days?: {
+            invoice_wait?: number;
+            transfer_wait?: number;
+        };
+        tax_authority_code?: string;
+        statement?: IStatementSave;
+    }
+    interface IStatementSave {
+        template?: string;
+        is_outsourced?: boolean;
+        preparer_name?: string;
+        chief_accountant_name?: string;
+        legal_representative_name?: string;
+        accounting_service_name?: string;
+        accounting_service_certificate?: string;
+    }
+    interface IStatement extends Required<IStatementSave> {
+        forms: Array<{
+            template: string;
+            form_code: string;
+        }>;
     }
     interface ISetup {
         legal_entity_id: string;
@@ -29,6 +51,43 @@ export declare namespace IAccountingSetup {
         fiscal_year_start_day?: number;
         ledger_start_date: string;
         settings?: ISettings;
+        union_fee?: IUnionFeeSave;
+        statement?: IStatementSave;
+        purchase_payable_source?: IPayableSourceSave;
+    }
+    type IPayableSourceCode = 'finance_purchase_invoice' | 'ops_payable_handover';
+    interface IPayableSourceSave {
+        source: IPayableSourceCode;
+        effective_from: string;
+    }
+    interface IPayableSourceChange extends IPayableSourceSave {
+        id: string;
+        changed_by: string;
+        changed_at: string;
+    }
+    interface IPayableSource {
+        source: IPayableSourceCode;
+        effective_from: string | null;
+        upcoming: IPayableSourceSave | null;
+        start_dates: string[];
+        history: IPayableSourceChange[];
+    }
+    interface IUnionFeeSave {
+        enabled: boolean;
+        rate: string;
+        effective_from: string;
+    }
+    interface IUnionFeeChange extends IUnionFeeSave {
+        id: string;
+        changed_by: string;
+        changed_at: string;
+    }
+    interface IUnionFee {
+        enabled: boolean;
+        rate: string;
+        effective_from: string | null;
+        rule_switched_off: boolean;
+        history: IUnionFeeChange[];
     }
     interface IDetail {
         setup: ISetup | null;
@@ -48,6 +107,21 @@ export declare namespace IAccountingSetup {
             backfill_finished_at: string | null;
         }>;
         queue_source_scopes: IAccountingPostingQueue.ISourceScope[];
+        tax_code_mismatches?: Array<{
+            config_id: string;
+            branch_id: string | null;
+            branch_name: string | null;
+            company_tax_code: string;
+            legal_entity_tax_code: string;
+        }>;
+        union_fee?: IUnionFee | null;
+        statement?: IStatement | null;
+        purchase_payable_source?: IPayableSource | null;
+        choice_locks?: {
+            regime: string | null;
+            fiscal_year: string | null;
+            ledger_start: string | null;
+        } | null;
     }
     interface IBalanceCheck {
         id: string;
@@ -99,6 +173,7 @@ export declare namespace IAccountingSetup {
         ledger_state: string;
         ledger_start_date: string | null;
         missing: string[];
+        conditions?: IAccountingDashboard.ICondition[];
         official_request: ({
             id: string;
             requested_by: string;
@@ -108,6 +183,19 @@ export declare namespace IAccountingSetup {
         last_balance_check: (IBalanceCheck & {
             requested_by: string | null;
         }) | null;
+    }
+    interface IUnpostedQuery extends IAccounting.IPageQuery {
+        type?: string;
+    }
+    interface IUnposted {
+        id: string;
+        type: string;
+        no: string | null;
+        day: string | null;
+        side: string | null;
+    }
+    interface IUnpostedList extends IAccounting.IPage {
+        rows: IUnposted[];
     }
     interface IDutyRule {
         code: string;

@@ -1,3 +1,4 @@
+import { IAccounting } from './accounting-common.type';
 export declare namespace IAccountingOpenItem {
     interface IPartner {
         name: string | null;
@@ -10,8 +11,9 @@ export declare namespace IAccountingOpenItem {
         instalment_id?: string | null;
         advance_id?: string | null;
         amount: string;
+        foreign_amount?: string | null;
     }
-    interface INamedLine {
+    interface INamedLine extends IAccounting.IForeign {
         debt_id: string | null;
         instalment_id: string | null;
         advance_id: string | null;
@@ -49,5 +51,12 @@ export declare namespace IAccountingOpenItem {
         held: string;
         held_by: string[];
         available: string;
+        currency?: string | null;
+        exchange_rate?: string | null;
+        foreign_amount?: string | null;
+        foreign_used?: string | null;
+        foreign_remaining?: string | null;
+        foreign_held?: string | null;
+        foreign_available?: string | null;
     }
 }

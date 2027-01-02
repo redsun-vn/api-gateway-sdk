@@ -36,11 +36,17 @@ export declare namespace IAccountingDebtSettlement {
         order_only: boolean;
         locked: string | null;
     }
-    interface IDebtLine extends IAccountingOpenItem.INamedLine, Partial<Pick<IItem, 'side' | 'kind' | 'branch_id' | 'used' | 'remaining' | 'held' | 'held_by' | 'available' | 'posting_state' | 'source_kind' | 'source_id' | 'deposit_id' | 'order_id' | 'order_code' | 'deposit_code' | 'order_only' | 'locked'>> {
+    interface IDebtLine extends IAccountingOpenItem.INamedLine, Partial<Pick<IItem, 'side' | 'kind' | 'branch_id' | 'used' | 'remaining' | 'held' | 'held_by' | 'available' | 'posting_state' | 'source_kind' | 'source_id' | 'deposit_id' | 'order_id' | 'order_code' | 'deposit_code' | 'order_only' | 'locked' | 'foreign_used' | 'foreign_remaining' | 'foreign_held' | 'foreign_available'>> {
         place: string;
+    }
+    interface IPartnerEdit {
+        edited_at: string;
+        edited_by: string;
+        partner_id: string | null;
     }
     interface IDetail extends IAccountingVoucher.IDetail {
         debt_lines: IDebtLine[];
+        partner_edit?: IPartnerEdit | null;
     }
     interface IPrint {
         header: IAccounting.IExportHeader;
@@ -69,6 +75,9 @@ export declare namespace IAccountingDebtSettlement {
     interface IPreview {
         total: string;
         lines: Array<IAccounting.IMoney & {
+            currency?: string | null;
+            foreign_amount?: string | null;
+            exchange_rate?: string | null;
             ledger_account_id: string;
             account_code: string | null;
             account_name: string | null;

@@ -14,6 +14,7 @@ export declare namespace IFinancialReport {
         operatingExpenses: IOperatingExpensesSection;
         netProfit: IProfitMetric;
         period: IPeriodInfo;
+        isPayrollHidden?: boolean;
     }
     interface IRevenueSection {
         total: number;
@@ -45,12 +46,20 @@ export declare namespace IFinancialReport {
         financingActivities: ICashFlowSection;
         unclassifiedActivities?: ICashFlowSection;
         netCashChange: number;
+        cashIn?: number;
+        cashOut?: number;
         openingBalance: number | null;
         closingBalance: number | null;
+        noBalanceReason?: 'books_off' | 'before_books' | 'no_fund' | 'partner';
+        transferredBalance?: number;
+        otherBalanceChange?: number;
         period: IPeriodInfo;
+        isPayrollHidden?: boolean;
     }
     interface ICashFlowSection {
         total: number;
+        cashIn?: number;
+        cashOut?: number;
         items: ILineItem[];
     }
     interface ILineItem {
@@ -58,6 +67,10 @@ export declare namespace IFinancialReport {
         amount: number;
         categoryId?: number;
         percentage?: number;
+        cashFlowLine?: string | null;
+        cashFlowLineName?: string | null;
+        classifiedByDefault?: boolean;
+        isHidden?: boolean;
     }
     interface IPeriodInfo {
         startDate: string;
@@ -73,6 +86,7 @@ export declare namespace IFinancialReport {
     }
     interface IPayableReport {
         totalPayable: number;
+        awaitingInvoice?: number;
         byAging: IAgingAnalysis;
         byCategory: ICategoryBreakdown[];
         averageDpo: number;
@@ -118,6 +132,7 @@ export declare namespace IFinancialReport {
         netProfitMargin: IRatio;
         roa: IRatio;
         roe: IRatio;
+        isPayrollHidden?: boolean;
     }
     interface ILiquidityRatios {
         currentRatio: IRatio;
@@ -142,5 +157,6 @@ export declare namespace IFinancialReport {
         averageDso: number;
         averageDpo: number;
         period: IPeriodInfo;
+        isPayrollHidden?: boolean;
     }
 }

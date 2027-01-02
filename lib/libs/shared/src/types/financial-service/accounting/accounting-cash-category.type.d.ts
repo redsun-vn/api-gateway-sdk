@@ -4,6 +4,7 @@ export declare namespace IAccountingCashCategory {
         type?: string;
         status?: string;
         search?: string;
+        cash_flow_line?: string;
     }
     interface IRow {
         id: string;
@@ -14,6 +15,8 @@ export declare namespace IAccountingCashCategory {
         active: boolean;
         purpose: string | null;
         default_department_id: string | null;
+        cash_flow_line_code?: string | null;
+        cash_flow_line_locked?: boolean;
         used: boolean;
         accounts: Array<{
             legal_entity_id: string;
@@ -24,6 +27,7 @@ export declare namespace IAccountingCashCategory {
     }
     interface IList extends IAccounting.IPage {
         rows: IRow[];
+        unclassified_count?: number;
     }
     interface IOptionQuery extends IAccounting.IScopeQuery {
         type?: string;

@@ -45,6 +45,7 @@ export declare namespace IWarehouseDocument {
         ledger_start_date: string | null;
         period_locked: boolean;
         period_name: string | null;
+        posts_internal_use?: boolean;
     }
     interface IHistoryEntry {
         id: string;
@@ -115,6 +116,13 @@ export declare namespace IWarehouseDocument {
             quantity: string;
             expired_at: string | null;
         }>;
+    }
+    interface IInternalUseQuery {
+        warehouse_id: string;
+        date?: string;
+    }
+    interface IInternalUse {
+        is_possible: boolean;
     }
     interface INumberPattern {
         pattern: string;

@@ -37,6 +37,7 @@ export declare namespace ISaleOrder {
         terms?: string | null;
         discountCode?: string | null;
         discountOrder?: number;
+        price_calculation_version?: 1 | 2;
         shippingTotal?: number;
         totalWeight?: number;
         completedAt?: (string & tags.Format<'date-time'>) | null;
@@ -154,6 +155,8 @@ export declare namespace ISaleOrder {
         subTotal: string | number | null;
         taxTotal: string | number | null;
         discountOrder: string | number;
+        price_calculation_version?: number | string;
+        shipping_tax_total?: number | string;
         discountTotal: string | number | null;
         shippingTotal: string | number;
         totalWeight: string | number;

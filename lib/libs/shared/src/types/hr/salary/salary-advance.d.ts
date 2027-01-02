@@ -54,6 +54,8 @@ export declare namespace ISalaryAdvance {
         rejection_reason?: string | null;
         is_settled?: boolean;
         salary_calculation_id?: number | string | null;
+        payment_voucher_state?: string | null;
+        payment_voucher_no?: string | null;
     }
     interface IPayRequest {
         payment_method: string;

@@ -34,5 +34,6 @@ export declare namespace IPaymentLink {
         checkout?: ICheckout.ICheckoutResponse;
         bankAccount?: IBankAccount.IBankAccountResponse | null;
         payment?: IPayment.IPaymentResponse;
+        order_uuid?: string | null;
     }
 }

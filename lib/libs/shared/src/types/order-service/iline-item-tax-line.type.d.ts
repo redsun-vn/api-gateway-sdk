@@ -7,6 +7,7 @@ export declare namespace ILineItemTaxLine {
         code: string;
         rate: number;
         ratePercentage: number;
+        tax_type?: string | null;
     }
     interface ICreateLineItemTaxLine {
         shop_id?: number & tags.Type<'uint64'>;
@@ -34,5 +35,6 @@ export declare namespace ILineItemTaxLine {
         code: string;
         rate: number | string;
         ratePercentage: number | string;
+        tax_type?: string | null;
     }
 }

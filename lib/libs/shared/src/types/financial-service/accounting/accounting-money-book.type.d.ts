@@ -26,6 +26,12 @@ export declare namespace IAccountingMoneyBook {
         money_in: string | null;
         money_out: string | null;
         closing: string | null;
+        foreign?: {
+            opening: string | null;
+            money_in: string | null;
+            money_out: string | null;
+            closing: string | null;
+        } | null;
     }
     interface IWaiting {
         count: number;
@@ -43,6 +49,9 @@ export declare namespace IAccountingMoneyBook {
         money_in: string | null;
         money_out: string | null;
         balance: string | null;
+        foreign_in?: string | null;
+        foreign_out?: string | null;
+        foreign_balance?: string | null;
         cash_type: string | null;
         at_counter: boolean;
     }

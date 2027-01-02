@@ -2,6 +2,7 @@ import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IQuery, IResponse, IResponsePagination } from "../../../libs/shared/src/types/common.type";
 import type { IOrder } from "../../../libs/shared/src/types/order-service/iorder.type";
 export * as code from "./code";
+export * as customer_edit from "./customer_edit";
 export declare function findAll(connection: IConnection, query: findAll.Query): Promise<findAll.Output>;
 export declare namespace findAll {
     type Query = Resolved<IQuery>;
@@ -36,7 +37,7 @@ export declare namespace findOnePublic {
 export declare function create(connection: IConnection, input: create.Input): Promise<create.Output>;
 export declare namespace create {
     type Input = Resolved<IOrder.ICreateOrderPublic>;
-    type Output = Primitive<IResponse<IOrder.IDetailOrderResponse>>;
+    type Output = Primitive<IResponse<IOrder.IPlacedOrderResponse>>;
     const METADATA: {
         readonly method: "POST";
         readonly path: "/orders";

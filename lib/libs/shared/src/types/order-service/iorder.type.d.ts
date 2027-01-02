@@ -35,6 +35,7 @@ export declare namespace IOrder {
         subTotal?: number;
         shippingTotal?: number;
         discountOrder?: number;
+        price_calculation_version?: 1 | 2;
         discountTotal?: number;
         rawDiscountTotal?: number;
         taxTotal?: number;
@@ -75,6 +76,21 @@ export declare namespace IOrder {
     }
     interface ICreateOrderPublic extends ICreateOrder {
         shop_id: number & tags.Type<'uint64'>;
+    }
+    interface ICustomerEditLine {
+        uuid?: string;
+        variant_id: string | number;
+        quantity: number;
+        note?: string | null;
+        selectionGroups?: Array<{
+            selection_id: string | number;
+        }>;
+    }
+    interface ICustomerEditOrder {
+        lineItems?: ICustomerEditLine[];
+        discountCode?: string | null;
+        paymentGatewayName?: string;
+        note?: string | null;
     }
     interface ICreateOrderKafka extends ICreateOrder {
         shop_id: number & tags.Type<'uint64'>;
@@ -122,6 +138,10 @@ export declare namespace IOrder {
         shippingTotal?: string | number;
         discountTotal?: number | string;
         discountOrder?: number | string;
+        price_calculation_version?: number | string;
+        shipping_tax_total?: number | string;
+        included_tax_total?: number | string;
+        collected_total_kept?: boolean;
         totalWeight?: string | number;
         subTotal?: string | number;
         taxTotal?: string | number;
@@ -164,6 +184,9 @@ export declare namespace IOrder {
         utm_campaign?: string | null;
         utm_content?: string | null;
         mkt_ref?: string | null;
+    }
+    interface IPlacedOrderResponse extends IDetailOrderResponse {
+        publicEditCode?: string;
     }
     interface IDetailOrderPublicResponse extends Omit<IDetailOrderResponse, 'draf_order_id' | 'shift_id' | 'idempotency_key' | 'originTotal' | 'shippingTotal' | 'refundable' | 'refundedTotal' | 'returnedTotal' | 'customerAcceptMarketing' | 'clientIp' | 'discountCode' | 'drafOrder' | 'combiningPromotions'> {
         lineItems?: ILineItem.IDetailLineItemPublicResponse[] | null;

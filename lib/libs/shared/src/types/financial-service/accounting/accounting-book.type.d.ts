@@ -18,6 +18,7 @@ export declare namespace IAccountingBook {
         counterpart?: string;
         side?: string;
         party?: string;
+        lodging_close?: string;
     }
     export interface ILedgerQuery extends IRangeQuery {
         account?: string;
@@ -78,6 +79,9 @@ export declare namespace IAccountingBook {
         total: string | null;
         hidden: boolean;
         lines: Array<IAccounting.IMoney & {
+            currency?: string | null;
+            foreign_amount?: string | null;
+            exchange_rate?: string | null;
             ledger_account_id: string;
             department_id: string | null;
             partner_uuid: string | null;
@@ -93,7 +97,7 @@ export declare namespace IAccountingBook {
         movement: IAccounting.IMoney;
         closing: IAccounting.IMoney;
     }
-    export interface ILedgerRow extends IAccounting.IMoney {
+    export interface ILedgerRow extends IAccounting.IMoney, IAccounting.IForeign {
         id: string;
         journal_entry_id: string;
         line_no: number;
@@ -146,6 +150,7 @@ export declare namespace IAccountingBook {
             previous: string | null;
             next: string | null;
         } | null;
+        foreign?: IAccounting.IForeignBalances[];
         rows: ILedgerRow[];
         filtered_total: IAccounting.IMoney | null;
         has_running_balance: boolean;

@@ -2,6 +2,7 @@ import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { IAccounting } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
 import type { IAccountingSetup } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-setup.type";
+export * as unposted_documents from "./unposted_documents";
 export * as enable_trial from "./enable_trial";
 export * as official_requests from "./official_requests";
 export declare function find(connection: IConnection, query: find.Query): Promise<find.Output>;

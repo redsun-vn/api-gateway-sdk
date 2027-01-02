@@ -58,6 +58,11 @@ export declare namespace IAccountingChart {
         ledger_start_date: string | null;
         manual_number_types: string[];
         branch_ids: string[];
+        has_simple_books?: boolean;
+        payable_sources?: Array<{
+            source: string;
+            effective_from: string;
+        }>;
     }
     interface IMoneySourceOption {
         id: string;
@@ -73,6 +78,7 @@ export declare namespace IAccountingChart {
         name?: string;
         is_postable?: boolean;
         retired_from?: string | null;
+        reason?: string;
     }
     interface IRegime {
         id: string;

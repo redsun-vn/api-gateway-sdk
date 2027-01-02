@@ -3,7 +3,7 @@ import { CrmTaskPriority, CrmTaskStatus } from '../../../enum/crm-service/task';
 import { ICrmTask } from '../../crm-service/itask';
 import { ITaskCollab } from '../../crm-service/itask-collab';
 export declare namespace IFinanceTask {
-    export type ObjectKind = 'posting_queue_item' | 'source_document';
+    export type ObjectKind = 'posting_queue_item' | 'source_document' | 'bank_statement_line' | 'period_close_step' | 'debt';
     type StaffId = number & tags.Type<'uint32'> & tags.Minimum<1>;
     type RecordId = string & tags.Pattern<'^[1-9][0-9]{0,17}$'>;
     export interface IRecord {
@@ -13,6 +13,7 @@ export declare namespace IFinanceTask {
         object_label: string | null;
         legal_entity_id: string;
         branch_id: string | null;
+        statement_id?: string | null;
     }
     export interface IRow extends ICrmTask.ICrmTaskResponse {
         record: IRecord | null;

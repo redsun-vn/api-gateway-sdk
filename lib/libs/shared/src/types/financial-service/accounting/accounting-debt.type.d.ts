@@ -56,6 +56,11 @@ export declare namespace IAccountingDebt {
         held: string;
         held_by: string[];
         available: string;
+        currency?: string | null;
+        exchange_rate?: string | null;
+        foreign_amount?: string | null;
+        foreign_paid?: string | null;
+        foreign_remaining?: string | null;
         can: {
             update: boolean;
             delete: boolean;
@@ -84,6 +89,10 @@ export declare namespace IAccountingDebt {
             amount: string;
         };
         awaiting_invoice: string | null;
+        awaiting_receipts?: {
+            codes: string[];
+            count: number;
+        };
         mismatches: Array<{
             legal_entity_id: string;
             ledger: string;
@@ -102,6 +111,8 @@ export declare namespace IAccountingDebt {
         amount: string;
         paid: string;
         remaining: string;
+        foreign_amount?: string | null;
+        foreign_remaining?: string | null;
         late_interest: string;
     }
     interface IPayment {
@@ -112,6 +123,16 @@ export declare namespace IAccountingDebt {
         source_id: string;
         source_no: string | null;
         voucher_type: string | null;
+        amount: string;
+        foreign_amount?: string | null;
+    }
+    interface IRateChange {
+        id: string;
+        date: string;
+        kind: string;
+        source_kind: string;
+        source_id: string;
+        source_no: string | null;
         amount: string;
     }
     interface IReversePlan {
@@ -125,6 +146,7 @@ export declare namespace IAccountingDebt {
     interface IDetail extends IRow {
         instalments: IInstalment[];
         payments: IPayment[];
+        rate_changes?: IRateChange[];
         payable_today: string;
         reverse: IReversePlan | null;
         history: IAccounting.IChangeRow[];

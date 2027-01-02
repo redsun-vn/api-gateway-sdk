@@ -1,3 +1,4 @@
+import { IAccountingApprovalLevel } from './accounting-approval-level.type';
 import { IAccounting } from './accounting-common.type';
 import { IAccountingVoucherCorrection } from './accounting-voucher-correction.type';
 export declare namespace IAccountingVoucher {
@@ -8,6 +9,7 @@ export declare namespace IAccountingVoucher {
         purpose?: string;
         created_by?: string;
         mine?: string;
+        awaiting_me?: string;
         not_posted?: string;
         replacement?: string;
         account?: string;
@@ -15,7 +17,7 @@ export declare namespace IAccountingVoucher {
         to?: string;
         period_id?: string;
     }
-    interface ILineCreate {
+    interface ILineCreate extends IAccounting.IForeign {
         ledger_account_id: string;
         debit?: string | null;
         credit?: string | null;
@@ -57,9 +59,18 @@ export declare namespace IAccountingVoucher {
     }
     interface IApproved extends ISaved {
         not_posted_reason: string | null;
+        next_approval?: IAccountingApprovalLevel.INext | null;
     }
     interface ISubmitted extends IAccounting.IApprovers {
         waiting_acceptance: boolean;
+        warnings?: IWarning[];
+    }
+    interface IWarning {
+        code: string;
+        account_code: string;
+        cards: string;
+        balance: string;
+        text: string;
     }
     interface IRow {
         id: string;
@@ -94,7 +105,7 @@ export declare namespace IAccountingVoucher {
         rows: IRow[];
         counts: Record<string, number>;
     }
-    interface ILine extends IAccounting.IMoney {
+    interface ILine extends IAccounting.IMoney, IAccounting.IForeign {
         ledger_account_id: string;
         description: string | null;
         branch_id?: string | null;

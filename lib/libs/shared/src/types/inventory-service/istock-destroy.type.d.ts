@@ -4,11 +4,13 @@ export declare namespace IStockDestroy {
         reason_groups?: string;
         awaiting_me?: string;
     }
+    type IUseTreatment = 'prepaid' | 'selling' | 'administration';
     interface ISave extends IWarehouseDocument.IVersion {
         warehouse_id: string;
         stock_location_id?: string | null;
         date?: string | null;
-        reason_group: 'quality_rejected' | 'expired' | 'damaged' | 'other';
+        reason_group: 'quality_rejected' | 'expired' | 'damaged' | 'other' | 'internal_use';
+        use_treatment?: IUseTreatment | null;
         reason: string;
         name?: string | null;
         note?: string | null;
@@ -26,6 +28,7 @@ export declare namespace IStockDestroy {
         stock_location_id: string;
         date: string | null;
         reason_group: string | null;
+        use_treatment?: IUseTreatment | null;
         reason: string | null;
         note: string | null;
         total_amount?: string | null;
@@ -41,6 +44,7 @@ export declare namespace IStockDestroy {
         line_no: number | null;
         stock_lot_id: string | null;
         lot_name: string | null;
+        lot_expired_on?: string | null;
         quantity: string;
         available_quantity: string;
         unit_cost?: string | null;
@@ -67,6 +71,9 @@ export declare namespace IStockDestroy {
         executed_at: string | null;
         canceled_by: string | null;
         canceled_at: string | null;
+        returned_by?: string | null;
+        returned_at?: string | null;
+        return_reason?: string | null;
         reference_code: string | null;
         reference_id: string | null;
         is_period_adjustment: boolean | null;

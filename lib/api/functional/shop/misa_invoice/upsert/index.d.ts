@@ -4,7 +4,7 @@ import type { IMisaInvoice } from "../../../../../libs/shared/src/types/order-se
 export declare function upsertConfig(connection: IConnection, shopId: string, data: upsertConfig.Input): Promise<upsertConfig.Output>;
 export declare namespace upsertConfig {
     type Input = Resolved<IMisaInvoice.IMisaShopConfigInput>;
-    type Output = Primitive<IResponse<any>>;
+    type Output = Primitive<IResponse<IMisaInvoice.IMisaShopConfig>>;
     const METADATA: {
         readonly method: "POST";
         readonly path: "/shop/misa-invoice/:shopId/upsert";

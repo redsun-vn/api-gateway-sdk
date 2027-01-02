@@ -12,6 +12,7 @@ export declare namespace IBranch {
         timeZone?: string;
         isDefault?: boolean;
         head_id?: string;
+        legal_entity_id?: string;
     }
     interface IUpdate extends BaseProfile {
         staff_id?: string[];
@@ -36,5 +37,6 @@ export declare namespace IBranch {
         staffs?: IStaff.IStaffResponse[];
         shop?: IShop.IShopResponse;
         head_id?: string | null;
+        legal_entity_id?: string | number | null;
     }
 }

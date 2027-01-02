@@ -26,6 +26,7 @@ export declare namespace ISubscriptionOrder {
         paymentMethodId?: number & tags.Type<'uint64'>;
         discountCode?: string | null;
         discountOrder?: number;
+        price_calculation_version?: 1 | 2;
         lineItems?: ILineItem.IInputLineItem[];
         tableId?: number & tags.Type<'uint64'>;
         roomId?: number & tags.Type<'uint64'>;
@@ -80,6 +81,8 @@ export declare namespace ISubscriptionOrder {
         taxTotal: number | string;
         discountCode: string | null;
         discountOrder: number | string;
+        price_calculation_version?: number | string;
+        shipping_tax_total?: number | string;
         discountTotal: number | string;
         lineItems: ILineItem.IDetailLineItemResponse[] | null;
         additionalFees?: IAdditionalFee.IDetailAdditionalFeeResponse[] | null;
