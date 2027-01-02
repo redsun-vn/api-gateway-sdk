@@ -2,6 +2,21 @@ import { IAccounting } from './accounting-common.type';
 import { IAccountingBook } from './accounting-book.type';
 export declare namespace IAccountingSalesRevenue {
     export type Tab = 'order_without_invoice' | 'invoice_without_order' | 'tax_mismatch' | 'revenue_cost' | 'total_mismatch';
+    export type ServiceInvoicingKind = 'service' | 'service_periodic' | 'service_acceptance';
+    export interface IServiceTerm {
+        product_id: string;
+        product_name: string | null;
+        kind: ServiceInvoicingKind;
+    }
+    export interface IServiceInvoicing {
+        default_kind: ServiceInvoicingKind;
+        services: IServiceTerm[];
+    }
+    export interface IServiceInvoicingDetail extends IServiceInvoicing {
+        legal_entity_id: string;
+        periodic_due_day: number;
+        can_update: boolean;
+    }
     export interface IOrderQuery extends IAccounting.IPageQuery {
         search?: string;
         from?: string;

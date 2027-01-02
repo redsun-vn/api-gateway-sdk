@@ -1,6 +1,7 @@
 import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
 import type { IAccountingSalesRevenue } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-sales-revenue.type";
+export * as service_invoicing from "./service_invoicing";
 export declare function reconcile(connection: IConnection, query: reconcile.Query): Promise<reconcile.Output>;
 export declare namespace reconcile {
     type Query = Resolved<IAccountingSalesRevenue.IQuery>;
