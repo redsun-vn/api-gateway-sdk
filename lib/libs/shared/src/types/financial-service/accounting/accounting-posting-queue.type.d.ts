@@ -2,6 +2,7 @@ import { IAccounting } from './accounting-common.type';
 export declare namespace IAccountingPostingQueue {
     export interface IQuery extends IAccounting.IPageQuery {
         branch_id?: string;
+        department_id?: string;
         reason?: string;
         source?: string;
         search?: string;
@@ -19,6 +20,7 @@ export declare namespace IAccountingPostingQueue {
         debt?: string;
         deducted?: string;
         debt_kind?: string;
+        lodging_close?: string;
     }
     export interface IAccountChoice {
         ledger_account_id: string;
@@ -32,6 +34,25 @@ export declare namespace IAccountingPostingQueue {
             debt_id: string;
             amount: string;
         }>;
+    }
+    export interface IDeferredOpeningAnswer {
+        answer: 'new_ledger' | 'this_year' | 'prior_year';
+        sold_year?: number | null;
+        reason?: string | null;
+    }
+    export interface IDeferredOpeningAnswered {
+        outcome: 'opened' | 'waiting_approval';
+        contract_id: string;
+        contract_no: string | null;
+    }
+    export interface ICancelledCardChoice {
+        way: 'recognize' | 'resume';
+        reason: string;
+    }
+    export interface ICancelledCardSettled {
+        outcome: 'waiting_approval' | 'resumed';
+        contract_id: string;
+        contract_no: string | null;
     }
     export interface IChosen {
         outcome: string;
@@ -51,6 +72,18 @@ export declare namespace IAccountingPostingQueue {
             opening_amount: string;
             remaining: string;
         }>;
+    }
+    export interface IHandover {
+        debt_id: string | null;
+        total_amount: string;
+        tax_amount?: string | null;
+        supplier_invoice_no: string | null;
+        supplier_invoice_date: string | null;
+    }
+    export interface IHandoverTax {
+        tax_amount: string;
+        supplier_invoice_no?: string | null;
+        supplier_invoice_date?: string | null;
     }
     export interface IManualDebt {
         id: string;
@@ -212,6 +245,7 @@ export declare namespace IAccountingPostingQueue {
     export interface IRow extends IBase {
         can_handle: boolean;
         waiting_for: string[] | null;
+        refund_left?: string | null;
     }
     export interface IList extends IAccounting.IPage {
         rows: IRow[];
@@ -221,6 +255,7 @@ export declare namespace IAccountingPostingQueue {
             name: string;
             count: number;
         }>;
+        partners_unavailable?: boolean;
     }
     export interface ISuggestion {
         posting_queue_id: string | null;
@@ -240,6 +275,15 @@ export declare namespace IAccountingPostingQueue {
             partner_uuid: string | null;
             dimensions: Record<string, any>;
         }>;
+    }
+    export interface IDecisionDraft extends ISuggestion {
+        way: string;
+        is_increase: boolean;
+        returned_cost: string | null;
+    }
+    export interface IWaitingRule {
+        rule_code: string;
+        account_code: string | null;
     }
     export interface IDetail extends IBase {
         source_version: number;
@@ -266,15 +310,21 @@ export declare namespace IAccountingPostingQueue {
             refund_deposit?: boolean;
             choose_account?: boolean;
             choose_opening_debt?: boolean;
+            declare_item_tax?: boolean;
+            complete_handover?: boolean;
         };
+        handover?: IHandover | null;
         opening_debt?: IOpeningDebt | null;
         manual_debt?: IManualDebt | null;
         own_shift?: boolean;
         source_check?: ISourceCheck | null;
         refund_left?: string | null;
+        deposit_status?: string | null;
         shift?: IShiftCount | null;
         attachments: IAccounting.IAttachment[];
         suggestion: ISuggestion | null;
+        decision_drafts?: IDecisionDraft[] | null;
+        waiting_rule?: IWaitingRule | null;
         history: IAccounting.IHistoryRow[];
     }
     export interface IRetried {
@@ -283,6 +333,35 @@ export declare namespace IAccountingPostingQueue {
         outcome: string;
         reason_code: string | null;
         message: string | null;
+    }
+    export interface IUntaxedQuery extends IAccounting.IScopeQuery {
+        order_id?: string;
+    }
+    export interface IUntaxedItems {
+        items: Array<{
+            product_id: string;
+            name: string;
+            orders: number;
+            amount: string;
+        }>;
+        orders: number;
+        has_more: boolean;
+    }
+    export interface IItemTaxDeclare {
+        choices: Array<{
+            product_id: string;
+            tax_id: string;
+        }>;
+        after_id?: string | null;
+    }
+    export interface IItemTaxDeclared {
+        declared: number;
+        refused: Array<{
+            order_id: string;
+            source_no: string | null;
+            message: string;
+        }>;
+        next_id: string | null;
     }
     export interface ISourceScope {
         staff_id: string;

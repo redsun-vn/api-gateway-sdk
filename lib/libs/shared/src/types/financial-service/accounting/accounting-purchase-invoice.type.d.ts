@@ -1,4 +1,5 @@
 import { IAccounting } from './accounting-common.type';
+import { IAccountingPrepaidExpense } from './accounting-prepaid-expense.type';
 import { IAccountingVoucher } from './accounting-voucher.type';
 export declare namespace IAccountingPurchaseInvoice {
     export type Kind = 'in_invoice' | 'in_refund' | 'no_vat_invoice';
@@ -12,6 +13,8 @@ export declare namespace IAccountingPurchaseInvoice {
         source?: string;
         import_batch?: string;
         view?: string;
+        sort?: string;
+        direction?: string;
     }
     export interface IMatchCreate {
         goods_receipt_id: string;
@@ -19,8 +22,12 @@ export declare namespace IAccountingPurchaseInvoice {
         quantity: string;
         short_quantity?: string;
     }
+    export interface IChargeCreate {
+        goods_receipt_id: string;
+        receipt_amount?: string | null;
+    }
     export interface ILineCreate {
-        line_type: 'goods' | 'service';
+        line_type: 'goods' | 'service' | 'fixed_asset' | 'goods_charge';
         product_id?: string | null;
         variant_id?: string | null;
         uom_id?: string | null;
@@ -35,7 +42,11 @@ export declare namespace IAccountingPurchaseInvoice {
         expense_account_id?: string | null;
         department_id?: string | null;
         cash_category_id?: string | null;
+        dimensions?: Record<string, string>;
+        asset_category_id?: string | null;
+        asset_useful_months?: number | null;
         matches?: IMatchCreate[];
+        charges?: IChargeCreate[];
     }
     export interface ICreate {
         kind: Kind;
@@ -58,6 +69,8 @@ export declare namespace IAccountingPurchaseInvoice {
         pays_now?: boolean;
         money_source_id?: string | null;
         voucher_no?: string;
+        currency?: string | null;
+        exchange_rate?: string | null;
         lines: ILineCreate[];
     }
     export interface IUpdate extends ICreate {
@@ -76,6 +89,8 @@ export declare namespace IAccountingPurchaseInvoice {
         entry_source: string;
         pays_now: boolean;
         match_status: string;
+        currency?: string | null;
+        foreign_total?: string | null;
         receipts: Array<{
             id: string;
             code: string | null;
@@ -109,6 +124,17 @@ export declare namespace IAccountingPurchaseInvoice {
         matched_on: string | null;
         journal_entry_id: string | null;
     }
+    export interface ICharge {
+        id: string;
+        goods_receipt_id: string;
+        code?: string | null;
+        receipt_date?: string;
+        warehouse_name?: string | null;
+        net_amount: string;
+        receipt_amount: string | null;
+        difference: string | null;
+        adjustment_sent: string | null;
+    }
     export interface ILine {
         id: string;
         line_type: string;
@@ -123,13 +149,25 @@ export declare namespace IAccountingPurchaseInvoice {
         tax_kind: string;
         tax_rate: string;
         tax_amount: string;
+        foreign_unit_price?: string | null;
+        foreign_amount?: string | null;
+        foreign_tax_amount?: string | null;
         expense_account_id: string | null;
         expense_account_code: string | null;
         expense_account_name: string | null;
         department_id: string | null;
         cash_category_id: string | null;
+        dimensions: Record<string, string>;
+        asset_category_id?: string | null;
+        asset_useful_months?: number | null;
+        fixed_asset?: {
+            id: string;
+            code: string;
+            status: string;
+        } | null;
         open_quantity: string;
         matches: IMatch[];
+        charges?: ICharge[];
     }
     interface ILinked {
         id: string;
@@ -160,6 +198,14 @@ export declare namespace IAccountingPurchaseInvoice {
         amount_untaxed: string;
         amount_tax: string;
         amount_total: string;
+        currency?: string | null;
+        exchange_rate?: string | null;
+        foreign_untaxed?: string | null;
+        foreign_tax?: string | null;
+        foreign_total?: string | null;
+        foreign_remaining?: string | null;
+        prepaid_foreign?: string | null;
+        prepaid_amount?: string | null;
         posting_state: string;
         adjustment_status: string;
         adjustment_confirmed_by: string | null;
@@ -170,6 +216,10 @@ export declare namespace IAccountingPurchaseInvoice {
         lines: ILine[];
         debt_id: string | null;
         remaining: string | null;
+        paid_by?: Array<{
+            voucher_no: string | null;
+            amount: string;
+        }>;
         payment_voucher: (ILinked & {
             status: string | null;
         }) | null;
@@ -181,6 +231,7 @@ export declare namespace IAccountingPurchaseInvoice {
             total: string;
         }>;
         blocked: string | null;
+        prepaid_cards?: IAccountingPrepaidExpense.ISourceCard[];
         journal_entries?: IBookedEntry[];
     }
     export interface IBookedEntry {
@@ -193,6 +244,9 @@ export declare namespace IAccountingPurchaseInvoice {
         amount_hidden: boolean;
         total: string | null;
         lines: Array<{
+            currency?: string | null;
+            foreign_amount?: string | null;
+            exchange_rate?: string | null;
             ledger_account_id: string;
             account_code?: string;
             account_name?: string;
@@ -221,6 +275,23 @@ export declare namespace IAccountingPurchaseInvoice {
         posting_date?: string;
         search?: string;
         receipt_id?: string;
+    }
+    export interface IChargeQuery extends IAccounting.IScopeQuery {
+        except?: string;
+        search?: string;
+        receipt_id?: string;
+    }
+    export interface IOpenCharge {
+        goods_receipt_id: string;
+        code: string | null;
+        receipt_date: string;
+        branch_id: string | null;
+        supplier_name: string | null;
+        purchase_order_code: string | null;
+        warehouse_name: string | null;
+        charge_value: string | null;
+        open_amount: string | null;
+        cost_hidden: boolean;
     }
     export interface IReceipt {
         goods_receipt_id: string;
@@ -252,6 +323,10 @@ export declare namespace IAccountingPurchaseInvoice {
         branch_id: string | null;
         total: string;
         open: string;
+        currency?: string | null;
+        exchange_rate?: string | null;
+        foreign_total?: string | null;
+        foreign_open?: string | null;
     }
     export interface ISuggestions {
         lines: Array<{
@@ -263,6 +338,7 @@ export declare namespace IAccountingPurchaseInvoice {
             expense_account_id: string | null;
             department_id: string | null;
             cash_category_id: string | null;
+            dimensions: Record<string, string>;
             voucher_no: string;
         }>;
         term: {

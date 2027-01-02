@@ -8,10 +8,20 @@ export declare namespace IAccountingCostPosting {
         to?: string;
         stock_mismatched?: string;
         search?: string;
+        period?: string;
+        statement_id?: string;
+        component?: string;
+        treatment?: string;
+        cost_object_type?: string;
+        cost_object_id?: string;
+        group?: string;
+        line?: string;
+        unsettled_price?: string;
     }
     interface IRow {
         id: string;
         type: string;
+        cost_component?: string | null;
         cost_treatment: string | null;
         source_document_no: string | null;
         origin_document_type: string | null;
@@ -39,6 +49,7 @@ export declare namespace IAccountingCostPosting {
     }
     interface IList extends IAccounting.IPage {
         rows: IRow[];
+        total_value?: string | null;
     }
     type IPart = 'queue' | 'intake';
     interface IIssueQuery extends IAccounting.IPageQuery {
@@ -115,6 +126,7 @@ export declare namespace IAccountingCostPosting {
             intake: number;
         };
         blocking: number;
+        intake_blocking?: number;
     }
     interface IIssueDetail extends IIssue {
         history: IAccounting.IHistoryRow[];

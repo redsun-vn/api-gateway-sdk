@@ -22,7 +22,8 @@ export declare enum SalaryCalculationPermission {
     CREATE = "salary_calculation-create",
     UPDATE = "salary_calculation-update",
     DELETE = "salary_calculation-delete",
-    APPROVE = "salary_calculation-approve"
+    APPROVE = "salary_calculation-approve",
+    REVOKE_APPROVAL = "salary_calculation-revoke_approval"
 }
 export declare enum SalaryCommissionPermission {
     VIEW = "salary_commission-view",

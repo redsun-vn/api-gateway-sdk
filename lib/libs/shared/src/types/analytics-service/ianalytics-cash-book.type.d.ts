@@ -1,5 +1,9 @@
-import { IAnalyticsPeriod } from './ianalytics-common.type';
+import { ISearchOptions } from '../common.type';
+import { IAnalyticsPage, IAnalyticsPeriod } from './ianalytics-common.type';
 export declare namespace IAnalyticsCashBook {
+    interface ISearch extends ISearchOptions {
+        seesPayroll: boolean;
+    }
     interface ICashBookItem extends IAnalyticsPeriod {
         type: string;
         branch_id?: number | string;
@@ -9,5 +13,8 @@ export declare namespace IAnalyticsCashBook {
         partner_id?: number | string;
         target?: string;
         totalAmount: number;
+    }
+    interface ICashBookPage extends IAnalyticsPage<ICashBookItem> {
+        isPayrollHidden?: boolean;
     }
 }

@@ -1,6 +1,7 @@
 import { tags } from 'typia';
 import { BaseResponse } from '../../common.type';
 export declare namespace IFollowUpLine {
+    type MailTemplate = 'before_due' | 'on_due' | 'overdue_first' | 'overdue_second';
     interface ICreate {
         follow_up_level_id: number & tags.Type<'uint64'>;
         name: string;
@@ -9,6 +10,8 @@ export declare namespace IFollowUpLine {
         send_email: boolean;
         send_letter: boolean;
         send_sms: boolean;
+        send_in_app?: boolean;
+        mail_template?: MailTemplate | null;
         manual_action: boolean;
         automatic: boolean;
     }
@@ -21,6 +24,8 @@ export declare namespace IFollowUpLine {
         send_email: boolean;
         send_letter: boolean;
         send_sms: boolean;
+        send_in_app?: boolean;
+        mail_template?: string | null;
         manual_action: boolean;
         automatic: boolean;
         reminder_count?: number;

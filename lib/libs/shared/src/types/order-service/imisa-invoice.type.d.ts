@@ -142,21 +142,25 @@ export declare namespace IMisaInvoice {
     }
     interface IMisaShopConfig {
         shopId: number | string;
-        appId: string;
-        username: string;
-        password: string;
-        companyTaxCode: string;
-        invSeries: string;
-        invoiceName: string;
-        defaultCurrency: string;
-        defaultExchangeRate: number | string;
-        timeout: number | string;
-        autoPublishEnabled: boolean;
-        isActive: boolean;
+        appId?: string;
+        hasUsername?: boolean;
+        hasPassword?: boolean;
+        companyTaxCode?: string;
+        invSeries?: string;
+        invoiceName?: string;
+        defaultCurrency?: string;
+        defaultExchangeRate?: number | string;
+        timeout?: number | string;
+        autoPublishEnabled?: boolean;
+        isActive?: boolean;
+    }
+    interface IConnectionResult {
+        success: boolean;
+        message?: string;
     }
     interface IMisaShopConfigInput {
-        username: string;
-        password: string;
+        username?: string;
+        password?: string;
         appId: string | null;
         companyTaxCode: string;
         invSeries: string;

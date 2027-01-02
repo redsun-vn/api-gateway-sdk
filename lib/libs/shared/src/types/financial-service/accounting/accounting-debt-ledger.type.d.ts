@@ -11,8 +11,10 @@ export declare namespace IAccountingDebtLedger {
         has_balance?: string;
         has_movement?: string;
         hide_settled_days?: string;
+        walk_in?: string;
     }
     interface ISummaryRow extends IAccountingBook.IBalances {
+        foreign?: IAccounting.IForeignBalances[];
         partner_uuid: string;
         partner: IAccountingOpenItem.IPartner | null;
         assignee_id: string | null;
@@ -37,6 +39,7 @@ export declare namespace IAccountingDebtLedger {
         partial: boolean;
         regime_code?: string;
         rows: ISummaryRow[];
+        walk_in?: IAccountingBook.IBalances | null;
         sum: IAccountingBook.IBalances;
         partners_unavailable: boolean;
         nothing_assigned: boolean;
@@ -55,6 +58,7 @@ export declare namespace IAccountingDebtLedger {
             amount: string;
         } | null;
         released: string | null;
+        return_not_refunded?: string | null;
     }
     interface IPartnerRow extends IAccountingBook.ILedgerRow {
         notes: INotes | null;
@@ -72,6 +76,7 @@ export declare namespace IAccountingDebtLedger {
             name: string;
         };
         has_running_balance: boolean;
+        foreign?: IAccounting.IForeignBalances[];
         rows: IPartnerRow[];
         can: {
             confirm: boolean;

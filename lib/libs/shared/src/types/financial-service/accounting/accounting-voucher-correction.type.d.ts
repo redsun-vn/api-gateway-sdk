@@ -1,3 +1,4 @@
+import { IAccountingApprovalLevel } from './accounting-approval-level.type';
 import { IAccounting } from './accounting-common.type';
 export declare namespace IAccountingVoucherCorrection {
     interface IReverse extends IAccounting.IReason {
@@ -29,5 +30,8 @@ export declare namespace IAccountingVoucherCorrection {
         requested_by: string;
         requested_at: string;
         note: string | null;
+        current_level?: number;
+        total_levels?: number;
+        steps?: IAccountingApprovalLevel.IStep[];
     }
 }

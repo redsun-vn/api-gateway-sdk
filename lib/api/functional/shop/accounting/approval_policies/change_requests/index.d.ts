@@ -2,6 +2,7 @@ import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../../libs/shared/src/types/common.type";
 import type { IAccountingApproval } from "../../../../../../libs/shared/src/types/financial-service/accounting/accounting-approval.type";
 import type { IAccounting } from "../../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
+export * as batch from "./batch";
 export * as approve from "./approve";
 export * as reject from "./reject";
 export * as cancel from "./cancel";

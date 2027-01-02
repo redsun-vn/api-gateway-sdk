@@ -26,13 +26,26 @@ export declare namespace IAccounting {
     }
     interface IReason {
         reason: string;
+        level_no?: number;
     }
     interface INote {
         note?: string | null;
+        level_no?: number;
     }
     interface IMoney {
         debit: string | null;
         credit: string | null;
+    }
+    interface IForeign {
+        currency?: string | null;
+        foreign_amount?: string | null;
+        exchange_rate?: string | null;
+    }
+    interface IForeignBalances {
+        currency: string;
+        opening: IMoney;
+        movement: IMoney;
+        closing: IMoney;
     }
     interface IChange {
         field: string;
@@ -46,6 +59,9 @@ export declare namespace IAccounting {
         actor_kind: string;
         occurred_at: string;
         reason: string | null;
+        level_no?: number | null;
+        on_behalf_of?: string | null;
+        delegation_no?: string | null;
     }
     interface IChangeRow extends IHistoryRow {
         resource_code: string;

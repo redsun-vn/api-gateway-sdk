@@ -3,6 +3,8 @@ import type { IQuery, IResponse, IResponsePagination } from "../../../../../../l
 import type { ISalaryAdvance } from "../../../../../../libs/shared/src/types/hr/salary/salary-advance";
 export * as my_advances from "./my_advances";
 export * as my_request from "./my_request";
+export * as payment_ways from "./payment_ways";
+export * as payment_voucher from "./payment_voucher";
 export declare function findAll(connection: IConnection, query: findAll.Query): Promise<findAll.Output>;
 export declare namespace findAll {
     type Query = Resolved<IQuery>;

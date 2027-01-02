@@ -15,6 +15,8 @@ export declare namespace ITreatmentCard {
         expiryDate?: (string & tags.Format<'date'>) | null;
         status?: TreatmentCardStatus;
         customer_id?: string;
+        forfeits_on_expiry?: boolean | null;
+        time_amount?: string | null;
     }
     interface ICheckIn {
         treatmentCardId: number & tags.Type<'uint64'>;
@@ -69,6 +71,8 @@ export declare namespace ITreatmentCard {
         status: TreatmentCardStatus;
         customer?: IPartner.IPartnerResponse | null;
         sessionLogs?: ISessionLogResponse[];
+        forfeits_on_expiry?: boolean | null;
+        time_amount?: string | null;
     }
     interface ISessionLogResponse extends BaseResponse {
         treatmentCardId: number | string;

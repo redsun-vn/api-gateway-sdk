@@ -125,6 +125,8 @@ export declare namespace IAccountingInventoryReconciliation {
     }
     export interface IReceipt extends IOpenPurchase {
         supplier_id: string | null;
+        charge_value?: string | null;
+        charge_left?: string | null;
     }
     export interface IInvoice extends IOpenPurchase {
         invoice_no: string | null;

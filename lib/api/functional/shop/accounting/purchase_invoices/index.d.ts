@@ -27,6 +27,22 @@ export declare namespace receipts {
     };
     const path: (query: receipts.Query) => string;
 }
+export declare function charges(connection: IConnection, query: charges.Query): Promise<charges.Output>;
+export declare namespace charges {
+    type Query = Resolved<IAccountingPurchaseInvoice.IChargeQuery>;
+    type Output = Primitive<IResponse<Array<IAccountingPurchaseInvoice.IOpenCharge>>>;
+    const METADATA: {
+        readonly method: "GET";
+        readonly path: "/shop/accounting/purchase-invoices/charges";
+        readonly request: null;
+        readonly response: {
+            readonly type: "application/json";
+            readonly encrypted: false;
+        };
+        readonly status: 200;
+    };
+    const path: (query: charges.Query) => string;
+}
 export declare function originals(connection: IConnection, query: originals.Query): Promise<originals.Output>;
 export declare namespace originals {
     type Query = Resolved<IAccountingPurchaseInvoice.IFormQuery>;

@@ -1,9 +1,10 @@
-import type { IConnection, Primitive } from "@nestia/fetcher";
+import type { IConnection, Resolved, Primitive } from "@nestia/fetcher";
 import type { IResponse } from "../../../../../libs/shared/src/types/common.type";
+import type { IEInvoice } from "../../../../../libs/shared/src/types/order-service/ie-invoice.type";
 export declare function publishInvoiceWithSignature(connection: IConnection, orderId: string, data: publishInvoiceWithSignature.Input): Promise<publishInvoiceWithSignature.Output>;
 export declare namespace publishInvoiceWithSignature {
-    type Input = Primitive<any>;
-    type Output = Primitive<IResponse<any>>;
+    type Input = Resolved<IEInvoice.IInvoicePublishRequest>;
+    type Output = Primitive<IResponse<IEInvoice.IInvoiceSendingResult>>;
     const METADATA: {
         readonly method: "POST";
         readonly path: "/shop/e-invoice/publish-with-signature/:orderId";

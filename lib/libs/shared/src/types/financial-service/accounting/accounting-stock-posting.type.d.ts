@@ -23,6 +23,7 @@ export declare namespace IAccountingStockPosting {
         posting_date: string;
         entry_part: string;
         amount: string | null;
+        is_decrease?: boolean;
     }
     interface IWaiting {
         id: string;
@@ -30,11 +31,35 @@ export declare namespace IAccountingStockPosting {
         reason_code: string;
         reason_name: string;
     }
+    interface ICard {
+        id: string;
+        card_no: string;
+        status: string;
+        allocated_months: string[];
+        waiting_run_no: string | null;
+    }
+    interface ICards {
+        rows: ICard[];
+    }
     interface IState {
         state: IStateCode;
         is_trial: boolean;
         ledger_start_date: string | null;
         entries: IEntry[];
         waiting: IWaiting[];
+        vouchers?: IVoucher[];
+        purchase_invoices?: IPurchaseInvoice[];
+    }
+    interface IVoucher {
+        id: string;
+        voucher_no: string;
+        status: string;
+        posting_date: string | null;
+    }
+    interface IPurchaseInvoice {
+        id: string;
+        voucher_no: string;
+        invoice_no: string | null;
+        status: string;
     }
 }

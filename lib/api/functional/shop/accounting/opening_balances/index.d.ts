@@ -3,6 +3,8 @@ import type { IResponse } from "../../../../../libs/shared/src/types/common.type
 import type { IAccounting } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-common.type";
 import type { IAccountingSetup } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-setup.type";
 import type { IAccountingVoucher } from "../../../../../libs/shared/src/types/financial-service/accounting/accounting-voucher.type";
+export * as on_ledger from "./on_ledger";
+export * as $import from "./$import";
 export * as attachments from "./attachments";
 export declare function submit(connection: IConnection, id: string, query: submit.Query, data: submit.Input): Promise<submit.Output>;
 export declare namespace submit {

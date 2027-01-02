@@ -2,6 +2,7 @@ import { IWarehouseDocument } from './iwarehouse-document.type';
 export declare namespace IStocktake {
     interface IQuery extends IWarehouseDocument.IListQuery {
         has_difference?: string;
+        unhandled?: string;
     }
     interface ISave extends IWarehouseDocument.IVersion {
         name: string;
@@ -17,6 +18,7 @@ export declare namespace IStocktake {
             id?: string;
             variant_id?: string;
             quantity?: IWarehouseDocument.IAmount | null;
+            reason_code?: string | null;
             reason_text?: string | null;
         }>;
     }
@@ -36,6 +38,7 @@ export declare namespace IStocktake {
         note: string | null;
         counted_lines: number;
         different_lines: number;
+        unreasoned_lines?: number;
         surplus_value?: string;
         shortage_value?: string;
         completed_by: string | null;
@@ -49,6 +52,7 @@ export declare namespace IStocktake {
         inventory_quantity: string;
         quantity: string | null;
         different_quantity: string | null;
+        reason_code?: string | null;
         reason_text: string | null;
         is_added: boolean;
         counted_by: string | null;

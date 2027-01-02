@@ -68,9 +68,39 @@ export declare namespace IAccountingPostingRule {
         };
         pending: ISubstitution | null;
         substitutions: ISubstitution[];
+        propagation?: IPropagationRow[];
+        decided_by?: string | null;
+        decided_at?: string | null;
+    }
+    interface IPropagationRow {
+        id: string;
+        applies_to_all: boolean;
+        dimension_code: string;
+        dimension_name: string;
+        ledger_account_id: string | null;
+        account_code: string | null;
+        category_card_id: string | null;
+        category_name: string | null;
+        item_code: string | null;
+        item_name: string | null;
+        expression: string | null;
     }
     interface IList {
         date: string;
+        dimensions?: Array<{
+            code: string;
+            name: string;
+            default_expression: string | null;
+            items: Array<{
+                code: string;
+                name: string;
+            }>;
+        }>;
+        dimension_accounts?: Array<{
+            id: string;
+            account_code: string;
+            name: string;
+        }>;
         regime: {
             id: string;
             regime_code: string;
@@ -91,6 +121,18 @@ export declare namespace IAccountingPostingRule {
         to_account_id: string;
         effective_from?: string;
         reason?: string | null;
+    }
+    interface IPropagate {
+        propagation: {
+            id?: string;
+            remove?: boolean;
+            applies_to_all?: boolean;
+            dimension_code?: string;
+            ledger_account_id?: string | null;
+            category_card_id?: string | null;
+            item_code?: string | null;
+            expression?: string | null;
+        };
     }
     interface IProposed extends ISubstitution, IAccounting.IApprovers {
     }

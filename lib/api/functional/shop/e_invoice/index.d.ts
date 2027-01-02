@@ -7,6 +7,7 @@ export * as upsert from "./upsert";
 export * as invoice_templates from "./invoice_templates";
 export * as publish from "./publish";
 export * as test_connection from "./test_connection";
+export * as orders from "./orders";
 export declare function findAll(connection: IConnection, query: findAll.Query): Promise<findAll.Output>;
 export declare namespace findAll {
     type Query = Resolved<IQuery>;

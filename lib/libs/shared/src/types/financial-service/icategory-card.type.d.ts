@@ -7,6 +7,7 @@ export declare namespace ICategoryCard {
             legal_entity_id: string;
             ledger_account_id: string | null;
         }>;
+        cash_flow_line_code?: string | null;
     }
     interface ICreate extends IDefaults {
         type: string & CARD_TYPE;

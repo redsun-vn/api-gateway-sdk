@@ -1,3 +1,4 @@
+import { IAccountingApprovalLevel } from './accounting-approval-level.type';
 import { IAccounting } from './accounting-common.type';
 export declare namespace IAccountingApproval {
     interface IQuery extends IAccounting.IPageQuery {
@@ -22,6 +23,9 @@ export declare namespace IAccountingApproval {
         requester_may_approve?: boolean;
         approver_staff_ids?: string[] | null;
         effective_from?: string | null;
+        threshold_amount?: string | null;
+        split_window_days?: number | null;
+        levels?: IAccountingApprovalLevel.ILevel[] | null;
     }
     interface IPolicyChange extends IProposedPolicy, IAccounting.IReason {
     }
@@ -34,6 +38,7 @@ export declare namespace IAccountingApproval {
         record_no: string | null;
         correction_no: string | null;
         partner_name?: string | null;
+        receiver_staff_id?: string | null;
         approval_reason?: string | null;
         combined_amount?: string | null;
         blocks_period?: boolean;
@@ -65,6 +70,12 @@ export declare namespace IAccountingApproval {
         attachment_count: number;
         replacement_no: string | null;
         replaces_no: string | null;
+        current_level?: number;
+        total_levels?: number;
+        delegates?: IAccountingApprovalLevel.IDelegate[];
+        on_behalf_of?: IAccountingApprovalLevel.IDelegate | null;
+        due_at?: string | null;
+        overdue?: boolean;
     }
     interface ISummary {
         documents: number;
@@ -75,6 +86,7 @@ export declare namespace IAccountingApproval {
         others: number;
     }
     interface IRequestDetail extends IRequest {
+        steps?: IAccountingApprovalLevel.IStep[];
         history: IAccounting.IHistoryRow[];
     }
     interface IList extends IAccounting.IPage {
@@ -123,10 +135,14 @@ export declare namespace IAccountingApproval {
             level_no: number;
             approver_staff_ids: string[] | null;
             approver_permission_code: string;
+            condition?: IAccountingApprovalLevel.ICondition | null;
+            due_hours?: number | null;
         }>;
         change_ref: string | null;
         origin_kind: string;
         first_used_at: string | null;
+        threshold_amount: string | null;
+        split_window_days: number | null;
         unassigned_since: string | null;
         row_version: number;
         created_by: string;

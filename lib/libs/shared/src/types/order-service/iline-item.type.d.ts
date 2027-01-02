@@ -42,6 +42,10 @@ export declare namespace ILineItem {
         price?: number;
         originPrice?: number;
         discountTotal?: number;
+        tax_included?: boolean;
+        included_tax_code?: string | null;
+        included_tax_rate?: number | null;
+        included_tax_type?: string | null;
         returnedQuantity?: number;
         refundedTotal?: number;
         gram?: number;
@@ -149,6 +153,12 @@ export declare namespace ILineItem {
         quantity?: number | string;
         unitPrice?: number | string;
         list_unit_price?: number | string | null;
+        order_discount_allocated?: number | string;
+        tax_included?: boolean;
+        included_tax_code?: string | null;
+        included_tax_rate?: number | string | null;
+        included_tax_type?: string | null;
+        included_tax_total?: number | string;
         is_price_overridden?: boolean;
         price?: number | string;
         originPrice?: number | string;

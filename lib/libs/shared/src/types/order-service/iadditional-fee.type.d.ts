@@ -27,6 +27,8 @@ export declare namespace IAdditionalFee {
         subscription_id?: number | string | null;
         name: string;
         amount: number | string;
+        tax_rate?: number | string | null;
+        tax_total?: number | string;
         type: string;
         order?: IOrder.IDetailOrderResponse | null;
         drafOrder?: IDrafOrder.IDetailDrafOrderResponse | null;

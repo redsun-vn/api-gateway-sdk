@@ -3,6 +3,8 @@ import type { IResponse } from "../../../../../libs/shared/src/types/common.type
 import type { IStockDestroy } from "../../../../../libs/shared/src/types/inventory-service/istock-destroy.type";
 import type { IWarehouseDocument } from "../../../../../libs/shared/src/types/inventory-service/iwarehouse-document.type";
 export * as attachments from "./attachments";
+export * as prepaid_cards from "./prepaid_cards";
+export * as $return from "./$return";
 export declare function list(connection: IConnection, query: list.Query): Promise<list.Output>;
 export declare namespace list {
     type Query = Resolved<IStockDestroy.IQuery>;

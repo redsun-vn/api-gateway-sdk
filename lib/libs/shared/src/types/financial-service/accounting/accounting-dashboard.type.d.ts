@@ -84,6 +84,37 @@ export declare namespace IAccountingDashboard {
         name: string | null;
         count: number | null;
         text: string;
+        types?: Array<{
+            type: string;
+            count: number;
+        }>;
+    }
+    export interface IClosingStep {
+        no: number;
+        code: string;
+        status: string;
+        is_machine: boolean;
+        checked_at: string | null;
+        role: string | null;
+        assignee_id: string | null;
+        marked_by: string | null;
+    }
+    export interface IClosing extends IBlock {
+        rows: Array<{
+            legal_entity_id: string;
+            legal_name: string;
+            period_id: string;
+            period_code: string;
+            done: number | null;
+            total: number | null;
+            overdue_days: number;
+            sources: Array<{
+                code: string;
+                name: string;
+                until: string | null;
+            }>;
+            steps: IClosingStep[];
+        }>;
     }
     export interface IAlert {
         kind: string;
@@ -200,16 +231,84 @@ export declare namespace IAccountingDashboard {
                 }>;
             };
             confirmed_alone: ICounted;
+            credit_released?: ICounted;
+            credit_stale?: ICounted;
+        }>;
+    }
+    export interface IResultFigure extends IBlock {
+        amount: string;
+        previous_amount: string | null;
+        unofficial: boolean;
+        source: string;
+        legal_entity_ids: string[];
+        accounts: Array<{
+            legal_entity_id: string;
+            ledger_account_id: string;
+            account_code: string;
+            account_name: string;
+            amount: string;
+        }>;
+    }
+    export interface ITaxFigure extends IBlock {
+        legal_entity_id: string;
+        legal_name: string;
+        output_tax: string;
+        input_tax: string;
+        amount: string;
+        previous_amount: string | null;
+        unofficial: boolean;
+    }
+    export interface IResults {
+        revenue: IResultFigure | null;
+        gross_profit: IResultFigure | null;
+        profit: IResultFigure | null;
+        entity_only_hidden: boolean;
+        taxes: ITaxFigure[];
+    }
+    export interface IPayrollFigure extends IBlock {
+        period_code: string;
+        approved: string;
+        paid: string | null;
+        posted: string | null;
+        previous_period_code: string;
+        previous_approved: string | null;
+        unofficial: boolean;
+        legal_entity_ids: string[];
+    }
+    export interface IDepreciationFigure extends IBlock {
+        amount: string;
+        previous_amount: string | null;
+        unofficial: boolean;
+        legal_entity_ids: string[];
+    }
+    export interface ILateTransfers extends IBlock {
+        count: number;
+        amount: string;
+        rows: Array<{
+            id: string;
+            legal_entity_id: string;
+            transfer_no: string;
+            amount: string;
+            sent_on: string;
+            days_in_transit: number;
+            from_name: string;
+            to_name: string;
         }>;
     }
     export interface IDashboard {
         money?: IMoney | null;
+        late_transfers?: ILateTransfers | null;
         debts?: {
             receivable: IDebtSide | null;
             payable: IDebtSide | null;
         } | null;
         daily_report?: IDailyReport | null;
         stock?: IStock | null;
+        results?: IResults | null;
+        closing?: IClosing | null;
+        payroll?: IPayrollFigure | null;
+        depreciation?: IDepreciationFigure | null;
+        entity_figures_hidden?: boolean;
         viewpoint: string;
         viewpoints: string[];
         work: IWork;
